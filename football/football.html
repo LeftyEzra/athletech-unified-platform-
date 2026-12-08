@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en" data-sport="football" data-mode="league">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATHLETECH Football | Leagues, Conferences, Playoffs &amp; Tournaments</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --at-navy: #0e2235;
+            --at-navy-dark: #081420;
+            --at-navy-mid: #162e45;
+            --at-orange: #e86a17;
+            --at-green: #177e46;
+            --at-bg: #eef2f6;
+            --at-card: #ffffff;
+            --at-border: #d8e0ea;
+            --at-accent: #177e46;
+            --at-accent-soft: rgba(23, 126, 70, 0.12);
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--at-bg);
+            color: var(--at-navy);
+        }
+
+        .container-fluid,
+        .row > [class*="col-"],
+        .d-flex > div {
+            min-width: 0;
+        }
+
+        section[id] { scroll-margin-top: 82px; }
+        .font-oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.03em; }
+        .text-at-accent { color: var(--at-accent) !important; }
+        .text-at-green { color: var(--at-green) !important; }
+        .x-small { font-size: 0.7rem; }
+
+        /* Standard Top Navbar: Brand Left | Hamburger Right on Mobile */
+        .at-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: linear-gradient(90deg, var(--at-navy) 0%, var(--at-navy-mid) 100%);
+            box-shadow: 0 4px 18px rgba(8, 20, 32, 0.28);
+            width: 100%;
+        }
+
+        .at-nav-info {
+            background: rgba(8, 20, 32, 0.5);
+            border: 1px solid rgba(203, 213, 225, 0.2);
+            border-radius: 999px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .at-logo-emblem {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--at-navy);
+            border: 2px solid var(--at-accent);
+            box-shadow: inset 0 0 0 2px rgba(23, 126, 70, 0.35);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .at-pill-switch {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .at-pill-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .at-pill-btn:hover { color: #fff; }
+        .at-pill-btn.active { background: var(--at-accent); color: #fff; }
+
+        /* Filter & Breadcrumb Bars */
+        .at-filter-strip {
+            background: #ffffff;
+            border-bottom: 1px solid var(--at-border);
+            box-shadow: 0 2px 6px rgba(14, 34, 53, 0.05);
+        }
+
+        .at-breadcrumb-bar {
+            background: #f8fafc;
+            border-bottom: 1px solid var(--at-border);
+            font-size: 0.76rem;
+        }
+
+        .at-bc-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+            color: var(--at-navy);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .at-bc-btn:hover,
+        .at-bc-btn.is-active {
+            color: var(--at-accent);
+            font-weight: 700;
+        }
+
+        .btn-at-gender {
+            border: 1px solid #cbd5e1;
+            color: var(--at-navy);
+            background: #f8fafc;
+            font-weight: 700;
+            font-size: 0.74rem;
+        }
+
+        .btn-check:checked + .btn-at-gender {
+            background: var(--at-navy);
+            border-color: var(--at-navy);
+            color: #fff;
+        }
+
+        /* Ticker */
+        .at-ticker-bar {
+            background: var(--at-navy-dark);
+            border-bottom: 2px solid var(--at-accent);
+            color: #fff;
+        }
+
+        .at-ticker-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 8px 0;
+        }
+
+        .at-game-chip {
+            min-width: 195px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #13293d 0%, #0d1d2c 100%);
+            border: 1px solid rgba(203, 213, 225, 0.18);
+            border-radius: 8px;
+            padding: 7px 10px;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+
+        .at-game-chip:hover {
+            border-color: var(--at-accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .at-hero {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(23, 126, 70, 0.30), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(22, 46, 69, 0.55), transparent 50%),
+                linear-gradient(120deg, var(--at-navy) 0%, #16324b 60%, #0b1a29 100%);
+            color: #fff;
+            border-bottom: 3px solid var(--at-accent);
+            padding: 22px 0;
+        }
+
+        .at-hero-schedule {
+            background: rgba(8, 20, 32, 0.68);
+            border: 1px solid rgba(203, 213, 225, 0.22);
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .at-hero-fixture {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(203, 213, 225, 0.18);
+            border-left: 3px solid var(--at-accent);
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.15s ease;
+        }
+
+        .at-hero-fixture:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--at-accent);
+        }
+
+        /* Ads & Cards */
+        .at-ad-banner {
+            background: linear-gradient(90deg, #0e2235 0%, #17344f 50%, #0e2235 100%);
+            border: 1px dashed rgba(203, 213, 225, 0.45);
+            border-radius: 0px;
+            padding: 12px 16px;
+            color: #fff;
+        }
+
+        .at-ad-side {
+            background: linear-gradient(160deg, #0e2235 0%, #132d44 100%);
+            border: 1px solid #244463;
+            border-top: 4px solid var(--at-accent);
+            border-radius: 0px;
+            padding: 18px;
+            color: #fff;
+        }
+
+        .ad-tag {
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .at-box {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
+        }
+
+        .at-box-header {
+            background: var(--at-navy);
+            color: #fff;
+            padding: 11px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .at-box-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.04em;
+        }
+
+        .at-scroll-x {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .at-table { min-width: 520px; }
+        .at-table th, .at-table td { white-space: nowrap; }
+
+        .at-table thead th {
+            background: #e9eff5;
+            color: var(--at-navy);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        .team-line { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+        .team-code-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--at-navy);
+            color: #fff;
+            border: 1.5px solid var(--at-accent);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rank-col { width: 34px; font-weight: 800; border-left: 4px solid transparent; white-space: nowrap; }
+        .z-top { border-left-color: var(--at-green); }
+        .z-mid { border-left-color: var(--at-orange); }
+        .z-low { border-left-color: #dc2626; }
+
+        .series-card {
+            background: #f8fafc;
+            border: 1px solid var(--at-border);
+            border-radius: 9px;
+            padding: 11px;
+        }
+
+        .series-team-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 6px;
+            font-size: 0.82rem;
+        }
+
+        .series-team-row:last-child { margin-bottom: 0; }
+        .series-team-row.leading { border-left: 3px solid var(--at-accent); font-weight: 700; }
+
+        .leader-cat-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+        .leader-cat-tabs .nav-link {
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.14);
+            white-space: nowrap;
+        }
+        .leader-cat-tabs .nav-link.active {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #fff;
+        }
+
+        .top5-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .top5-row:last-child { border-bottom: none; }
+        .top5-row.rank-1 { background: var(--at-accent-soft); border-left: 4px solid var(--at-accent); }
+
+        .top5-rank {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--at-navy);
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .rank-1 .top5-rank { background: var(--at-accent); }
+
+        /* News Cards */
+        .news-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 14px;
+            border-bottom: 1px solid #eef2f6;
+            text-decoration: none;
+            color: var(--at-navy);
+            transition: background-color 0.15s ease;
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item:hover {
+            background-color: #f8fafc;
+        }
+
+        .news-thumb {
+            width: 78px;
+            height: 58px;
+            border-radius: 4px;
+            object-fit: cover;
+            background: var(--at-navy-mid);
+            flex-shrink: 0;
+        }
+
+        .news-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--at-accent);
+        }
+
+        .news-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin: 2px 0 4px;
+            color: var(--at-navy);
+        }
+
+        .news-item:hover .news-title {
+            color: var(--at-accent);
+        }
+
+        .at-footer {
+            background: var(--at-navy-dark);
+            color: #cbd5e1;
+            border-top: 4px solid var(--at-accent);
+        }
+        .at-footer a { color: #94a3b8; text-decoration: none; font-size: 0.84rem; }
+        .at-footer a:hover { color: var(--at-accent); }
+    </style>
+</head>
+<body>
+
+   <!-- 1. STANDARD NAVBAR: BRAND LEFT | HAMBURGER RIGHT ON MOBILE -->
+<header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+    <div class="container-fluid px-3 px-lg-4">
+        <!-- Left: Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="football.html">
+            <img src="../static/img/IMG_0934.PNG" alt="AT" class="at-logo-emblem">
+            <div class="lh-1">
+                <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">PITCH</span></div>
+                <div class="x-small text-white-50 fw-semibold d-none d-sm-block" style="letter-spacing: 0.08em;">FOOTBALL LEAGUES &amp; TOURNAMENTS</div>
+            </div>
+        </a>
+
+        <!-- Right: Standard Hamburger Button (Always stays top-right on mobile) -->
+        <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Collapsible Menu Content -->
+        <div class="collapse navbar-collapse" id="mainNav">
+            <!-- Sport & Mode Switches -->
+            <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0">
+                <div class="at-pill-switch" role="group" aria-label="Sport switch">
+                    <a href="../basketball/basketball.html" class="at-pill-btn">
+                        <i class="bi bi-basketball me-1"></i>Basketball
+                    </a>
+                    <a href="../football/football.html" class="at-pill-btn active">
+                        <i class="bi bi-dribbble me-1"></i>Football
+                    </a>
+                </div>
+
+                <div class="at-pill-switch" role="group" aria-label="Mode switch">
+                    <button type="button" class="at-pill-btn active" data-mode-btn="league">League</button>
+                    <button type="button" class="at-pill-btn" data-mode-btn="tournament">Tournament</button>
+                </div>
+            </div>
+
+            <!-- Section Navigation Links -->
+            <ul class="navbar-nav ms-auto fw-semibold small gap-lg-2 mt-2 mt-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="football-teams.html" id="teamsNavDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Teams
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark shadow" aria-labelledby="teamsNavDropdown">
+                        <li><a class="dropdown-item fw-bold text-at-accent" href="football-teams.html"><i class="bi bi-grid-3x3-gap me-1"></i>All Football Clubs</a></li>
+                        <li><hr class="dropdown-divider border-secondary"></li>
+                        <!-- {% for club in nav_teams %} -->
+                        <li><a class="dropdown-item" href="football-team-page.html">Apex United FC (APX)</a></li>
+                        <li><a class="dropdown-item" href="football-team-page.html">Harbor Athletic (HAR)</a></li>
+                        <li><a class="dropdown-item" href="football-team-page.html">Crest Rovers FC (CRV)</a></li>
+                        <!-- {% endfor %} -->
+                    </ul>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="#competitionSection">Standings</a></li>
+                <li class="nav-item"><a class="nav-link" href="#playoffsSection">Playoffs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#scheduleSection">Schedule</a></li>
+                <li class="nav-item"><a class="nav-link" href="#leadersSection">Leaders</a></li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- 2. COMPACT SINGLE-BAR FILTER STRIP -->
+<div class="at-control-bar py-2">
+    <div class="container-fluid px-2 px-lg-4">
+        <div class="row g-2 align-items-center">
+            <!-- Competition Selector (League / Tournament) -->
+            <div class="col-12 col-md-4 col-lg-3" id="leagueSelectWrap">
+                <select id="leagueSelect" class="form-select form-select-sm at-control-select" aria-label="Select League">
+                    <option value="pro_league" selected>Pro Football League</option>
+                    <option value="atlantic_league">Atlantic Conference League</option>
+                    <option value="metro_league">Metropolitan Football League</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3 d-none" id="tournamentSelectWrap">
+                <select id="tournamentSelect" class="form-select form-select-sm at-control-select" aria-label="Select Tournament">
+                    <option value="continental_cup" selected>Continental Cup</option>
+                    <option value="champions_tourney">Champions Invitational</option>
+                </select>
+            </div>
+
+            <!-- Year + Division on one clean mobile row -->
+            <div class="col-6 col-sm-auto">
+                <select id="yearOpt" class="form-select form-select-sm at-control-select" aria-label="Select Season Year">
+                    <option value="2026" selected>2026</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-sm-auto">
+                <select id="divisionOpt" class="form-select form-select-sm at-control-select" aria-label="Select Division">
+                    <option value="Premier" selected>Premier</option>
+                    <option value="Division 1">Division 1</option>
+                    <option value="U-19 Youth">U-19 Youth</option>
+                </select>
+            </div>
+
+            <!-- Gender Toggle -->
+            <div class="col-12 col-sm-auto">
+                <div class="btn-group w-100" role="group" aria-label="Category">
+                    <input type="radio" class="btn-check" name="genderOpt" id="gMale" value="Men's" checked>
+                    <label class="btn btn-sm btn-at-gender" for="gMale">MEN'S</label>
+
+                    <input type="radio" class="btn-check" name="genderOpt" id="gFemale" value="Women's">
+                    <label class="btn btn-sm btn-at-gender" for="gFemale">WOMEN'S</label>
+                </div>
+            </div>
+
+            <!-- Search Teams & Players -->
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text at-control-select border-end-0">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="search" id="globalSearchInput" class="form-control form-control-sm at-control-select border-start-0" placeholder="Search team or player...">
+                </div>
+            </div>
+
+            <!-- Compact Live Path Summary (Desktop) -->
+            <div class="col-xl ms-xl-auto text-xl-end d-none d-xl-block">
+                <span class="x-small text-white-50" id="activeContextBadge">
+                    2026 &bull; League &bull; Pro Football League &bull; Men's &bull; Premier
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+   <!-- 4. SCORE TICKER -->
+<div class="at-ticker-bar">
+    <div class="container-fluid px-2 px-sm-3 px-lg-4 d-flex align-items-center">
+        <div class="d-none d-md-flex flex-column pe-3 me-3 border-end border-secondary">
+            <span class="font-oswald small text-at-accent fw-bold">FOOTBALL</span>
+            <span class="x-small text-white-50">SCORES</span>
+        </div>
+        <div class="at-ticker-scroll flex-grow-1" id="tickerContainer">
+            <!-- {% for match in ticker_matches %} -->
+            <a href="football-game-details-page.html"
+               class="at-game-chip js-filter-item text-decoration-none text-white d-block"
+               data-pk="pro_league"
+               data-year="2026"
+               data-gender="Men's"
+               data-division="Premier"
+               data-search="apex athletic fc aa vanguard city vc metro stadium">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="badge bg-danger x-small">LIVE • 68'</span>
+                    <span class="x-small text-at-accent fw-bold">MATCH SHEET &rsaquo;</span>
+                </div>
+                <div class="d-flex justify-content-between small fw-bold"><span>AA (11-3-2)</span><span class="font-oswald">2</span></div>
+                <div class="d-flex justify-content-between small fw-bold"><span>VC (9-4-3)</span><span class="font-oswald">1</span></div>
+            </a>
+
+            <a href="football-game-details-page.html"
+               class="at-game-chip js-filter-item text-decoration-none text-white d-block"
+               data-pk="pro_league"
+               data-year="2026"
+               data-gender="Men's"
+               data-division="Premier"
+               data-search="metro united fc mu city rovers cr metro ground">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="badge bg-success x-small">NEXT UP</span>
+                    <span class="x-small text-at-accent fw-bold">MATCH SHEET &rsaquo;</span>
+                </div>
+                <div class="d-flex justify-content-between small fw-bold"><span>MU (8-3-1)</span><span class="font-oswald">-</span></div>
+                <div class="d-flex justify-content-between small fw-bold"><span>CR (6-4-2)</span><span class="font-oswald">-</span></div>
+            </a>
+            <!-- {% endfor %} -->
+        </div>
+    </div>
+</div>
+
+<!-- 5. HERO SECTION -->
+<section class="at-hero" id="scheduleSection">
+    <div class="container-fluid px-2 px-sm-3 px-lg-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-7">
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                    <span class="badge bg-dark border border-secondary" id="heroModeBadge">LEAGUE &amp; PLAYOFFS</span>
+                    <span class="badge" style="background: var(--at-accent);" id="heroCompTag">2026 REGULAR SEASON</span>
+                </div>
+                <h1 class="font-oswald fw-bold mb-1 fs-2" id="heroTitle">PRO FOOTBALL LEAGUE</h1>
+                <p class="mb-3 text-white-50 small" id="heroSub">League tables, knockout brackets, tournament groups, and match fixtures for football competitions.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="football-standings.html" class="btn btn-sm fw-bold text-white px-3" style="background: var(--at-accent);">View Standings</a>
+                    <a href="football-stat-leaders.html" class="btn btn-sm btn-outline-light fw-bold px-3">Stat Leaders</a>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="at-hero-schedule">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="font-oswald small fw-bold text-at-accent"><i class="bi bi-calendar2-event me-1"></i>FEATURED SCHEDULE</span>
+                        <span class="x-small text-white-50">Tap match for details</span>
+                    </div>
+                    <div class="row g-2">
+                        <!-- {% for game in featured_games %} -->
+                        <div class="col-6 js-filter-item"
+                             data-pk="pro_league"
+                             data-year="2026"
+                             data-gender="Men's"
+                             data-division="Premier"
+                             data-search="apex athletic fc aa vanguard city vc">
+                            <a href="football-game-details-page.html" class="at-hero-fixture text-decoration-none d-block">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="badge bg-danger x-small">LIVE • 68'</span>
+                                    <span class="x-small text-white-50">Today</span>
+                                </div>
+                                <div class="d-flex justify-content-between small fw-bold"><span>AA</span><span class="font-oswald text-at-accent">2</span></div>
+                                <div class="d-flex justify-content-between small fw-bold"><span>VC</span><span class="font-oswald">1</span></div>
+                            </a>
+                        </div>
+
+                        <div class="col-6 js-filter-item"
+                             data-pk="pro_league"
+                             data-year="2026"
+                             data-gender="Men's"
+                             data-division="Premier"
+                             data-search="metro united fc mu city rovers cr">
+                            <a href="football-game-details-page.html" class="at-hero-fixture text-decoration-none d-block">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="badge bg-success x-small">NEXT UP</span>
+                                    <span class="x-small text-white-50">16:00</span>
+                                </div>
+                                <div class="d-flex justify-content-between small fw-bold"><span>MU</span><span class="font-oswald text-at-accent">-</span></div>
+                                <div class="d-flex justify-content-between small fw-bold"><span>CR</span><span class="font-oswald">-</span></div>
+                            </a>
+                        </div>
+                        <!-- {% endfor %} -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- 6. MAIN CONTENT -->
+    <main class="container-fluid px-0 px-sm-3 px-lg-4 py-4">
+
+        <!-- TOP SPONSOR BANNER -->
+        <div class="at-ad-banner mb-4 d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <span class="ad-tag">SPONSOR</span>
+                <div>
+                    <div class="fw-bold small text-white">OFFICIAL FOOTBALL LEAGUE PARTNER</div>
+                    <div class="x-small text-white-50">Sponsor slot for leagues, tournaments, kit brands, or broadcasts.</div>
+                </div>
+            </div>
+            <a href="#footerContact" class="btn btn-sm fw-bold text-white flex-shrink-0" style="background: var(--at-accent);">Advertise</a>
+        </div>
+
+        <div class="row g-4">
+            <!-- LEFT 8 COLUMNS -->
+            <div class="col-xl-8">
+
+                <!-- MODE 1: LEAGUE -->
+                <div class="mode-view" data-mode="league">
+                    <section id="competitionSection" class="mb-4">
+                        <div class="at-box">
+                            <div class="at-box-header">
+                                <div>
+                                    <h5 class="at-box-title" id="standingsBoxTitle">OVERALL LEAGUE STANDINGS</h5>
+                                    <small class="text-white-50" id="standingsSubtitle">League table • Switch to Conference for East / West</small>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <input type="radio" class="btn-check" name="standingsScope" id="scopeLeague" value="league" checked>
+                                        <label class="btn btn-outline-light fw-bold" for="scopeLeague">League</label>
+
+                                        <input type="radio" class="btn-check" name="standingsScope" id="scopeConf" value="conference">
+                                        <label class="btn btn-outline-light fw-bold" for="scopeConf">Conference</label>
+                                    </div>
+
+                                    <ul class="nav nav-pills nav-pills-sm gap-1 d-none" id="confTabs">
+                                        <li class="nav-item"><button type="button" class="nav-link active py-1 px-2 small fw-bold" data-conf-target="east">East</button></li>
+                                        <li class="nav-item"><button type="button" class="nav-link py-1 px-2 small fw-bold text-white" data-conf-target="west">West</button></li>
+                                    </ul>
+
+                                    <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-toggle="modal" data-bs-target="#viewAllModal">View All</button>
+                                </div>
+                            </div>
+
+                            <div id="leagueStandingsPane">
+                                <!-- Overall Table -->
+                                <div class="at-scroll-x" data-standings-pane="overall">
+                                    <table class="table table-hover align-middle mb-0 at-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th><th>Club</th><th>Conf</th>
+                                                <th class="text-center">GP</th><th class="text-center">W</th><th class="text-center">L</th>
+                                                <th class="text-center">PTS</th><th class="text-center">GD</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="rank-col z-top">1</td>
+                                                <td><span class="team-line"><span class="team-code-badge">AA</span><span class="fw-bold">Apex Athletic FC</span></span></td>
+                                                <td><span class="badge bg-light text-dark border">East</span></td>
+                                                <td class="text-center">16</td><td class="text-center fw-bold">11</td><td class="text-center">2</td>
+                                                <td class="text-center fw-bold text-at-accent">36</td><td class="text-center fw-bold text-at-green">+17</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="rank-col z-top">2</td>
+                                                <td><span class="team-line"><span class="team-code-badge">HR</span><span class="fw-bold">Harbor Rovers FC</span></span></td>
+                                                <td><span class="badge bg-light text-dark border">East</span></td>
+                                                <td class="text-center">16</td><td class="text-center fw-bold">10</td><td class="text-center">2</td>
+                                                <td class="text-center fw-bold text-at-accent">34</td><td class="text-center fw-bold text-at-green">+14</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- East Conference Table -->
+                                <div class="at-scroll-x d-none" data-standings-pane="east">
+                                    <table class="table table-hover align-middle mb-0 at-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th><th>Club</th>
+                                                <th class="text-center">GP</th><th class="text-center">W</th><th class="text-center">L</th>
+                                                <th class="text-center">PTS</th><th class="text-center">GD</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="rank-col z-top">1</td>
+                                                <td><span class="team-line"><span class="team-code-badge">AA</span><span class="fw-bold">Apex Athletic FC</span></span></td>
+                                                <td class="text-center">16</td><td class="text-center fw-bold">11</td><td class="text-center">2</td>
+                                                <td class="text-center fw-bold text-at-accent">36</td><td class="text-center fw-bold text-at-green">+17</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- West Conference Table -->
+                                <div class="at-scroll-x d-none" data-standings-pane="west">
+                                    <table class="table table-hover align-middle mb-0 at-table">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th><th>Club</th>
+                                                <th class="text-center">GP</th><th class="text-center">W</th><th class="text-center">L</th>
+                                                <th class="text-center">PTS</th><th class="text-center">GD</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="rank-col z-top">1</td>
+                                                <td><span class="team-line"><span class="team-code-badge">SA</span><span class="fw-bold">Summit Albion</span></span></td>
+                                                <td class="text-center">16</td><td class="text-center fw-bold">10</td><td class="text-center">2</td>
+                                                <td class="text-center fw-bold text-at-accent">34</td><td class="text-center fw-bold text-at-green">+15</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PLAYOFFS / KNOCKOUTS -->
+                    <section id="playoffsSection" class="mb-4">
+                        <div class="at-box">
+                            <div class="at-box-header">
+                                <div>
+                                    <h5 class="at-box-title"><i class="bi bi-trophy-fill text-at-accent me-2"></i>POSTSEASON PLAYOFFS &amp; CHAMPIONSHIP</h5>
+                                    <small class="text-white-50">Conference deciders feeding into the League Finals</small>
+                                </div>
+                                <span class="badge" style="background: var(--at-green);">POSTSEASON</span>
+                            </div>
+                            <div class="p-3">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="x-small fw-bold text-muted mb-2">EAST PLAYOFF</div>
+                                        <div class="series-card">
+                                            <div class="x-small text-muted mb-1">Semifinal</div>
+                                            <div class="series-team-row leading"><span>(1E) Apex Athletic FC</span><span class="badge bg-dark">2</span></div>
+                                            <div class="series-team-row"><span>(4E) Vanguard City</span><span class="badge bg-secondary">1</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="x-small fw-bold text-muted mb-2">WEST PLAYOFF</div>
+                                        <div class="series-card">
+                                            <div class="x-small text-muted mb-1">Semifinal</div>
+                                            <div class="series-team-row leading"><span>(1W) Summit Albion</span><span class="badge bg-dark">2</span></div>
+                                            <div class="series-team-row"><span>(2W) Metro United FC</span><span class="badge bg-secondary">0</span></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="x-small fw-bold text-muted mb-2">LEAGUE FINALS</div>
+                                        <div class="series-card">
+                                            <div class="x-small text-muted mb-1">Championship</div>
+                                            <div class="series-team-row leading"><span>(1E) Apex Athletic FC</span><span class="badge bg-dark">3</span></div>
+                                            <div class="series-team-row"><span>(1W) Summit Albion</span><span class="badge bg-secondary">1</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- MODE 2: TOURNAMENT -->
+                <div class="mode-view d-none" data-mode="tournament">
+                    <section id="competitionSectionTournament" class="mb-4">
+                        <div class="at-box">
+                            <div class="at-box-header">
+                                <div>
+                                    <h5 class="at-box-title"><i class="bi bi-globe2 text-at-accent me-2"></i>TOURNAMENT GROUP STAGE &amp; KNOCKOUT</h5>
+                                    <small class="text-white-50">Group tables and knockout fixtures for football cups</small>
+                                </div>
+                                <span class="badge" style="background: var(--at-green);">GROUP STAGE</span>
+                            </div>
+
+                            <div class="p-3">
+                                <div class="row g-3" id="tourneyGroupsGrid">
+                                    <div class="col-lg-6">
+                                        <div class="border rounded-3 overflow-hidden">
+                                            <div class="bg-light px-3 py-2 border-bottom fw-bold small d-flex justify-content-between">
+                                                <span>GROUP A</span>
+                                                <span class="text-at-green">Top 2 Advance</span>
+                                            </div>
+                                            <div class="at-scroll-x">
+                                                <table class="table table-sm align-middle mb-0 at-table" style="min-width: 390px;">
+                                                    <thead><tr><th>#</th><th>Club</th><th class="text-center">W</th><th class="text-center">L</th><th class="text-center">GF/GA</th><th class="text-center">GD</th><th class="text-center">PTS</th></tr></thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td class="rank-col z-top">1</td>
+                                                            <td><span class="team-line"><span class="team-code-badge">HR</span><span class="fw-bold">Harbor Rovers FC</span></span></td>
+                                                            <td class="text-center fw-bold">2</td><td class="text-center">0</td><td class="text-center x-small">6/2</td>
+                                                            <td class="text-center fw-bold text-at-green">+4</td><td class="text-center fw-bold text-at-accent">6</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="rank-col z-low">2</td>
+                                                            <td><span class="team-line"><span class="team-code-badge">SA</span><span class="fw-bold">Summit Albion</span></span></td>
+                                                            <td class="text-center fw-bold">0</td><td class="text-center">2</td><td class="text-center x-small">2/6</td>
+                                                            <td class="text-center fw-bold text-danger">-4</td><td class="text-center fw-bold text-at-accent">1</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <div class="x-small fw-bold text-muted mb-2">KNOCKOUT STAGE</div>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="series-card js-match-trigger" style="cursor:pointer;"
+                                                 data-status="FINAL • 19:00" data-venue="Grand Cup Arena"
+                                                 data-home="1A: Harbor Rovers FC" data-hrec="2-0-0" data-hscore="-"
+                                                 data-away="2A: Summit Albion" data-arec="0-0-2" data-ascore="-">
+                                                <div class="d-flex justify-content-between mb-1"><span class="badge bg-success x-small">FINAL</span><span class="x-small text-muted">1A vs 2A</span></div>
+                                                <div class="series-team-row"><span>1A: Harbor Rovers FC</span><span class="font-oswald">-</span></div>
+                                                <div class="series-team-row"><span>2A: Summit Albion</span><span class="font-oswald">-</span></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- RIGHT 4 COLUMNS: LEADERS + AD -->
+            <div class="col-xl-4">
+                
+                <section id="leadersSection" class="mb-4">
+                    <div class="at-box">
+                        <div class="at-box-header flex-column align-items-stretch">
+                            <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                                <h5 class="at-box-title"><i class="bi bi-bar-chart-fill text-at-accent me-2"></i>TOP 5 LEADERS</h5>
+                                <button type="button" class="btn btn-sm btn-light fw-bold py-0" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#viewAllLeadersModal">All</button>
+                                <a href="football-stat-leaders.html" class="btn btn-sm fw-bold text-white flex-shrink-0" style="background: var(--at-accent);">All</a> 
+                            </div>
+
+                            <ul class="nav leader-cat-tabs gap-1" id="fballTabs">
+                                <li class="nav-item"><button type="button" class="nav-link active" data-stat-tab="gls">GOALS</button></li>
+                                <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="fast">ASSISTS</button></li>
+                                <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="cs">CLEAN SHEETS</button></li>
+                            </ul>
+                        </div>
+
+                        <div id="leadersPaneContainer">
+                            <div data-stat-pane="gls">
+                                <div class="top5-row rank-1">
+                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">M. Silva</div><div class="x-small text-muted">Apex Athletic FC</div></div></div>
+                                    <span class="font-oswald fw-bold fs-5 text-at-accent">12 GLS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">2</span><div><div class="fw-bold small">L. Torres</div><div class="x-small text-muted">Vanguard City</div></div></div>
+                                    <span class="font-oswald fw-bold fs-5">10 GLS</span>
+                                </div>
+                            </div>
+
+                            <div class="d-none" data-stat-pane="fast">
+                                <div class="top5-row rank-1">
+                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">R. Costa</div><div class="x-small text-muted">Vanguard City</div></div></div>
+                                    <span class="font-oswald fw-bold fs-5 text-at-accent">8 AST</span>
+                                </div>
+                            </div>
+
+                            <div class="d-none" data-stat-pane="cs">
+                                <div class="top5-row rank-1">
+                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">O. Ojo</div><div class="x-small text-muted">Harbor Rovers FC</div></div></div>
+                                    <span class="font-oswald fw-bold fs-5 text-at-accent">9 CS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LEAGUE NEWS SECTION -->
+                <section id="newsSection" class="mb-4">
+                    <div class="at-box">
+                        <div class="at-box-header">
+                            <div>
+                                <h5 class="at-box-title"><i class="bi bi-newspaper text-at-accent me-2"></i>LEAGUE NEWS &amp; RECAPS</h5>
+                                <small class="text-white-50">Latest updates, injury reports &amp; match stories</small>
+                            </div>
+                            <a href="football-news.html" class="btn btn-sm btn-light fw-bold py-0" style="font-size: 0.72rem;">All News</a>
+                        </div>
+
+                        <div>
+                            <!-- Django loop ready: {% for item in news_list %} -->
+                            <a href="#" class="news-item">
+                                <img src="https://placehold.co/160x120/0e2235/ffffff?text=RECAP" alt="Match recap" class="news-thumb">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="news-tag">MATCH RECAP</span>
+                                        <span class="x-small text-muted">2h ago</span>
+                                    </div>
+                                    <div class="news-title">Titan Hoops Extend Unbeaten Home Streak in Thrilling Q4 Finish</div>
+                                    <div class="x-small text-muted">Late defensive stops seal an 84–79 victory at East Arena.</div>
+                                </div>
+                            </a>
+
+                            <a href="#" class="news-item">
+                                <img src="https://placehold.co/160x120/162e45/ffffff?text=ROSTER" alt="Roster update" class="news-thumb">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="news-tag">ROSTER MOVE</span>
+                                        <span class="x-small text-muted">1d ago</span>
+                                    </div>
+                                    <div class="news-title">Playoff Roster Lock Deadline Announced Ahead of Conference Finals</div>
+                                    <div class="x-small text-muted">Clubs have until Friday to submit final 12-player postseason sheets.</div>
+                                </div>
+                            </a>
+
+                            <a href="#" class="news-item">
+                                <img src="https://placehold.co/160x120/081420/ffffff?text=CUP" alt="Tournament preview" class="news-thumb">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="news-tag">TOURNAMENT</span>
+                                        <span class="x-small text-muted">2d ago</span>
+                                    </div>
+                                    <div class="news-title">Group Stage Draw Confirmed for Continental Cup Championship</div>
+                                    <div class="x-small text-muted">Top two seeds from Groups A and B advance straight to semifinals.</div>
+                                </div>
+                            </a>
+                            <!-- {% endfor %} -->
+                        </div>
+                    </div>
+                </section>
+
+
+
+
+                <div class="at-ad-side text-center">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="ad-tag">SPONSOR &bull; 300&times;250</span>
+                        <span class="x-small text-at-accent fw-bold">ATHLETECH</span>
+                    </div>
+                    <h5 class="font-oswald fw-bold mb-2">LEAGUE &amp; TOURNAMENT SUITE</h5>
+                    <p class="small text-white-50 mb-3">Conferences, playoffs, group stages, player stats, and sponsor slots in one platform.</p>
+                    <a href="#footerContact" class="btn btn-sm fw-bold text-white px-4" style="background: var(--at-accent);">Partner Inquiry</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 7. FOOTER -->
+    <footer class="at-footer pt-5 pb-4 mt-5" id="footerContact">
+        <div class="container-fluid px-2 px-sm-3 px-lg-4">
+            <div class="row g-4 pb-4 border-bottom border-secondary">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="at-logo-emblem">A</span>
+                        <div>
+                            <div class="font-oswald fs-4 fw-bold text-white">ATHLETECH <span class="text-at-accent">SPORTS</span></div>
+                            <div class="x-small text-white-50">BASKETBALL &amp; FOOTBALL DATA</div>
+                        </div>
+                    </div>
+                    <p class="small text-white-50 mb-3">League and tournament management platform covering Men's, Women's, and Youth divisions.</p>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                    <h6 class="font-oswald text-white fw-bold mb-3">COMPETITIONS</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#">Men's Premier Division</a></li>
+                        <li><a href="#">Women's Premier Division</a></li>
+                        <li><a href="#">Division 1</a></li>
+                        <li><a href="#">U-19 Youth</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                    <h6 class="font-oswald text-white fw-bold mb-3">DATA &amp; PORTALS</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#scheduleSection">Official Match Schedule</a></li>
+                        <li><a href="football-standings.html">Live Standings</a></li>
+                        <li><a href="#leadersSection">Player Statistical Leaders</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 col-lg-3">
+                    <h6 class="font-oswald text-white fw-bold mb-3">FEDERATION &amp; ADS</h6>
+                    <div class="small text-white mb-1"><i class="bi bi-envelope text-at-accent me-2"></i>info@athletech-sports.com</div>
+                    <div class="small text-white"><i class="bi bi-geo-alt text-at-green me-2"></i>Lagos &amp; Port Harcourt, Nigeria</div>
+                </div>
+            </div>
+
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small text-white-50 gap-2">
+                <span>&copy; 2026 Athletech Sports Platform. All Rights Reserved.</span>
+                <span>Powered by <strong class="text-white">Athletech</strong></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="viewAllModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title font-oswald">ALL FOOTBALL STANDINGS</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0" id="viewAllStandingsBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="viewAllLeadersModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title font-oswald">ALL FOOTBALL LEADERS</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0" id="viewAllLeadersBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="gameModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0">
+                <div class="modal-header bg-dark text-white">
+                    <div><span class="badge bg-danger me-2" id="gmStatus"></span><small class="text-white-50" id="gmVenue"></small></div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="text-white py-4 px-3 text-center" style="background: linear-gradient(135deg, var(--at-navy), #1a3a57); border-bottom: 3px solid var(--at-accent);">
+                    <div class="row align-items-center">
+                        <div class="col-4"><h5 class="fw-bold mb-0" id="gmHome"></h5><small class="text-white-50" id="gmHRec"></small></div>
+                        <div class="col-4 font-oswald display-5 fw-bold"><span id="gmHScore"></span> - <span id="gmAScore"></span></div>
+                        <div class="col-4"><h5 class="fw-bold mb-0" id="gmAway"></h5><small class="text-white-50" id="gmARec"></small></div>
+                    </div>
+                </div>
+                <div class="modal-body small text-muted">Match sheet details ready for Django template or AJAX response.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const gameModalEl = document.getElementById("gameModal");
+        const gmModal = (window.bootstrap && gameModalEl) ? new bootstrap.Modal(gameModalEl) : null;
+
+        let activeMode = "league";
+        let activeScope = "league";
+        let activeConf = "east";
+
+        function getSelectedFilters() {
+            const isLeague = activeMode === "league";
+            const compSelect = isLeague
+                ? document.getElementById("leagueSelect")
+                : document.getElementById("tournamentSelect");
+            const yearSelect = document.getElementById("yearOpt");
+            const divisionSelect = document.getElementById("divisionOpt");
+            const genderChecked = document.querySelector("input[name='genderOpt']:checked");
+            const searchInput = document.getElementById("globalSearchInput");
+
+            const pk = compSelect ? compSelect.value : "";
+            const compName = (compSelect && compSelect.selectedIndex >= 0)
+                ? compSelect.options[compSelect.selectedIndex].text
+                : "";
+            const year = yearSelect ? yearSelect.value : "2026";
+            const division = divisionSelect ? divisionSelect.value : "Premier";
+            const gender = genderChecked ? genderChecked.value : "Men's";
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+            return { isLeague, pk, compName, year, division, gender, query };
+        }
+
+        function applySelectionFilters() {
+            const f = getSelectedFilters();
+
+            const heroTitle = document.getElementById("heroTitle");
+            const heroBadge = document.getElementById("heroModeBadge");
+            const heroCompTag = document.getElementById("heroCompTag");
+            const bcCompName = document.getElementById("bcCompName");
+            const bcMeta = document.getElementById("bcMeta");
+            const badgeEl = document.getElementById("activeContextBadge");
+            const navLive = document.getElementById("navLiveInfo");
+
+            if (heroTitle) heroTitle.textContent = `${f.compName.toUpperCase()} (${f.year})`;
+            if (heroBadge) heroBadge.textContent = f.isLeague ? "LEAGUE & PLAYOFFS" : "GROUP & KNOCKOUT";
+            if (heroCompTag) heroCompTag.textContent = `${f.year} • ${f.division.toUpperCase()}`;
+            if (bcCompName) bcCompName.textContent = f.compName;
+            if (bcMeta) bcMeta.textContent = `${f.year} • ${f.gender} • ${f.division}`;
+            if (badgeEl) {
+                badgeEl.textContent = `${f.year} • ${f.isLeague ? "League" : "Tournament"} • ${f.compName} • ${f.gender} • ${f.division}`;
+            }
+            if (navLive) {
+                navLive.innerHTML = `<i class="bi bi-broadcast text-danger me-1"></i>BASKETBALL • ${f.isLeague ? "LEAGUE" : "TOURNAMENT"}`;
+            }
+
+            document.querySelectorAll(".js-filter-item").forEach(el => {
+                const matchPk = !el.dataset.pk || el.dataset.pk === f.pk;
+                const matchYear = !el.dataset.year || el.dataset.year === f.year;
+                const matchGender = !el.dataset.gender || el.dataset.gender === f.gender;
+                const matchDiv = !el.dataset.division || el.dataset.division === f.division;
+                const haystack = (el.dataset.search || el.textContent || "").toLowerCase();
+                const matchSearch = !f.query || haystack.includes(f.query);
+
+                el.classList.toggle("d-none", !(matchPk && matchYear && matchGender && matchDiv && matchSearch));
+            });
+        }
+
+        function syncModeUI() {
+            document.documentElement.setAttribute("data-mode", activeMode);
+            document.querySelectorAll("[data-mode-btn]").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.modeBtn === activeMode);
+            });
+            document.querySelectorAll(".mode-view").forEach(view => {
+                view.classList.toggle("d-none", view.dataset.mode !== activeMode);
+            });
+
+            const leagueWrap = document.getElementById("leagueSelectWrap");
+            const tourneyWrap = document.getElementById("tournamentSelectWrap");
+            if (leagueWrap) leagueWrap.classList.toggle("d-none", activeMode !== "league");
+            if (tourneyWrap) tourneyWrap.classList.toggle("d-none", activeMode !== "tournament");
+
+            applySelectionFilters();
+        }
+
+        function syncStandingsView() {
+            const isConf = activeScope === "conference";
+            const confTabs = document.getElementById("confTabs");
+            const titleEl = document.getElementById("standingsBoxTitle");
+            if (confTabs) confTabs.classList.toggle("d-none", !isConf);
+            if (titleEl) {
+                titleEl.textContent = isConf
+                    ? `${activeConf.toUpperCase()} CONFERENCE STANDINGS`
+                    : "OVERALL LEAGUE STANDINGS";
+            }
+
+            const visibleKey = isConf ? activeConf : "overall";
+            document.querySelectorAll("[data-standings-pane]").forEach(pane => {
+                pane.classList.toggle("d-none", pane.dataset.standingsPane !== visibleKey);
+            });
+        }
+
+
+
+        const allLeadersBtn = document.querySelector('#leadersSection a[href="leaders.html"]');
+        if (allLeadersBtn) {
+            allLeadersBtn.addEventListener("click", () => {
+                const activeTab = document.querySelector("#fballTabs .nav-link.active");
+                const tabKey = activeTab ? activeTab.dataset.statTab : "gls";
+                allLeadersBtn.href = `leaders.html?tab=${encodeURIComponent(tabKey)}`;
+            });
+        }
+
+
+        document.querySelectorAll("[data-mode-btn]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeMode = btn.dataset.modeBtn;
+                syncModeUI();
+            });
+        });
+
+        document.querySelectorAll("input[name='standingsScope']").forEach(radio => {
+            radio.addEventListener("change", (e) => {
+                activeScope = e.target.value;
+                syncStandingsView();
+            });
+        });
+
+        document.querySelectorAll("#confTabs .nav-link").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll("#confTabs .nav-link").forEach(t => {
+                    t.classList.remove("active");
+                    t.classList.add("text-white");
+                });
+                tab.classList.add("active");
+                tab.classList.remove("text-white");
+                activeConf = tab.dataset.confTarget;
+                syncStandingsView();
+            });
+        });
+
+        document.querySelectorAll("#bballTabs .nav-link").forEach(tab => {
+            tab.addEventListener("click", () => {
+                const statKey = tab.dataset.statTab;
+                document.querySelectorAll("#bballTabs .nav-link").forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+                document.querySelectorAll("#leadersPaneContainer [data-stat-pane]").forEach(pane => {
+                    pane.classList.toggle("d-none", pane.dataset.statPane !== statKey);
+                });
+            });
+        });
+
+        ["leagueSelect", "tournamentSelect", "yearOpt", "divisionOpt"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener("change", applySelectionFilters);
+        });
+
+        document.querySelectorAll("input[name='genderOpt']").forEach(r => {
+            r.addEventListener("change", applySelectionFilters);
+        });
+
+        const searchInput = document.getElementById("globalSearchInput");
+        if (searchInput) {
+            searchInput.addEventListener("input", applySelectionFilters);
+        }
+
+        document.querySelectorAll(".js-match-trigger").forEach(el => {
+            el.addEventListener("click", () => {
+                const setText = (id, val) => {
+                    const target = document.getElementById(id);
+                    if (target) target.textContent = val || "";
+                };
+                setText("gmStatus", el.dataset.status);
+                setText("gmVenue", el.dataset.venue);
+                setText("gmHome", el.dataset.home);
+                setText("gmHRec", el.dataset.hrec ? `Record: ${el.dataset.hrec}` : "");
+                setText("gmHScore", el.dataset.hscore || "-");
+                setText("gmAway", el.dataset.away);
+                setText("gmARec", el.dataset.arec ? `Record: ${el.dataset.arec}` : "");
+                setText("gmAScore", el.dataset.ascore || "-");
+                if (gmModal) gmModal.show();
+            });
+        });
+
+        const viewAllModal = document.getElementById("viewAllModal");
+        if (viewAllModal) {
+            viewAllModal.addEventListener("show.bs.modal", () => {
+                const body = document.getElementById("viewAllStandingsBody");
+                if (!body) return;
+                body.innerHTML = activeMode === "league"
+                    ? document.getElementById("leagueStandingsPane").innerHTML
+                    : document.getElementById("tourneyGroupsGrid").innerHTML;
+            });
+        }
+
+        const viewAllLeadersModal = document.getElementById("viewAllLeadersModal");
+        if (viewAllLeadersModal) {
+            viewAllLeadersModal.addEventListener("show.bs.modal", () => {
+                const body = document.getElementById("viewAllLeadersBody");
+                if (body) body.innerHTML = document.getElementById("leadersPaneContainer").innerHTML;
+            });
+        }
+
+        syncModeUI();
+        syncStandingsView();
+    });
+</script>
+</body>
+</html>

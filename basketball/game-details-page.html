@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details — AthleTech Hoops</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        .at-gd-hero-navy {
+            position: relative;
+            overflow: hidden;
+            background: #081420;
+            color: #ffffff;
+            border-bottom: 3px solid var(--at-orange);
+        }
+        .at-gd-hero-navy::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg,
+                    rgba(8, 20, 32, 0.72) 0%,
+                    rgba(14, 34, 53, 0.90) 50%,
+                    rgba(8, 20, 32, 0.72) 100%),
+                var(--gd-home-logo, url("../static/img/IMG_0934.PNG")) left center / 50% 100% no-repeat,
+                var(--gd-away-logo, url("../static/img/IMG_0934.PNG")) right center / 50% 100% no-repeat;
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .at-gd-hero-navy > * {
+            position: relative;
+            z-index: 1;
+        }
+        .at-gd-score-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .at-gd-qtable {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-family: monospace;
+            font-size: 0.72rem;
+        }
+        .at-gd-qtable th, .at-gd-qtable td {
+            padding: 0.28rem 0.15rem;
+            text-align: center;
+            white-space: nowrap;
+        }
+        .at-gd-qtable th:first-child, .at-gd-qtable td:first-child {
+            width: 34%;
+            text-align: left;
+            padding-left: 0.35rem;
+        }
+        .at-gd-subnav {
+            position: sticky;
+            top: 50px;
+            z-index: 1020;
+            background: #ffffff;
+            border-bottom: 2px solid var(--at-border);
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            gap: 0.25rem;
+            padding: 0.35rem 0.5rem;
+        }
+        .at-gd-subnav-btn {
+            flex: 0 0 auto;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 0.35rem 0.65rem;
+            border-bottom: 2.5px solid transparent;
+            white-space: nowrap;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .at-gd-subnav-btn.active, .at-gd-subnav-btn:hover {
+            color: var(--at-navy);
+            border-bottom-color: var(--at-orange);
+        }
+        .at-pie-scroll {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+        .at-pie-card {
+            flex: 0 0 112px;
+            background: #f8fafc;
+            border: 1px solid var(--at-border);
+            border-radius: 6px;
+            padding: 7px 4px;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .at-pie-scroll {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                overflow-x: visible;
+            }
+            .at-pie-card { flex: initial; }
+        }
+        .at-leader-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .at-leader-row:last-child { border-bottom: none; }
+        .at-leader-side {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+        .at-leader-side--right {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+        .at-leader-ring {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--at-navy);
+            flex-shrink: 0;
+        }
+
+        /* Team Comparison bars */
+        .at-d12-row {
+            display: grid;
+            grid-template-columns: 1fr 44px 1fr;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 0;
+            font-family: monospace;
+            font-size: 0.78rem;
+        }
+        .at-d12-side {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+        .at-d12-side--left { justify-content: flex-end; }
+        .at-d12-side--right { justify-content: flex-start; }
+        .at-bar-fill {
+            height: 20px;
+            min-width: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Tracker-style Max Points in a Row & Biggest Lead pills */
+        .at-run-lead-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (min-width: 576px) {
+            .at-run-lead-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .at-run-lead-box {
+            background: #07090e;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #ffffff;
+            font-family: monospace;
+        }
+        .at-run-lead-metric {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .at-run-lead-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .at-run-lead-lbl {
+            font-size: 0.64rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        /* Starters Half-Court cards */
+        .at-starters-court-card {
+            position: relative;
+            background: #141418;
+            border-radius: 8px;
+            height: 420px;
+            padding-bottom: 46px;
+            overflow: hidden;
+            color: #ffffff;
+        }
+        @media (min-width: 768px) {
+            .at-starters-court-card {
+                height: 460px;
+            }
+        }
+        .at-court-top-badges {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding-top: 12px;
+        }
+        .at-court-stat-pill {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 4px 10px;
+            text-align: center;
+            line-height: 1.15;
+        }
+        .at-player-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .at-player-avatar-lg {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            background: #1e293b;
+            border-width: 2.5px;
+            border-style: solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+        }
+        .at-player-badge-box {
+            margin-top: 4px;
+            background: rgba(8, 20, 32, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 5px;
+            padding: 2px 7px;
+        }
+        .at-player-name-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .at-player-sub-stats {
+            font-family: monospace;
+            font-size: 0.62rem;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+        .at-court-footer-bar {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 44px;
+            background: #202024;
+            border-top: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            z-index: 5;
+        }
+
+        .at-sticky-box-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-width: 100%;
+        }
+        .at-sticky-box {
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 1360px;
+            font-family: monospace;
+            font-size: 0.72rem;
+        }
+        .at-sticky-box th, .at-sticky-box td {
+            padding: 0.38rem 0.45rem;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .at-sticky-col {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #ffffff;
+            border-right: 2px solid #cbd5e1 !important;
+            min-width: 150px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+        }
+        .at-sticky-box thead th.at-sticky-col {
+            background: #e9eff5;
+            z-index: 3;
+        }
+        .at-court-box {
+            position: relative;
+            background: #0d1d2c;
+            border-radius: 6px;
+            overflow: hidden;
+            aspect-ratio: 1000 / 520;
+            width: 100%;
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        #shotHoverTip, #courtFeetTag {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.12s ease;
+            z-index: 25;
+        }
+        #shotHoverTip { transform: translate(-50%, -115%); }
+        #courtFeetTag { transform: translate(12px, -50%); }
+        .at-nba-game-card {
+            border: 1px solid var(--at-border);
+            border-radius: 6px;
+            background: #ffffff;
+            padding: 8px 10px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-2 px-lg-3">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
+                <img src="../static/img/IMG_0934.PNG" alt="A" class="at-logo-emblem">
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HOOPS</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">GAME CENTER &amp; BOX SCORE</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+                    <div class="at-pill-switch">
+                        <a href="basketball.html" class="at-pill-btn active"><i class="bi bi-basketball me-1"></i>Basketball</a>
+                        <a href="../football/football.html" class="at-pill-btn"><i class="bi bi-dribbble me-1"></i>Football</a>
+                    </div>
+                </div>
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team-page.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stat-leaders.html">Leaders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLUSH SCOREBOARD SECTION -->
+    <section class="at-gd-hero-navy px-2 px-md-3 py-2" style="--gd-home-logo: url('../static/img/IMG_0934.PNG'); --gd-away-logo: url('../static/img/IMG_0934.PNG');">
+        <div class="d-flex align-items-center justify-content-between gap-2 pb-1 mb-2 border-bottom border-light border-opacity-25">
+            <span class="x-small fw-bold text-uppercase text-white-50 text-truncate">2026 Premier League &bull; East Arena &bull; Dec 07, 2026</span>
+            <span class="badge bg-success flex-shrink-0">FINAL</span>
+        </div>
+
+        <div class="row align-items-center text-center g-1 mb-2">
+            <div class="col-4">
+                <div class="d-flex flex-column align-items-center">
+                    <img src="../static/img/IMG_0934.PNG" alt="TH" class="at-club-hero-logo mb-1">
+                    <div class="font-oswald small fw-bold text-at-accent text-nowrap">TITAN HOOPS</div>
+                    <div class="x-small text-white-50">11–1</div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="at-gd-score-inline fs-2 text-white">84 &ndash; 79</div>
+                <div class="x-small text-white-50 fw-bold">FULL TIME</div>
+            </div>
+
+            <div class="col-4">
+                <div class="d-flex flex-column align-items-center">
+                    <img src="../static/img/IMG_0934.PNG" alt="CB" class="at-club-hero-logo mb-1">
+                    <div class="font-oswald small fw-bold text-at-green text-nowrap">CITY BALLERS</div>
+                    <div class="x-small text-white-50">9–3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-dark bg-opacity-50 rounded p-1">
+            <table class="at-gd-qtable text-white">
+                <thead>
+                    <tr class="text-white-50 border-bottom border-light border-opacity-10">
+                        <th>TEAM</th>
+                        <th>1</th><th>2</th><th>3</th><th>4</th><th>OT</th><th>T</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="fw-bold text-at-accent">Titan Hoops</td>
+                        <td>21</td><td>19</td><td>20</td><td>24</td><td>0</td>
+                        <td class="fw-bold text-at-accent">84</td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold text-at-green">City Ballers</td>
+                        <td>22</td><td>18</td><td>21</td><td>18</td><td>0</td>
+                        <td class="fw-bold text-at-green">79</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SUB-NAVIGATION TABS -->
+    <nav class="at-gd-subnav" aria-label="Game tabs">
+        <button type="button" class="at-gd-subnav-btn active" data-tab="summary">Summary / Recap</button>
+        <button type="button" class="at-gd-subnav-btn" data-tab="boxscore">Box Score</button>
+        <button type="button" class="at-gd-subnav-btn" data-tab="playbyplay">Play-By-Play</button>
+    </nav>
+
+    <main class="container-fluid px-0 px-md-2 px-lg-3 py-2">
+
+        <!-- SHARED SHOT CHART & CONTROLS + LOG CONTAINER -->
+        <div id="sharedShotPlayHost" style="display: none;">
+            <div class="row g-2 mb-2" id="shotPlayRow">
+                <div id="shotChartCol" class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">SHOT CHART &amp; CONTROLS</h2>
+                            <span id="zoneMeasureText" class="x-small font-mono bg-dark text-white px-2 py-0.5 rounded">Hover court to measure</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="bg-light border rounded p-2 mb-2" style="max-width:740px;margin:0 auto;">
+                                <div class="row g-2">
+                                    <div class="col-12 col-sm-4">
+                                        <button type="button" class="btn btn-sm btn-dark w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#allPlayersModal">
+                                            <i class="bi bi-people-fill me-1"></i><span id="allPlayersBtnLabel">All Players</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-6 col-sm-4">
+                                        <button type="button" class="btn btn-sm btn-outline-dark w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#shotsFilterModal">
+                                            <i class="bi bi-funnel-fill me-1"></i><span id="allShotsBtnLabel">All Shots</span>
+                                        </button>
+                                    </div>
+                                    <div class="col-6 col-sm-4">
+                                        <button type="button" class="btn btn-sm btn-outline-dark w-100 fw-bold" data-bs-toggle="modal" data-bs-target="#quartersFilterModal">
+                                            <i class="bi bi-clock-fill me-1"></i><span id="allQuartersBtnLabel">All Quarters</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-2 pt-2 border-top x-small">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <span><strong class="text-success">O</strong> Made</span>
+                                        <span><strong class="text-danger">✕</strong> Missed</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button type="button" id="toggleSelectBoxBtn" class="btn btn-sm btn-outline-secondary py-0.5 px-2 x-small fw-bold">
+                                            Select Box: <span id="selectBoxState">Off</span>
+                                        </button>
+                                        <button type="button" id="resetShotFiltersBtn" class="btn btn-sm btn-outline-dark py-0.5 px-2 x-small fw-bold">Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="shotSelectBoxRect" class="position-absolute border border-warning bg-warning bg-opacity-10" style="display:none;pointer-events:none;z-index:22;"></div>
+
+                            <div class="at-court-box">
+                                <div id="shotHoverTip" class="bg-dark text-white rounded px-2 py-1 x-small shadow">
+                                    <div id="tipPlayer" class="fw-bold text-warning">Player</div>
+                                    <div id="tipDetail">3PT &bull; 26.0 ft</div>
+                                </div>
+                                <div id="courtFeetTag" class="bg-dark text-warning font-mono x-small px-2 py-0.5 rounded">0.0 ft</div>
+
+                                <svg id="fullCourtSvg" viewBox="0 0 1000 520" class="w-100 h-100">
+                                    <rect width="1000" height="520" fill="#0d1d2c" />
+                                    <rect x="40" y="40" width="920" height="440" fill="none" stroke="#334155" stroke-width="4" />
+                                    <line x1="500" y1="40" x2="500" y2="480" stroke="#334155" stroke-width="4" />
+                                    <circle cx="500" cy="260" r="66" fill="#081420" stroke="#e86a17" stroke-width="2.5" />
+                                    <text x="500" y="264" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">ATHLETECH</text>
+
+                                    <rect x="40" y="170" width="220" height="180" fill="rgba(232, 106, 23, 0.06)" stroke="#475569" stroke-width="2" />
+                                    <path d="M 260 200 A 60 60 0 0 1 260 320" fill="none" stroke="#475569" stroke-width="2" />
+                                    <circle cx="78" cy="260" r="10" fill="none" stroke="#e86a17" stroke-width="3.5" />
+                                    <path d="M 40 70 L 190 70 A 245 210 0 0 1 190 450 L 40 450" fill="none" stroke="#64748b" stroke-width="2" />
+
+                                    <rect x="740" y="170" width="220" height="180" fill="rgba(23, 126, 70, 0.06)" stroke="#475569" stroke-width="2" />
+                                    <path d="M 740 200 A 60 60 0 0 0 740 320" fill="none" stroke="#475569" stroke-width="2" />
+                                    <circle cx="922" cy="260" r="10" fill="none" stroke="#177e46" stroke-width="3.5" />
+                                    <path d="M 960 70 L 810 70 A 245 210 0 0 0 810 450 L 960 450" fill="none" stroke="#64748b" stroke-width="2" />
+
+                                    <g id="courtShotsGroup"></g>
+                                </svg>
+                            </div>
+
+                            <div id="summaryViewPbpWrap" class="mt-2 pt-2 border-top d-flex justify-content-end" style="max-width:740px;margin:0 auto;">
+                                <button type="button" id="viewPlayByPlayBtn" class="btn btn-sm btn-dark fw-bold">
+                                    View Play By Play <i class="bi bi-arrow-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div id="playLogCol" class="col-12 col-lg-5" style="display: none;">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">SHOT / PLAY-BY-PLAY LOG</h2>
+                            <span id="activityCountBadge" class="badge bg-light text-dark font-mono">10 Plays</span>
+                        </div>
+                        <div class="p-2 at-roster-scroll-y" style="max-height: 520px;" id="activityLogFeed">
+                            <div class="d-flex align-items-center justify-content-between gap-2 p-2 border rounded bg-light mb-1">
+                                <div class="min-w-0">
+                                    <div class="x-small fw-bold text-truncate">M. Obi</div>
+                                    <div class="x-small text-muted font-mono">3PT &bull; 26.8 ft &bull; Q4</div>
+                                </div>
+                                <span class="badge bg-danger x-small">MISS</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 p-2 border rounded bg-light mb-1">
+                                <div class="min-w-0">
+                                    <div class="x-small fw-bold text-truncate">S. Ajegbeyi</div>
+                                    <div class="x-small text-muted font-mono">2PT &bull; 5.1 ft &bull; Q4</div>
+                                </div>
+                                <span class="badge bg-success x-small">MADE</span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 p-2 border rounded bg-light mb-1">
+                                <div class="min-w-0">
+                                    <div class="x-small fw-bold text-truncate">D. Carter</div>
+                                    <div class="x-small text-muted font-mono">3PT &bull; 28.3 ft &bull; Q4</div>
+                                </div>
+                                <span class="badge bg-success x-small">MADE</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. SUMMARY / RECAP TAB PANEL -->
+        <div id="tab-summary-panel">
+
+            <!-- FULL 12-COL VIDEO HIGHLIGHTS -->
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">VIDEO HIGHLIGHTS</h2>
+                            <span class="badge bg-warning text-dark x-small">02:14</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="position-relative rounded overflow-hidden bg-dark" style="aspect-ratio: 16 / 9; max-height: 400px; width: 100%;">
+                                <img src="../static/img/IMG_0934.PNG" alt="Game Highlight" class="w-100 h-100 object-fit-cover opacity-50">
+                                <button type="button" id="playHighlightBtn" class="btn btn-light rounded-circle position-absolute top-50 start-50 translate-middle shadow" style="width:56px;height:56px;" aria-label="Play highlight">
+                                    <i class="bi bi-play-fill fs-2 text-dark"></i>
+                                </button>
+                            </div>
+                            <div id="highlightStatusNote" class="small fw-bold text-dark mt-2">
+                                Q4 Clutch Run: Titan Hoops outscore City Ballers 24–18 to seal victory.
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- SHOOTING SPLITS (6) & TEAM COMPARISON + MAX PTS IN A ROW / BIGGEST LEAD (6) -->
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">SHOOTING SPLITS</h2>
+                            <span class="x-small text-white-50">Scroll on mobile</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-1">Titan Hoops</div>
+                            <div class="at-pie-scroll mb-2">
+                                <div class="at-pie-card" data-made="31" data-att="64" data-color="#e86a17">
+                                    <div class="x-small fw-bold text-muted">FIELD GOALS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">31-64</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-accent mt-1">48.4%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="9" data-att="25" data-color="#e86a17">
+                                    <div class="x-small fw-bold text-muted">3-POINTERS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">9-25</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-accent mt-1">36.0%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="22" data-att="39" data-color="#e86a17">
+                                    <div class="x-small fw-bold text-muted">2-POINTERS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">22-39</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-accent mt-1">56.4%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="13" data-att="17" data-color="#e86a17">
+                                    <div class="x-small fw-bold text-muted">FREE THROWS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">13-17</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-accent mt-1">76.5%</div>
+                                </div>
+                            </div>
+
+                            <div class="x-small fw-bold text-uppercase text-at-green mb-1">City Ballers</div>
+                            <div class="at-pie-scroll">
+                                <div class="at-pie-card" data-made="30" data-att="66" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">FIELD GOALS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">30-66</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">45.5%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="8" data-att="25" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">3-POINTERS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">8-25</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">32.0%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="22" data-att="41" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">2-POINTERS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">22-41</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">53.7%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="11" data-att="13" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">FREE THROWS</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">11-13</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">84.6%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">TEAM COMPARISON</h2>
+                            <span class="x-small font-mono text-white-50">AXIS: 0–90</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between align-items-center pb-1 mb-1 border-bottom x-small fw-bold">
+                                <span class="text-at-accent">Titan Hoops</span>
+                                <span class="text-at-green">City Ballers</span>
+                            </div>
+
+                            <div id="sharedAxisComparisonList">
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">84</span><div class="at-bar-fill" style="width:93%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">PTS</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:88%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">79</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">64</span><div class="at-bar-fill" style="width:71%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">FGA</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:73%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">66</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">31</span><div class="at-bar-fill" style="width:34%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">FGM</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:33%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">30</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">25</span><div class="at-bar-fill" style="width:28%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">3PA</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:28%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">25</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">9</span><div class="at-bar-fill" style="width:10%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">3PM</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:9%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">8</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">17</span><div class="at-bar-fill" style="width:19%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">FTA</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:14%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">13</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">13</span><div class="at-bar-fill" style="width:14%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">FTM</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:12%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">11</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">13</span><div class="at-bar-fill" style="width:14%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">OREB</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:13%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">12</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">31</span><div class="at-bar-fill" style="width:34%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">DREB</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:30%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">27</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">44</span><div class="at-bar-fill" style="width:49%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">REB</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:43%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">39</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">22</span><div class="at-bar-fill" style="width:24%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">AST</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:20%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">18</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">6</span><div class="at-bar-fill" style="width:7%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">BLK</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:4%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">4</span></div></div>
+                                <div class="at-d12-row"><div class="at-d12-side at-d12-side--left"><span class="fw-bold text-at-accent">11</span><div class="at-bar-fill" style="width:12%;background:var(--at-orange);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">TOV</div><div class="at-d12-side at-d12-side--right"><div class="at-bar-fill" style="width:12%;background:var(--at-green);border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-green">11</span></div></div>
+                            </div>
+
+                            <!-- MAX PTS IN A ROW & BIGGEST LEAD UNDER TEAM COMPARISON -->
+                            <div class="at-run-lead-grid">
+                                <div class="at-run-lead-box">
+                                    <div class="at-run-lead-metric">
+                                        <span class="at-run-lead-num text-at-accent">10</span>
+                                        <span class="at-run-lead-lbl">MAX PTS IN A ROW</span>
+                                    </div>
+                                    <div class="at-run-lead-metric">
+                                        <span class="at-run-lead-num text-at-accent">9</span>
+                                        <span class="at-run-lead-lbl">BIGGEST LEAD</span>
+                                    </div>
+                                </div>
+                                <div class="at-run-lead-box">
+                                    <div class="at-run-lead-metric">
+                                        <span class="at-run-lead-num text-at-green">8</span>
+                                        <span class="at-run-lead-lbl">MAX PTS IN A ROW</span>
+                                    </div>
+                                    <div class="at-run-lead-metric">
+                                        <span class="at-run-lead-num text-at-green">6</span>
+                                        <span class="at-run-lead-lbl">BIGGEST LEAD</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- GAME LEADERS (6) & SCORE TREND (6) -->
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">GAME LEADERS</h2>
+                        </div>
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between align-items-center px-1 pb-1 border-bottom x-small fw-bold text-muted">
+                                <span class="text-at-accent">TH</span>
+                                <span>STAT</span>
+                                <span class="text-at-green">CB</span>
+                            </div>
+                            <div class="at-leader-row">
+                                <div class="at-leader-side">
+                                    <img src="../static/img/IMG_0934.PNG" alt="D. Carter" class="at-leader-ring" style="border-color: var(--at-orange);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">24</div>
+                                        <div class="x-small fw-bold text-truncate">D. Carter <span class="text-muted">#7</span></div>
+                                        <div class="x-small text-muted font-mono">9/16 FG, 2/2 FT</div>
+                                    </div>
+                                </div>
+                                <div class="text-center"><span class="badge bg-light text-dark border x-small fw-bold">Points</span></div>
+                                <div class="at-leader-side at-leader-side--right">
+                                    <img src="../static/img/IMG_0934.PNG" alt="M. Obi" class="at-leader-ring" style="border-color: var(--at-green);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">25</div>
+                                        <div class="x-small fw-bold text-truncate">M. Obi <span class="text-muted">#15</span></div>
+                                        <div class="x-small text-muted font-mono">10/19 FG, 3/4 FT</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="at-leader-row">
+                                <div class="at-leader-side">
+                                    <img src="../static/img/IMG_0934.PNG" alt="S. Ajegbeyi" class="at-leader-ring" style="border-color: var(--at-orange);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">12</div>
+                                        <div class="x-small fw-bold text-truncate">S. Ajegbeyi <span class="text-muted">#24</span></div>
+                                        <div class="x-small text-muted font-mono">8 DREB, 4 OREB</div>
+                                    </div>
+                                </div>
+                                <div class="text-center"><span class="badge bg-light text-dark border x-small fw-bold">Rebounds</span></div>
+                                <div class="at-leader-side at-leader-side--right">
+                                    <img src="../static/img/IMG_0934.PNG" alt="M. Obi" class="at-leader-ring" style="border-color: var(--at-green);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">12</div>
+                                        <div class="x-small fw-bold text-truncate">M. Obi <span class="text-muted">#15</span></div>
+                                        <div class="x-small text-muted font-mono">9 DREB, 3 OREB</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="at-leader-row">
+                                <div class="at-leader-side">
+                                    <img src="../static/img/IMG_0934.PNG" alt="D. Carter" class="at-leader-ring" style="border-color: var(--at-orange);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">7</div>
+                                        <div class="x-small fw-bold text-truncate">D. Carter <span class="text-muted">#7</span></div>
+                                        <div class="x-small text-muted font-mono">2 TO, 34 MIN</div>
+                                    </div>
+                                </div>
+                                <div class="text-center"><span class="badge bg-light text-dark border x-small fw-bold">Assists</span></div>
+                                <div class="at-leader-side at-leader-side--right">
+                                    <img src="../static/img/IMG_0934.PNG" alt="S. Bakare" class="at-leader-ring" style="border-color: var(--at-green);">
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">8</div>
+                                        <div class="x-small fw-bold text-truncate">S. Bakare <span class="text-muted">#10</span></div>
+                                        <div class="x-small text-muted font-mono">3 TO, 32 MIN</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">SCORE TREND</h2>
+                            <span class="x-small font-mono">
+                                <span class="text-at-accent fw-bold">TH</span> &bull; <span class="text-at-green fw-bold">CB</span>
+                            </span>
+                        </div>
+                        <div class="p-2 position-relative">
+                            <svg id="scoreTrendSvg" viewBox="0 0 600 210" class="w-100 bg-light border rounded" style="height: 215px;"></svg>
+                            <div id="trendHoverTip" class="position-fixed bg-dark text-white x-small px-2 py-1 rounded shadow" style="opacity:0;pointer-events:none;z-index:50;"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- STARTERS HALF-COURT -->
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">STARTERS HALF-COURT</h2>
+                        </div>
+                        <div class="p-2">
+                            <div class="row g-2">
+                                <!-- Home Starters Half-Court -->
+                                <div class="col-12 col-md-6">
+                                    <div class="at-starters-court-card" style="border: 1px solid rgba(232, 106, 23, 0.45);">
+                                        <div class="at-court-top-badges">
+                                            <div class="at-court-stat-pill">
+                                                <div class="x-small text-white-50">+/-</div>
+                                                <div class="font-mono small fw-bold text-at-accent">+5</div>
+                                            </div>
+                                            <div class="at-court-stat-pill">
+                                                <div class="x-small text-white-50">POSS</div>
+                                                <div class="font-mono small fw-bold text-white">78</div>
+                                            </div>
+                                        </div>
+
+                                        <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events:none;" viewBox="0 0 500 500">
+                                            <path d="M 55 455 L 55 360 C 80 260, 150 195, 250 190 C 330 185, 420 260, 445 360 L 445 455" fill="none" stroke="rgba(232,106,23,.35)" stroke-width="2" />
+                                            <line x1="165" y1="280" x2="165" y2="455" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <line x1="335" y1="280" x2="335" y2="455" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <line x1="165" y1="280" x2="335" y2="280" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <path d="M 205 280 A 45 45 0 0 1 295 280" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <path d="M 205 430 A 45 45 0 0 1 295 430" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                        </svg>
+
+                                        <div class="at-player-node" style="left:50%; top:29%;">
+                                            <div class="at-player-avatar-lg text-at-accent border-warning">PG</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-accent">D. Carter</div>
+                                                <div class="at-player-sub-stats">24 PTS &bull; 5 REB &bull; 7 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:21%; top:46%;">
+                                            <div class="at-player-avatar-lg text-at-accent border-warning">SG</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-accent">K. Adeboye</div>
+                                                <div class="at-player-sub-stats">10 PTS &bull; 8 REB &bull; 3 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:79%; top:46%;">
+                                            <div class="at-player-avatar-lg text-at-accent border-warning">SF</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-accent">D. Musa</div>
+                                                <div class="at-player-sub-stats">16 PTS &bull; 8 REB &bull; 4 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:32%; top:76%;">
+                                            <div class="at-player-avatar-lg text-at-accent border-warning">PF</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-accent">S. Ajegbeyi</div>
+                                                <div class="at-player-sub-stats">22 PTS &bull; 12 REB &bull; 5 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:68%; top:76%;">
+                                            <div class="at-player-avatar-lg text-at-accent border-warning">C</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-accent">T. Bello</div>
+                                                <div class="at-player-sub-stats">12 PTS &bull; 11 REB &bull; 3 AST</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="at-court-footer-bar">
+                                            <span class="small fw-bold text-at-accent text-truncate">Titan Hoops Starters</span>
+                                            <span class="x-small font-mono fw-bold text-at-accent text-uppercase">ATHLETECH &bull; SOLOMON EZRA</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Away Starters Half-Court -->
+                                <div class="col-12 col-md-6">
+                                    <div class="at-starters-court-card" style="border: 1px solid rgba(23, 126, 70, 0.45);">
+                                        <div class="at-court-top-badges">
+                                            <div class="at-court-stat-pill">
+                                                <div class="x-small text-white-50">+/-</div>
+                                                <div class="font-mono small fw-bold text-at-green">-5</div>
+                                            </div>
+                                            <div class="at-court-stat-pill">
+                                                <div class="x-small text-white-50">POSS</div>
+                                                <div class="font-mono small fw-bold text-white">78</div>
+                                            </div>
+                                        </div>
+
+                                        <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events:none;" viewBox="0 0 500 500">
+                                            <path d="M 55 455 L 55 360 C 80 260, 150 195, 250 190 C 330 185, 420 260, 445 360 L 445 455" fill="none" stroke="rgba(23,126,70,.38)" stroke-width="2" />
+                                            <line x1="165" y1="280" x2="165" y2="455" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <line x1="335" y1="280" x2="335" y2="455" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <line x1="165" y1="280" x2="335" y2="280" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <path d="M 205 280 A 45 45 0 0 1 295 280" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                            <path d="M 205 430 A 45 45 0 0 1 295 430" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="2" />
+                                        </svg>
+
+                                        <div class="at-player-node" style="left:50%; top:29%;">
+                                            <div class="at-player-avatar-lg text-at-green border-success">PG</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-green">S. Bakare</div>
+                                                <div class="at-player-sub-stats">19 PTS &bull; 5 REB &bull; 8 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:21%; top:46%;">
+                                            <div class="at-player-avatar-lg text-at-green border-success">SG</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-green">C. Nwosu</div>
+                                                <div class="at-player-sub-stats">11 PTS &bull; 4 REB &bull; 2 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:79%; top:46%;">
+                                            <div class="at-player-avatar-lg text-at-green border-success">SF</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-green">E. Okafor</div>
+                                                <div class="at-player-sub-stats">15 PTS &bull; 9 REB &bull; 3 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:32%; top:76%;">
+                                            <div class="at-player-avatar-lg text-at-green border-success">PF</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-green">M. Obi</div>
+                                                <div class="at-player-sub-stats">25 PTS &bull; 12 REB &bull; 4 AST</div>
+                                            </div>
+                                        </div>
+                                        <div class="at-player-node" style="left:68%; top:76%;">
+                                            <div class="at-player-avatar-lg text-at-green border-success">C</div>
+                                            <div class="at-player-badge-box">
+                                                <div class="at-player-name-label text-at-green">I. Danjuma</div>
+                                                <div class="at-player-sub-stats">9 PTS &bull; 9 REB &bull; 1 AST</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="at-court-footer-bar">
+                                            <span class="small fw-bold text-at-green text-truncate">City Ballers Starters</span>
+                                            <span class="x-small font-mono fw-bold text-at-green text-uppercase">ATHLETECH &bull; SOLOMON EZRA</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- SHOT CHART SLOT IN SUMMARY -->
+            <div id="summaryShotSlot"></div>
+        </div>
+
+        <!-- 2. BOX SCORE TAB PANEL (ONLY BOX SCORE + GLOSSARY TERMS) -->
+        <div id="tab-boxscore-panel" style="display: none;">
+            <div class="at-box mb-2">
+                <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                    <h2 class="at-box-title text-at-accent">TITAN HOOPS BOX SCORE</h2>
+                    <span class="x-small text-white-50 font-mono">TH</span>
+                </div>
+                <div class="at-sticky-box-wrap">
+                    <table class="table table-sm table-hover align-middle mb-0 at-sticky-box" id="homeBoxTable">
+                        <thead>
+                            <tr>
+                                <th class="at-sticky-col">NAME</th>
+                                <th class="text-end">MIN</th><th class="text-end">PTS</th><th class="text-end">REB</th><th class="text-end">AST</th>
+                                <th class="text-end">FGM</th><th class="text-end">FGA</th><th class="text-end">FG%</th>
+                                <th class="text-end">3PM</th><th class="text-end">3PA</th><th class="text-end">3P%</th>
+                                <th class="text-end">FTM</th><th class="text-end">FTA</th><th class="text-end">FT%</th>
+                                <th class="text-end">OREB</th><th class="text-end">DREB</th><th class="text-end">REB</th>
+                                <th class="text-end">BLK</th><th class="text-end">STL</th><th class="text-end">TOV</th><th class="text-end">PF</th>
+                                <th class="text-end">+/-</th><th class="text-end">EFF</th><th class="text-end">DEF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="at-sticky-col">D. Carter <span class="text-muted x-small">#7</span></td><td class="text-end">34</td><td class="text-end fw-bold">24</td><td class="text-end fw-bold">5</td><td class="text-end">7</td><td class="text-end">9</td><td class="text-end">16</td><td class="text-end">56.3</td><td class="text-end">4</td><td class="text-end">9</td><td class="text-end">44.4</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">100.0</td><td class="text-end">1</td><td class="text-end">4</td><td class="text-end">5</td><td class="text-end">0</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end fw-bold text-success">+8</td><td class="text-end">25</td><td class="text-end">6</td></tr>
+                            <tr><td class="at-sticky-col">S. Ajegbeyi <span class="text-muted x-small">#24</span></td><td class="text-end">33</td><td class="text-end fw-bold">22</td><td class="text-end fw-bold">12</td><td class="text-end">5</td><td class="text-end">8</td><td class="text-end">15</td><td class="text-end">53.3</td><td class="text-end">2</td><td class="text-end">5</td><td class="text-end">40.0</td><td class="text-end">4</td><td class="text-end">5</td><td class="text-end">80.0</td><td class="text-end">4</td><td class="text-end">8</td><td class="text-end">12</td><td class="text-end">2</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end fw-bold text-success">+7</td><td class="text-end">31</td><td class="text-end">11</td></tr>
+                            <tr><td class="at-sticky-col">D. Musa <span class="text-muted x-small">#11</span></td><td class="text-end">31</td><td class="text-end fw-bold">16</td><td class="text-end fw-bold">8</td><td class="text-end">4</td><td class="text-end">6</td><td class="text-end">13</td><td class="text-end">46.2</td><td class="text-end">1</td><td class="text-end">4</td><td class="text-end">25.0</td><td class="text-end">3</td><td class="text-end">4</td><td class="text-end">75.0</td><td class="text-end">2</td><td class="text-end">6</td><td class="text-end">8</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end fw-bold text-success">+4</td><td class="text-end">22</td><td class="text-end">9</td></tr>
+                            <tr><td class="at-sticky-col">T. Bello <span class="text-muted x-small">#32</span></td><td class="text-end">28</td><td class="text-end fw-bold">12</td><td class="text-end fw-bold">11</td><td class="text-end">3</td><td class="text-end">5</td><td class="text-end">11</td><td class="text-end">45.5</td><td class="text-end">0</td><td class="text-end">1</td><td class="text-end">0.0</td><td class="text-end">2</td><td class="text-end">4</td><td class="text-end">50.0</td><td class="text-end">4</td><td class="text-end">7</td><td class="text-end">11</td><td class="text-end">2</td><td class="text-end">1</td><td class="text-end">3</td><td class="text-end">4</td><td class="text-end fw-bold text-success">+3</td><td class="text-end">19</td><td class="text-end">10</td></tr>
+                            <tr><td class="at-sticky-col">K. Adeboye <span class="text-muted x-small">#3</span></td><td class="text-end">26</td><td class="text-end fw-bold">10</td><td class="text-end fw-bold">8</td><td class="text-end">3</td><td class="text-end">3</td><td class="text-end">9</td><td class="text-end">33.3</td><td class="text-end">2</td><td class="text-end">6</td><td class="text-end">33.3</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end">66.7</td><td class="text-end">2</td><td class="text-end">6</td><td class="text-end">8</td><td class="text-end">1</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end fw-bold text-success">+3</td><td class="text-end">15</td><td class="text-end">8</td></tr>
+                            <tr class="table-secondary fw-bold"><td class="at-sticky-col bg-light">TITAN HOOPS TEAM</td><td class="text-end">152</td><td class="text-end">84</td><td class="text-end">44</td><td class="text-end">22</td><td class="text-end">31</td><td class="text-end">64</td><td class="text-end">48.4</td><td class="text-end">9</td><td class="text-end">25</td><td class="text-end">36.0</td><td class="text-end">13</td><td class="text-end">18</td><td class="text-end">72.2</td><td class="text-end">13</td><td class="text-end">31</td><td class="text-end">44</td><td class="text-end">6</td><td class="text-end">7</td><td class="text-end">11</td><td class="text-end">13</td><td class="text-end">+25</td><td class="text-end">116</td><td class="text-end">44</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="at-box mb-2">
+                <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                    <h2 class="at-box-title text-at-green">CITY BALLERS BOX SCORE</h2>
+                    <span class="x-small text-white-50 font-mono">CB</span>
+                </div>
+                <div class="at-sticky-box-wrap">
+                    <table class="table table-sm table-hover align-middle mb-0 at-sticky-box" id="awayBoxTable">
+                        <thead>
+                            <tr>
+                                <th class="at-sticky-col">NAME</th>
+                                <th class="text-end">MIN</th><th class="text-end">PTS</th><th class="text-end">REB</th><th class="text-end">AST</th>
+                                <th class="text-end">FGM</th><th class="text-end">FGA</th><th class="text-end">FG%</th>
+                                <th class="text-end">3PM</th><th class="text-end">3PA</th><th class="text-end">3P%</th>
+                                <th class="text-end">FTM</th><th class="text-end">FTA</th><th class="text-end">FT%</th>
+                                <th class="text-end">OREB</th><th class="text-end">DREB</th><th class="text-end">REB</th>
+                                <th class="text-end">BLK</th><th class="text-end">STL</th><th class="text-end">TOV</th><th class="text-end">PF</th>
+                                <th class="text-end">+/-</th><th class="text-end">EFF</th><th class="text-end">DEF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="at-sticky-col">M. Obi <span class="text-muted x-small">#15</span></td><td class="text-end">35</td><td class="text-end fw-bold">25</td><td class="text-end fw-bold">12</td><td class="text-end">4</td><td class="text-end">10</td><td class="text-end">19</td><td class="text-end">52.6</td><td class="text-end">2</td><td class="text-end">6</td><td class="text-end">33.3</td><td class="text-end">3</td><td class="text-end">4</td><td class="text-end">75.0</td><td class="text-end">3</td><td class="text-end">9</td><td class="text-end">12</td><td class="text-end">2</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end fw-bold text-danger">-4</td><td class="text-end">32</td><td class="text-end">12</td></tr>
+                            <tr><td class="at-sticky-col">S. Bakare <span class="text-muted x-small">#10</span></td><td class="text-end">32</td><td class="text-end fw-bold">19</td><td class="text-end fw-bold">5</td><td class="text-end">8</td><td class="text-end">7</td><td class="text-end">16</td><td class="text-end">43.8</td><td class="text-end">3</td><td class="text-end">8</td><td class="text-end">37.5</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">100.0</td><td class="text-end">1</td><td class="text-end">4</td><td class="text-end">5</td><td class="text-end">0</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end">2</td><td class="text-end fw-bold text-danger">-5</td><td class="text-end">21</td><td class="text-end">6</td></tr>
+                            <tr><td class="at-sticky-col">E. Okafor <span class="text-muted x-small">#21</span></td><td class="text-end">30</td><td class="text-end fw-bold">15</td><td class="text-end fw-bold">9</td><td class="text-end">3</td><td class="text-end">6</td><td class="text-end">13</td><td class="text-end">46.2</td><td class="text-end">1</td><td class="text-end">4</td><td class="text-end">25.0</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">100.0</td><td class="text-end">3</td><td class="text-end">6</td><td class="text-end">9</td><td class="text-end">1</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end fw-bold text-danger">-3</td><td class="text-end">20</td><td class="text-end">8</td></tr>
+                            <tr><td class="at-sticky-col">C. Nwosu <span class="text-muted x-small">#4</span></td><td class="text-end">28</td><td class="text-end fw-bold">11</td><td class="text-end fw-bold">4</td><td class="text-end">2</td><td class="text-end">4</td><td class="text-end">10</td><td class="text-end">40.0</td><td class="text-end">1</td><td class="text-end">5</td><td class="text-end">20.0</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">100.0</td><td class="text-end">1</td><td class="text-end">3</td><td class="text-end">4</td><td class="text-end">0</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end fw-bold text-danger">-6</td><td class="text-end">10</td><td class="text-end">4</td></tr>
+                            <tr><td class="at-sticky-col">I. Danjuma <span class="text-muted x-small">#34</span></td><td class="text-end">26</td><td class="text-end fw-bold">9</td><td class="text-end fw-bold">9</td><td class="text-end">1</td><td class="text-end">3</td><td class="text-end">8</td><td class="text-end">37.5</td><td class="text-end">1</td><td class="text-end">2</td><td class="text-end">50.0</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end">66.7</td><td class="text-end">4</td><td class="text-end">5</td><td class="text-end">9</td><td class="text-end">1</td><td class="text-end">0</td><td class="text-end">2</td><td class="text-end">4</td><td class="text-end fw-bold text-danger">-7</td><td class="text-end">13</td><td class="text-end">6</td></tr>
+                            <tr class="table-secondary fw-bold"><td class="at-sticky-col bg-light">CITY BALLERS TEAM</td><td class="text-end">151</td><td class="text-end">79</td><td class="text-end">39</td><td class="text-end">18</td><td class="text-end">30</td><td class="text-end">66</td><td class="text-end">45.5</td><td class="text-end">8</td><td class="text-end">25</td><td class="text-end">32.0</td><td class="text-end">11</td><td class="text-end">13</td><td class="text-end">84.6</td><td class="text-end">12</td><td class="text-end">27</td><td class="text-end">39</td><td class="text-end">4</td><td class="text-end">5</td><td class="text-end">11</td><td class="text-end">14</td><td class="text-end">-25</td><td class="text-end">96</td><td class="text-end">36</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <section class="at-box mb-2">
+                <div class="at-box-header py-2 px-3">
+                    <h2 class="at-box-title">GLOSSARY TERMS</h2>
+                </div>
+                <div class="p-2 small">
+                    <div class="row g-2">
+                        <div class="col-12 col-md-6">
+                            <div><strong>MIN:</strong> Minutes Played</div>
+                            <div><strong>PTS:</strong> Points</div>
+                            <div><strong>REB:</strong> Total Rebounds (OREB + DREB)</div>
+                            <div><strong>AST:</strong> Assists</div>
+                            <div><strong>FGM / FGA / FG%:</strong> Field Goals Made, Attempted &amp; Percentage</div>
+                            <div><strong>3PM / 3PA / 3P%:</strong> 3-Pointers Made, Attempted &amp; Percentage</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div><strong>FTM / FTA / FT%:</strong> Free Throws Made, Attempted &amp; Percentage</div>
+                            <div><strong>OREB / DREB:</strong> Offensive &amp; Defensive Rebounds</div>
+                            <div><strong>BLK / STL / TOV / PF:</strong> Blocks, Steals, Turnovers &amp; Personal Fouls</div>
+                            <div><strong>+/-:</strong> Plus / Minus while player is on court</div>
+                            <div><strong>EFF:</strong> Player Efficiency Rating</div>
+                            <div><strong>DEF:</strong> Defensive Activity / Stops</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 3. PLAY-BY-PLAY TAB PANEL (DISPLAYS BOTH COURT + PLAY-BY-PLAY LOG) -->
+        <div id="tab-playbyplay-panel" style="display: none;">
+            <div id="playbyplayShotSlot"></div>
+        </div>
+
+        <!-- STATIONARY / ALWAYS-VISIBLE SECTIONS: GAME INFO, SCHEDULE & NEWS -->
+        <div id="stationary-bottom-sections" class="row g-2 mb-2">
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header py-2 px-3">
+                        <h2 class="at-box-title">GAME INFORMATION</h2>
+                    </div>
+                    <div class="p-2 small">
+                        <div class="d-flex align-items-start gap-2 py-2 border-bottom">
+                            <i class="bi bi-calendar3 text-muted mt-0.5"></i>
+                            <div class="fw-bold text-dark">11:30 PM WAT, December 7, 2026</div>
+                        </div>
+                        <div class="d-flex align-items-start gap-2 py-2 border-bottom">
+                            <i class="bi bi-geo-alt text-muted mt-0.5"></i>
+                            <div>
+                                <div class="fw-bold text-dark">East Arena</div>
+                                <div class="x-small text-muted">Lagos, NG</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 py-2 border-bottom">
+                            <i class="bi bi-people text-muted"></i>
+                            <span><strong>Attendance:</strong> 6,420</span>
+                        </div>
+                        <div class="d-flex align-items-start gap-2 pt-2">
+                            <i class="bi bi-whistle text-muted mt-0.5"></i>
+                            <div>
+                                <div class="fw-bold text-dark">Officiating Crew</div>
+                                <div class="x-small text-muted">Crew Chief: T. Adewale</div>
+                                <div class="x-small text-muted">Referee: K. Mensah</div>
+                                <div class="x-small text-muted">Umpire: O. Bello</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header py-2 px-3">
+                        <h2 class="at-box-title">GAMES &amp; SCHEDULE</h2>
+                    </div>
+                    <div class="p-2 d-flex flex-column gap-2" id="otherGamesScheduleList">
+                        <div class="at-nba-game-card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-dark x-small font-mono">FINAL</span>
+                                <div class="d-flex gap-2 x-small">
+                                    <a href="game-details-page.html" class="text-decoration-none fw-bold text-dark">Box Score</a>
+                                    <a href="game-details-page.html" class="text-decoration-none fw-bold text-at-accent">Game Details</a>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Lagos Royals" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Lagos Royals</span>
+                                    <span class="x-small text-muted">10–2</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">86</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-1 small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Ibadan Lions" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Ibadan Lions</span>
+                                    <span class="x-small text-muted">8–4</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">91</span>
+                            </div>
+                        </div>
+
+                        <div class="at-nba-game-card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-warning text-dark x-small font-mono">19:00 WAT</span>
+                                <div class="d-flex gap-2 x-small">
+                                    <a href="game-details-page.html" class="text-decoration-none fw-bold text-dark">Box Score</a>
+                                    <a href="game-details-page.html" class="text-decoration-none fw-bold text-at-accent">Game Details</a>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="PH Hoopers" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">PH Hoopers</span>
+                                    <span class="x-small text-muted">7–5</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">—</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-1 small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Abuja Eagles" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Abuja Eagles</span>
+                                    <span class="x-small text-muted">9–3</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                        <h2 class="at-box-title">NEWS</h2>
+                        <a href="news.html" class="x-small text-warning text-decoration-none fw-bold">All News &rsaquo;</a>
+                    </div>
+                    <div class="p-2 d-flex flex-column gap-2" id="gameNewsList">
+                        <a href="news.html" class="d-block p-2 border rounded bg-light text-decoration-none">
+                            <div class="x-small fw-bold text-at-accent">RECAP</div>
+                            <div class="small fw-bold text-dark">Titan Hoops pull away in Q4 behind 24-point surge</div>
+                            <div class="x-small text-muted">2h ago • Premier League</div>
+                        </a>
+                        <a href="news.html" class="d-block p-2 border rounded bg-light text-decoration-none">
+                            <div class="x-small fw-bold text-at-accent">ROTATION</div>
+                            <div class="small fw-bold text-dark">D. Carter logs 34 minutes with 4 threes in East Arena win</div>
+                            <div class="x-small text-muted">4h ago • Team Wire</div>
+                        </a>
+                        <a href="news.html" class="d-block p-2 border rounded bg-light text-decoration-none">
+                            <div class="x-small fw-bold text-at-accent">STANDINGS</div>
+                            <div class="small fw-bold text-dark">Titan Hoops move to 11–1 atop league table</div>
+                            <div class="x-small text-muted">6h ago • League Desk</div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODALS -->
+    <div class="modal fade" id="allPlayersModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header py-2" style="background: var(--at-navy); color: #fff;">
+                    <button type="button" id="modalResetPlayersBtn" class="btn btn-link text-warning p-0 text-decoration-none small fw-bold">Reset</button>
+                    <h5 class="modal-title font-oswald fs-6 mx-auto">PLAYERS</h5>
+                    <button type="button" class="btn btn-link text-white p-0 text-decoration-none small fw-bold" data-bs-dismiss="modal">Done</button>
+                </div>
+                <div class="modal-body p-2">
+                    <div class="btn-group w-100 mb-2">
+                        <button type="button" class="btn btn-sm btn-dark active" id="tabModalHome">Titan Hoops</button>
+                        <button type="button" class="btn btn-sm btn-outline-dark" id="tabModalAway">City Ballers</button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center px-2 py-2 border-bottom">
+                        <span class="small fw-bold">Select All</span>
+                        <input type="checkbox" class="form-check-input" id="modalSelectAllPlayersCheck" checked>
+                    </div>
+                    <div id="modalPlayerChecklist"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="shotsFilterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header py-2" style="background: var(--at-navy); color: #fff;">
+                    <button type="button" id="modalResetShotsBtn" class="btn btn-link text-warning p-0 text-decoration-none small fw-bold">Reset</button>
+                    <h5 class="modal-title font-oswald fs-6 mx-auto">SHOT TYPES</h5>
+                    <button type="button" class="btn btn-link text-white p-0 text-decoration-none small fw-bold" data-bs-dismiss="modal">Done</button>
+                </div>
+                <div class="modal-body p-2" id="modalShotsChecklist"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="quartersFilterModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header py-2" style="background: var(--at-navy); color: #fff;">
+                    <button type="button" id="modalResetQuartersBtn" class="btn btn-link text-warning p-0 text-decoration-none small fw-bold">Reset</button>
+                    <h5 class="modal-title font-oswald fs-6 mx-auto">QUARTERS &amp; OT</h5>
+                    <button type="button" class="btn btn-link text-white p-0 text-decoration-none small fw-bold" data-bs-dismiss="modal">Done</button>
+                </div>
+                <div class="modal-body p-2" id="modalQuartersChecklist"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const shotPlayRow = document.getElementById("shotPlayRow");
+        const shotChartCol = document.getElementById("shotChartCol");
+        const playLogCol = document.getElementById("playLogCol");
+        const summaryShotSlot = document.getElementById("summaryShotSlot");
+        const playbyplayShotSlot = document.getElementById("playbyplayShotSlot");
+        const summaryViewPbpWrap = document.getElementById("summaryViewPbpWrap");
+
+        function activateTab(tabName) {
+            document.querySelectorAll(".at-gd-subnav-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.tab === tabName);
+            });
+
+            document.getElementById("tab-summary-panel").style.display = tabName === "summary" ? "block" : "none";
+            document.getElementById("tab-boxscore-panel").style.display = tabName === "boxscore" ? "block" : "none";
+            document.getElementById("tab-playbyplay-panel").style.display = tabName === "playbyplay" ? "block" : "none";
+
+            if (tabName === "summary") {
+                summaryShotSlot.appendChild(shotPlayRow);
+                shotChartCol.className = "col-12";
+                playLogCol.style.display = "none";
+                summaryViewPbpWrap.style.display = "flex";
+            } else if (tabName === "playbyplay") {
+                playbyplayShotSlot.appendChild(shotPlayRow);
+                shotChartCol.className = "col-12 col-lg-7";
+                playLogCol.style.display = "block";
+                summaryViewPbpWrap.style.display = "none";
+            }
+        }
+
+        document.querySelectorAll(".at-gd-subnav-btn").forEach(btn => {
+            btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+        });
+
+        document.getElementById("viewPlayByPlayBtn").addEventListener("click", () => {
+            activateTab("playbyplay");
+            window.scrollTo({ top: document.querySelector(".at-gd-subnav").offsetTop - 48, behavior: "smooth" });
+        });
+
+        document.getElementById("playHighlightBtn").addEventListener("click", () => {
+            document.getElementById("highlightStatusNote").textContent =
+                "Playing Q4 Highlights (02:14): D. Carter deep 3PT + S. Ajegbeyi putback dunk.";
+        });
+
+        function hydrateShootingPieRings() {
+            document.querySelectorAll(".at-pie-card").forEach(card => {
+                const slot = card.querySelector(".at-pie-ring-slot");
+                if (!slot) return;
+                const made = Number(card.dataset.made || 0);
+                const total = Number(card.dataset.att || 0);
+                const color = card.dataset.color || "#e86a17";
+                const size = 54, cx = 27, cy = 27, r = 20;
+
+                if (!total || made <= 0) {
+                    slot.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="mx-auto d-block"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dbe3ec" stroke-width="6.5" /></svg>`;
+                    return;
+                }
+                const frac = Math.min(1, made / total);
+                const angle = frac * Math.PI * 2;
+                const x2 = cx + r * Math.sin(angle);
+                const y2 = cy - r * Math.cos(angle);
+                const largeArc = frac > 0.5 ? 1 : 0;
+                slot.innerHTML = `
+                    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" class="mx-auto d-block">
+                        <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dbe3ec" stroke-width="6.5" />
+                        <path d="M ${cx} ${cy - r} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}" fill="none" stroke="${color}" stroke-width="6.5" stroke-linecap="round" />
+                    </svg>
+                `;
+            });
+        }
+
+        function renderScoreTrend() {
+            const svg = document.getElementById("scoreTrendSvg");
+            const tip = document.getElementById("trendHoverTip");
+            const pts = [
+                { label: "Start (0-0)", h: 0, a: 0, q: "Q1" },
+                { label: "End Q1 • CB 22 - TH 21", h: 21, a: 22, q: "Q1" },
+                { label: "Half • TIED 40 - 40", h: 40, a: 40, q: "Q2" },
+                { label: "End Q3 • CB 61 - TH 60", h: 60, a: 61, q: "Q3" },
+                { label: "Final • TH 84 - CB 79", h: 84, a: 79, q: "Q4" }
+            ];
+            const W = 600, H = 210, pL = 36, pR = 16, pT = 16, pB = 26;
+            const cW = W - pL - pR, cH = H - pT - pB, yMax = 100;
+            const xAt = i => pL + (i / (pts.length - 1)) * cW;
+            const yAt = v => pT + cH - (v / yMax) * cH;
+
+            let html = "";
+            for (let g = 0; g <= 4; g++) {
+                const v = g * 25;
+                const y = yAt(v);
+                html += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#cbd5e1" stroke-width="1" />`;
+                html += `<text x="${pL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b" font-family="monospace">${v}</text>`;
+            }
+            const hPoly = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.h).toFixed(1)}`).join(" ");
+            const aPoly = pts.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.a).toFixed(1)}`).join(" ");
+            html += `<polyline fill="none" stroke="#177e46" stroke-width="2.5" points="${aPoly}" />`;
+            html += `<polyline fill="none" stroke="#e86a17" stroke-width="2.5" points="${hPoly}" />`;
+
+            pts.forEach((p, i) => {
+                const cx = xAt(i).toFixed(1);
+                html += `<circle cx="${cx}" cy="${yAt(p.h).toFixed(1)}" r="4" fill="#e86a17" class="trend-pt" style="cursor:pointer" data-txt="${p.label}" />`;
+                html += `<circle cx="${cx}" cy="${yAt(p.a).toFixed(1)}" r="4" fill="#177e46" class="trend-pt" style="cursor:pointer" data-txt="${p.label}" />`;
+                html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#334155" font-family="monospace">${p.q}</text>`;
+            });
+
+            svg.innerHTML = html;
+            svg.querySelectorAll(".trend-pt").forEach(el => {
+                el.addEventListener("mouseenter", (e) => {
+                    tip.textContent = el.dataset.txt;
+                    tip.style.left = `${e.clientX + 10}px`;
+                    tip.style.top = `${e.clientY - 24}px`;
+                    tip.style.opacity = "1";
+                });
+                el.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+            });
+        }
+
+        const courtShots = [
+            { player: "D. Carter", period: "Q1", is3pt: true, made: true, dist: "26.1", x: 245, y: 110 },
+            { player: "M. Obi", period: "Q1", is3pt: false, made: true, dist: "12.4", x: 825, y: 215 },
+            { player: "S. Ajegbeyi", period: "Q1", is3pt: false, made: true, dist: "4.2", x: 112, y: 255 },
+            { player: "K. Adeboye", period: "Q2", is3pt: true, made: false, dist: "25.4", x: 225, y: 395 },
+            { player: "S. Bakare", period: "Q2", is3pt: true, made: true, dist: "27.0", x: 755, y: 120 },
+            { player: "D. Musa", period: "Q3", is3pt: false, made: true, dist: "6.0", x: 132, y: 275 },
+            { player: "E. Okafor", period: "Q3", is3pt: false, made: false, dist: "15.8", x: 785, y: 310 },
+            { player: "D. Carter", period: "Q4", is3pt: true, made: true, dist: "28.3", x: 255, y: 175 },
+            { player: "S. Ajegbeyi", period: "Q4", is3pt: false, made: true, dist: "5.1", x: 124, y: 245 },
+            { player: "M. Obi", period: "Q4", is3pt: true, made: false, dist: "26.8", x: 760, y: 390 }
+        ];
+
+        function renderShotMarkers() {
+            const group = document.getElementById("courtShotsGroup");
+            const svg = document.getElementById("fullCourtSvg");
+            const tip = document.getElementById("shotHoverTip");
+            group.innerHTML = "";
+
+            courtShots.forEach(s => {
+                const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                g.setAttribute("transform", `translate(${s.x}, ${s.y})`);
+                g.style.cursor = "pointer";
+
+                if (s.made) {
+                    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    c.setAttribute("r", "6.5");
+                    c.setAttribute("fill", "none");
+                    c.setAttribute("stroke", "#22c55e");
+                    c.setAttribute("stroke-width", "2.5");
+                    g.appendChild(c);
+                } else {
+                    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                    t.setAttribute("text-anchor", "middle");
+                    t.setAttribute("dominant-baseline", "central");
+                    t.setAttribute("font-size", "14");
+                    t.setAttribute("font-weight", "bold");
+                    t.setAttribute("fill", "#f43f5e");
+                    t.textContent = "✕";
+                    g.appendChild(t);
+                }
+
+                g.addEventListener("mouseenter", (e) => {
+                    document.getElementById("tipPlayer").textContent = `${s.player} (${s.period})`;
+                    document.getElementById("tipDetail").textContent = `${s.is3pt ? "3PT" : "2PT"} ${s.made ? "Made" : "Missed"} • ${s.dist} ft`;
+                    const r = svg.getBoundingClientRect();
+                    tip.style.left = `${e.clientX - r.left}px`;
+                    tip.style.top = `${e.clientY - r.top}px`;
+                    tip.style.opacity = "1";
+                });
+                g.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+                group.appendChild(g);
+            });
+        }
+
+        const courtSvg = document.getElementById("fullCourtSvg");
+        const feetTag = document.getElementById("courtFeetTag");
+        const zoneText = document.getElementById("zoneMeasureText");
+        const boxRectEl = document.getElementById("shotSelectBoxRect");
+        let selectBoxEnabled = false;
+        let dragStart = null;
+
+        document.getElementById("toggleSelectBoxBtn").addEventListener("click", () => {
+            selectBoxEnabled = !selectBoxEnabled;
+            document.getElementById("selectBoxState").textContent = selectBoxEnabled ? "On" : "Off";
+            if (!selectBoxEnabled) boxRectEl.style.display = "none";
+        });
+
+        courtSvg.addEventListener("mousedown", (e) => {
+            if (!selectBoxEnabled) return;
+            const r = courtSvg.getBoundingClientRect();
+            dragStart = { px: e.clientX - r.left, py: e.clientY - r.top };
+            boxRectEl.style.display = "block";
+            boxRectEl.style.left = `${dragStart.px}px`;
+            boxRectEl.style.top = `${dragStart.py}px`;
+            boxRectEl.style.width = "0px";
+            boxRectEl.style.height = "0px";
+        });
+
+        window.addEventListener("mousemove", (e) => {
+            if (!dragStart) return;
+            const r = courtSvg.getBoundingClientRect();
+            const curX = Math.max(0, Math.min(r.width, e.clientX - r.left));
+            const curY = Math.max(0, Math.min(r.height, e.clientY - r.top));
+            boxRectEl.style.left = `${Math.min(dragStart.px, curX)}px`;
+            boxRectEl.style.top = `${Math.min(dragStart.py, curY)}px`;
+            boxRectEl.style.width = `${Math.abs(curX - dragStart.px)}px`;
+            boxRectEl.style.height = `${Math.abs(curY - dragStart.py)}px`;
+        });
+
+        window.addEventListener("mouseup", () => { dragStart = null; });
+
+        courtSvg.addEventListener("mousemove", (e) => {
+            const r = courtSvg.getBoundingClientRect();
+            const x = Math.round((e.clientX - r.left) * (1000 / r.width));
+            const y = Math.round((e.clientY - r.top) * (520 / r.height));
+            const feet = (Math.min(Math.hypot(x - 78, y - 260), Math.hypot(x - 922, y - 260)) / (920 / 94)).toFixed(1);
+            zoneText.textContent = `${feet} ft`;
+            feetTag.textContent = `${feet} ft`;
+            feetTag.style.left = `${e.clientX - r.left}px`;
+            feetTag.style.top = `${e.clientY - r.top}px`;
+            feetTag.style.opacity = "1";
+        });
+
+        courtSvg.addEventListener("mouseleave", () => {
+            feetTag.style.opacity = "0";
+            zoneText.textContent = "Hover court to measure";
+        });
+
+        document.getElementById("resetShotFiltersBtn").addEventListener("click", () => {
+            boxRectEl.style.display = "none";
+            document.getElementById("allPlayersBtnLabel").textContent = "All Players";
+            document.getElementById("allShotsBtnLabel").textContent = "All Shots";
+            document.getElementById("allQuartersBtnLabel").textContent = "All Quarters";
+        });
+
+        activateTab("summary");
+        hydrateShootingPieRings();
+        renderScoreTrend();
+        renderShotMarkers();
+    });
+    </script>
+</body>
+</html>

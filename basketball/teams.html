@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams Directory — AthleTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
+                <span class="at-logo-emblem">A</span>
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">TEAMS &amp; CLUBS DIRECTORY</div>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="standings.html">Standings</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="teams.html" id="teamsNavDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Teams
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark shadow" aria-labelledby="teamsNavDropdown">
+                            <li><a class="dropdown-item fw-bold text-at-accent" href="teams.html"><i class="bi bi-grid-3x3-gap me-1"></i>All Teams Directory</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <!-- {% for club in nav_teams %} -->
+                            <li><a class="dropdown-item" href="team-page.html">Titan Hoops (TH)</a></li>
+                            <li><a class="dropdown-item" href="team-page.html">Crest BC (CB)</a></li>
+                            <li><a class="dropdown-item" href="team-page.html">Summit Guardians (SG)</a></li>
+                            <!-- {% endfor %} -->
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="players.html">Players</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="at-control-bar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-6 col-sm-auto">
+                    <select id="teamsYearFilter" class="form-select form-select-sm at-control-select" aria-label="Select Year">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="col-6 col-sm-auto">
+                    <select id="teamsDivisionFilter" class="form-select form-select-sm at-control-select" aria-label="Select Division">
+                        <option value="all" selected>All Divisions</option>
+                        <option value="premier">Premier</option>
+                        <option value="div1">Division 1</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text at-control-select border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="search" id="teamsSearchInput" class="form-control form-control-sm at-control-select border-start-0" placeholder="Search club, city, or code...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container-fluid px-0 px-lg-4 py-3">
+        <section class="at-box">
+            <div class="at-box-header">
+                <div>
+                    <h1 class="at-box-title"><i class="bi bi-shield-shaded text-at-accent me-2"></i>ALL REGISTERED TEAMS</h1>
+                    <small class="text-white-50">Select any club to view roster, fixtures, and team stats</small>
+                </div>
+            </div>
+
+            <div class="p-3">
+                <div class="row g-3" id="teamsGrid">
+                    <!-- {% for team in teams %} -->
+                    <div class="col-12 col-md-6 col-xl-4 js-team-card"
+                         data-year="2026"
+                         data-division="premier"
+                         data-search="titan hoops th east arena 10-2">
+                        <div class="series-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="team-code-badge">TH</span>
+                                        <div>
+                                            <div class="fw-bold text-dark">Titan Hoops</div>
+                                            <div class="x-small text-muted">Premier &bull; East Conference</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success">10–2</span>
+                                </div>
+                                <div class="x-small text-muted mb-3">
+                                    <i class="bi bi-geo-alt me-1"></i>East Arena &bull; Coach: D. Adeyemi
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="x-small fw-bold text-at-green">W4 Streak</span>
+                                <a href="team-page.html" class="btn btn-sm btn-dark fw-semibold py-1 px-2" style="font-size: 0.75rem;">
+                                    View Team <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4 js-team-card"
+                         data-year="2026"
+                         data-division="premier"
+                         data-search="crest bc cb south stadium 7-5">
+                        <div class="series-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="team-code-badge">CB</span>
+                                        <div>
+                                            <div class="fw-bold text-dark">Crest BC</div>
+                                            <div class="x-small text-muted">Premier &bull; South Conference</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-secondary">7–5</span>
+                                </div>
+                                <div class="x-small text-muted mb-3">
+                                    <i class="bi bi-geo-alt me-1"></i>South Court &bull; Coach: S. Mensah
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="x-small fw-bold text-muted">L1</span>
+                                <a href="team-page.html" class="btn btn-sm btn-dark fw-semibold py-1 px-2" style="font-size: 0.75rem;">
+                                    View Team <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-4 js-team-card"
+                         data-year="2026"
+                         data-division="div1"
+                         data-search="metro hawks mh central gym 8-4">
+                        <div class="series-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="team-code-badge">MH</span>
+                                        <div>
+                                            <div class="fw-bold text-dark">Metro Hawks</div>
+                                            <div class="x-small text-muted">Division 1 &bull; Central</div>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success">8–4</span>
+                                </div>
+                                <div class="x-small text-muted mb-3">
+                                    <i class="bi bi-geo-alt me-1"></i>Central Arena &bull; Coach: K. Bello
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                <span class="x-small fw-bold text-at-green">W2 Streak</span>
+                                <a href="team-page.html" class="btn btn-sm btn-dark fw-semibold py-1 px-2" style="font-size: 0.75rem;">
+                                    View Team <i class="bi bi-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- {% endfor %} -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("teamsYearFilter");
+            const divEl = document.getElementById("teamsDivisionFilter");
+            const searchEl = document.getElementById("teamsSearchInput");
+
+            function filterTeams() {
+                const yr = yearEl ? yearEl.value : "";
+                const div = divEl ? divEl.value : "all";
+                const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+                document.querySelectorAll(".js-team-card").forEach(card => {
+                    const matchYr = !yr || !card.dataset.year || card.dataset.year === yr;
+                    const matchDiv = div === "all" || !card.dataset.division || card.dataset.division === div;
+                    const text = (card.dataset.search || card.textContent || "").toLowerCase();
+                    const matchQ = !q || text.includes(q);
+                    card.classList.toggle("d-none", !(matchYr && matchDiv && matchQ));
+                });
+            }
+
+            if (yearEl) yearEl.addEventListener("change", filterTeams);
+            if (divEl) divEl.addEventListener("change", filterTeams);
+            if (searchEl) searchEl.addEventListener("input", filterTeams);
+        });
+    </script>
+</body>
+</html>

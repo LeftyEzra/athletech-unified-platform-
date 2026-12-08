@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Detail — Lagos United vs Abuja City</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --at-navy: #0e2235;
+            --at-navy-dark: #081420;
+            --at-navy-mid: #162e45;
+            --at-green: #177e46;
+            --at-bg: #eef2f6;
+            --at-card: #ffffff;
+            --at-border: #d8e0ea;
+            --at-accent: #177e46;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--at-bg);
+            color: var(--at-navy);
+        }
+
+        .container-fluid,
+        .row > [class*="col-"],
+        .d-flex > div {
+            min-width: 0;
+        }
+
+        .font-oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.03em; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .text-at-accent { color: var(--at-accent) !important; }
+        .text-at-green { color: var(--at-green) !important; }
+        .text-at-secondary { color: #38bdf8 !important; }
+        .x-small { font-size: 0.7rem; }
+
+        /* Navbar */
+        .at-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: linear-gradient(90deg, var(--at-navy) 0%, var(--at-navy-mid) 100%);
+            box-shadow: 0 4px 18px rgba(8, 20, 32, 0.28);
+        }
+
+        .at-logo-emblem {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--at-navy);
+            border: 2px solid var(--at-accent);
+            box-shadow: inset 0 0 0 2px rgba(23, 126, 70, 0.35);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .at-pill-switch {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .at-pill-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .at-pill-btn:hover { color: #fff; }
+        .at-pill-btn.active { background: var(--at-accent); color: #fff; }
+
+        /* Scoreboard Hero */
+        .at-fd-hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(23, 126, 70, 0.32), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(22, 46, 69, 0.65), transparent 55%),
+                linear-gradient(120deg, var(--at-navy) 0%, #16324b 60%, var(--at-navy-dark) 100%);
+            color: #ffffff;
+            border-bottom: 3px solid var(--at-accent);
+        }
+
+        .at-club-hero-logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: var(--at-navy-dark);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .at-fd-score-inline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            white-space: nowrap;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .at-goal-scorers {
+            font-size: 0.7rem;
+            color: #cbd5e1;
+            line-height: 1.3;
+        }
+
+        /* Sub-navigation */
+        .at-fd-subnav {
+            position: sticky;
+            top: 54px;
+            z-index: 1020;
+            background: #ffffff;
+            border-bottom: 2px solid var(--at-border);
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            gap: 0.25rem;
+            padding: 0.35rem 0.5rem;
+        }
+
+        .at-fd-subnav-btn {
+            flex: 0 0 auto;
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 0.35rem 0.65rem;
+            border-bottom: 2.5px solid transparent;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .at-fd-subnav-btn.active,
+        .at-fd-subnav-btn:hover {
+            color: var(--at-navy);
+            border-bottom-color: var(--at-accent);
+        }
+
+        /* Cards & Headers */
+        .at-box {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
+        }
+
+        .at-box-header {
+            background: var(--at-navy);
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .at-box-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.04em;
+        }
+
+        /* Possession & Shot Rings */
+        .at-pie-scroll {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 4px;
+        }
+
+        .at-pie-card {
+            flex: 0 0 116px;
+            background: #f8fafc;
+            border: 1px solid var(--at-border);
+            border-radius: 6px;
+            padding: 8px 5px;
+            text-align: center;
+        }
+
+        .at-pie-ring-slot {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .at-pie-scroll {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                overflow-x: visible;
+            }
+            .at-pie-card { flex: initial; }
+        }
+
+        /* Match Stat Comparison Bars */
+        .at-stat-cmp-row {
+            display: grid;
+            grid-template-columns: 1fr 94px 1fr;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 0;
+            font-family: monospace;
+            font-size: 0.76rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .at-stat-cmp-row:last-child { border-bottom: none; }
+
+        .at-stat-cmp-side {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .at-stat-cmp-side--left { justify-content: flex-end; }
+        .at-stat-cmp-side--right { justify-content: flex-start; }
+
+        .at-cmp-bar {
+            height: 18px;
+            min-width: 3px;
+            flex-shrink: 0;
+        }
+
+        /* Key Match Pills */
+        .at-key-pills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (min-width: 576px) {
+            .at-key-pills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .at-key-pill-box {
+            background: var(--at-navy-dark);
+            border: 1px solid #244463;
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: #ffffff;
+            font-family: monospace;
+        }
+
+        .at-key-pill-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .at-key-pill-lbl {
+            font-size: 0.63rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        /* ESPN-style Match Leaders */
+        .at-match-leader-row {
+            display: grid;
+            grid-template-columns: 1fr 92px 1fr;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .at-match-leader-row:last-child { border-bottom: none; }
+
+        .at-ml-side {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+        }
+
+        .at-ml-side--right {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .at-ml-jersey {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            color: #ffffff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Tactical Starting XI Pitch with Player Event Badges */
+        .at-pitch-card {
+            position: relative;
+            background: #0b4a2b;
+            border-radius: 8px;
+            height: 465px;
+            padding-bottom: 44px;
+            overflow: hidden;
+            color: #ffffff;
+        }
+
+        .at-pitch-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .at-pitch-shirt-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .at-pitch-shirt {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .at-player-badge {
+            position: absolute;
+            min-width: 17px;
+            height: 17px;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3px;
+            border: 1.5px solid #081420;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .at-badge-goal {
+            top: -5px;
+            right: -7px;
+            background: #ffffff;
+            color: #081420;
+        }
+
+        .at-badge-yc {
+            top: -5px;
+            left: -7px;
+            background: #facc15;
+            color: #081420;
+        }
+
+        .at-badge-rc {
+            top: -5px;
+            left: -7px;
+            background: #ef4444;
+            color: #ffffff;
+        }
+
+        .at-badge-sub {
+            bottom: -4px;
+            right: -7px;
+            background: #dc2626;
+            color: #ffffff;
+        }
+
+        .at-pitch-name {
+            margin-top: 3px;
+            background: rgba(8, 20, 32, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .at-pitch-footer {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 42px;
+            background: var(--at-navy-dark);
+            border-top: 1px solid #244463;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            z-index: 5;
+        }
+
+        /* Read-Only Tracked Shot Map & Realistic Goal Frame */
+        .at-readonly-pitch {
+            position: relative;
+            background: #0b4a2b;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 1050 / 680;
+        }
+
+        .at-readonly-shot {
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .at-readonly-shot:hover {
+            transform: scale(1.14);
+        }
+
+        .at-realistic-goal-frame {
+            position: relative;
+            background: #05110b;
+            border: 1px solid #1e3a56;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+        }
+
+        .at-action-log-row {
+            border: 1px solid #dbe4ee;
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 6px 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .at-action-log-row:hover {
+            background: #eef6ff;
+            border-color: #93c5fd;
+        }
+
+        .at-action-log-row.active {
+            background: #ecfdf5;
+            border-color: #177e46;
+            box-shadow: inset 3px 0 0 #177e46;
+        }
+
+        /* Tracker-Style Match Timeline */
+        .at-tracker-timeline-shell {
+            background: #0b1929;
+            border: 1px solid #1e3650;
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: #e2e8f0;
+        }
+
+        .at-tracker-timeline-track {
+            position: relative;
+            height: 46px;
+            margin: 8px 0 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .at-tracker-timeline-line {
+            width: 100%;
+            height: 3px;
+            background: #2b4764;
+            border-radius: 999px;
+            position: relative;
+        }
+
+        .at-tl-marker {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 3;
+            font-size: 0.78rem;
+            line-height: 1;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
+        }
+
+        .at-stat-bar-track {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Player Stats Table: Single Line + Horizontal Scroll + Sticky # & PLAYER */
+        .at-player-stats-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .at-player-stats-table {
+            min-width: 820px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .at-player-stats-table th,
+        .at-player-stats-table td {
+            white-space: nowrap;
+        }
+
+        .at-player-stats-table th:nth-child(1),
+        .at-player-stats-table td:nth-child(1) {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            width: 36px;
+            min-width: 36px;
+            background-color: #ffffff;
+        }
+
+        .at-player-stats-table th:nth-child(2),
+        .at-player-stats-table td:nth-child(2) {
+            position: sticky;
+            left: 36px;
+            z-index: 2;
+            min-width: 132px;
+            background-color: #ffffff;
+            box-shadow: 2px 0 5px rgba(14, 34, 53, 0.08);
+        }
+
+        .at-player-stats-table tr.at-col-header-row th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            background-color: #f1f5f9;
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .at-player-stats-table tr.at-col-header-row th:nth-child(1),
+        .at-player-stats-table tr.at-col-header-row th:nth-child(2) {
+            z-index: 4;
+            background-color: #f1f5f9;
+        }
+
+        .at-team-group-th {
+            position: sticky;
+            left: 0;
+            background: #0e2235 !important;
+            color: #ffffff !important;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 7px 10px !important;
+        }
+
+        .at-team-group-th--abj {
+            background: #0c3352 !important;
+            border-left: 4px solid #38bdf8 !important;
+        }
+
+        .at-team-group-th--lag {
+            background: #0e2235 !important;
+            border-left: 4px solid #177e46 !important;
+        }
+
+        .at-team-total-row td {
+            background: #e2e8f0 !important;
+            color: #0e2235 !important;
+            font-weight: 800 !important;
+            border-top: 2px solid #94a3b8 !important;
+            border-bottom: 2px solid #94a3b8 !important;
+        }
+
+        /* Fixtures & Cards */
+        .at-fd-sched-card {
+            background: #f8fafc;
+            border: 1px solid var(--at-border);
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+
+        .at-leader-mini-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .at-footer {
+            background: var(--at-navy-dark);
+            color: #cbd5e1;
+            border-top: 4px solid var(--at-accent);
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-2 px-lg-3">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="football.html">
+                <span class="at-logo-emblem">A</span>
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">FOOTBALL</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">MATCH CENTER &amp; STATS</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+                    <div class="at-pill-switch">
+                        <a href="../basketball/basketball.html" class="at-pill-btn"><i class="bi bi-basketball me-1"></i>Basketball</a>
+                        <a href="football.html" class="at-pill-btn active"><i class="bi bi-dribbble me-1"></i>Football</a>
+                    </div>
+                </div>
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="football.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="team-page.html">Clubs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stat-leaders.html">Leaders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- SCOREBOARD HERO -->
+    <section class="at-fd-hero px-2 px-md-3 py-2">
+        <div class="d-flex align-items-center justify-content-between gap-2 pb-1 mb-2 border-bottom border-light border-opacity-25">
+            <span class="x-small fw-bold text-uppercase text-white-50 text-truncate">2026 Premier League &bull; Matchday 12 &bull; Onikan Stadium &bull; Dec 07, 2026</span>
+            <span class="badge bg-success flex-shrink-0">FT</span>
+        </div>
+
+        <div class="row align-items-center text-center g-1 mb-2">
+            <div class="col-4">
+                <div class="d-flex flex-column align-items-center">
+                    <img src="../static/img/IMG_0934.PNG" alt="Lagos United" class="at-club-hero-logo mb-1" style="border-color: var(--at-green);">
+                    <div class="font-oswald small fw-bold text-at-green text-nowrap">LAGOS UNITED</div>
+                    <div class="x-small text-white-50">8W–2D–2L</div>
+                    <div class="at-goal-scorers mt-1">O. Eze 23', K. Lawal 78'</div>
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="at-fd-score-inline fs-2 text-white">2 &ndash; 1</div>
+                <div class="x-small text-white-50 fw-bold">FULL TIME</div>
+                <div class="x-small font-mono text-at-green fw-bold mt-1">HT: 1–0</div>
+            </div>
+
+            <div class="col-4">
+                <div class="d-flex flex-column align-items-center">
+                    <img src="../static/img/IMG_0934.PNG" alt="Abuja City" class="at-club-hero-logo mb-1" style="border-color: #38bdf8;">
+                    <div class="font-oswald small fw-bold text-at-secondary text-nowrap">ABUJA CITY</div>
+                    <div class="x-small text-white-50">6W–3D–3L</div>
+                    <div class="at-goal-scorers mt-1">I. Umar 61' (pen)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUB-NAVIGATION -->
+    <nav class="at-fd-subnav" aria-label="Match sections">
+        <button type="button" class="at-fd-subnav-btn active" onclick="switchDetailTab('summary', this)">Summary &amp; Recap</button>
+        <button type="button" class="at-fd-subnav-btn" onclick="switchDetailTab('events', this)">Tracked Shot Map &amp; Events</button>
+        <button type="button" class="at-fd-subnav-btn" onclick="switchDetailTab('players', this)">Player Stats</button>
+        <button type="button" class="at-fd-subnav-btn" onclick="switchDetailTab('penalties', this)">Penalty Shootout</button>
+    </nav>
+
+    <main class="container-fluid px-0 px-lg-3 py-2">
+
+        <!-- 1. SUMMARY / RECAP TAB -->
+        <div id="tab-summary-panel">
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">MATCH HIGHLIGHTS</h2>
+                            <span class="badge bg-success text-white x-small">03:08</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="position-relative rounded overflow-hidden bg-dark" style="aspect-ratio: 16 / 9; max-height: 380px; width: 100%;">
+                                <img src="../static/img/IMG_0934.PNG" alt="Match Highlight" class="w-100 h-100 object-fit-cover opacity-50">
+                                <button type="button" id="playFdHighlightBtn" class="btn btn-light rounded-circle position-absolute top-50 start-50 translate-middle shadow" style="width:56px;height:56px;" aria-label="Play highlight">
+                                    <i class="bi bi-play-fill fs-2 text-dark"></i>
+                                </button>
+                            </div>
+                            <div id="fdHighlightNote" class="small fw-bold text-dark mt-2">
+                                K. Lawal nets a 78th-minute winner after I. Umar equalized from the spot for Abuja City.
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- POSSESSION & ACCURACY (6) + TEAM COMPARISON (6) -->
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">POSSESSION &amp; ACCURACY</h2>
+                            <span class="x-small text-white-50">Scroll on mobile</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="x-small fw-bold text-uppercase text-at-green mb-1">Lagos United</div>
+                            <div class="at-pie-scroll mb-2">
+                                <div class="at-pie-card" data-made="56" data-att="100" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">POSSESSION</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">56.0%</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">56%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="6" data-att="11" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">SHOTS ON TGT</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">6/11</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">54.5%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="412" data-att="485" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">PASS COMP.</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">412/485</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">84.9%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="28" data-att="48" data-color="#177e46">
+                                    <div class="x-small fw-bold text-muted">DUELS WON</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">28/48</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-green mt-1">58.3%</div>
+                                </div>
+                            </div>
+
+                            <div class="x-small fw-bold text-uppercase text-at-secondary mb-1">Abuja City</div>
+                            <div class="at-pie-scroll">
+                                <div class="at-pie-card" data-made="44" data-att="100" data-color="#38bdf8">
+                                    <div class="x-small fw-bold text-muted">POSSESSION</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">44.0%</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-secondary mt-1">44%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="4" data-att="8" data-color="#38bdf8">
+                                    <div class="x-small fw-bold text-muted">SHOTS ON TGT</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">4/8</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-secondary mt-1">50.0%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="318" data-att="395" data-color="#38bdf8">
+                                    <div class="x-small fw-bold text-muted">PASS COMP.</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">318/395</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-secondary mt-1">80.5%</div>
+                                </div>
+                                <div class="at-pie-card" data-made="20" data-att="48" data-color="#38bdf8">
+                                    <div class="x-small fw-bold text-muted">DUELS WON</div>
+                                    <div class="small fw-bold font-mono text-dark mb-1">20/48</div>
+                                    <div class="at-pie-ring-slot"></div>
+                                    <div class="x-small fw-bold font-mono text-at-secondary mt-1">41.7%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">TEAM COMPARISON</h2>
+                            <span class="x-small font-mono text-white-50">MATCH STATS</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between align-items-center pb-1 mb-1 border-bottom x-small fw-bold">
+                                <span class="text-at-green">Lagos United</span>
+                                <span class="text-at-secondary">Abuja City</span>
+                            </div>
+
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">1.68</span><div class="at-cmp-bar" style="width:72%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">xG</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:52%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">1.19</span></div></div>
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">11</span><div class="at-cmp-bar" style="width:68%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">SHOTS</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:50%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">8</span></div></div>
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">6</span><div class="at-cmp-bar" style="width:60%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">ON TGT</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:40%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">4</span></div></div>
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">7</span><div class="at-cmp-bar" style="width:70%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">CORNERS</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:40%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">4</span></div></div>
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">10</span><div class="at-cmp-bar" style="width:55%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">FOULS</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:72%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">13</span></div></div>
+                            <div class="at-stat-cmp-row"><div class="at-stat-cmp-side at-stat-cmp-side--left"><span class="fw-bold text-at-green">1</span><div class="at-cmp-bar" style="width:20%;background:var(--at-green);border-radius:2px 0 0 2px;"></div></div><div class="text-center fw-bold text-dark">YELLOWS</div><div class="at-stat-cmp-side at-stat-cmp-side--right"><div class="at-cmp-bar" style="width:50%;background:#38bdf8;border-radius:0 2px 2px 0;"></div><span class="fw-bold text-at-secondary">3</span></div></div>
+
+                            <div class="at-key-pills-grid">
+                                <div class="at-key-pill-box">
+                                    <div>
+                                        <div class="at-key-pill-num text-at-green">24</div>
+                                        <div class="at-key-pill-lbl">FINAL THIRD ENTRIES</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="at-key-pill-num text-at-green">3</div>
+                                        <div class="at-key-pill-lbl">BIG CHANCES</div>
+                                    </div>
+                                </div>
+                                <div class="at-key-pill-box">
+                                    <div>
+                                        <div class="at-key-pill-num text-at-secondary">16</div>
+                                        <div class="at-key-pill-lbl">FINAL THIRD ENTRIES</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="at-key-pill-num text-at-secondary">2</div>
+                                        <div class="at-key-pill-lbl">BIG CHANCES</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ESPN-STYLE MATCH LEADERS (6) + LEAGUE STANDINGS (6) -->
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">MATCH LEADERS</h2>
+                            <span class="x-small font-mono text-white-50">KEY PERFORMERS</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="d-flex justify-content-between align-items-center px-1 pb-1 border-bottom x-small fw-bold text-muted">
+                                <span class="text-at-green">LAG</span>
+                                <span>STAT</span>
+                                <span class="text-at-secondary">ABJ</span>
+                            </div>
+
+                            <div class="at-match-leader-row">
+                                <div class="at-ml-side">
+                                    <span class="at-ml-jersey" style="background:var(--at-green);">10</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">4</div>
+                                        <div class="x-small fw-bold text-truncate">K. Lawal <span class="text-muted">M</span></div>
+                                        <div class="x-small text-muted font-mono">3 SOG, 0.48 xG</div>
+                                    </div>
+                                </div>
+                                <div class="text-center x-small fw-bold text-muted">Total Shots</div>
+                                <div class="at-ml-side at-ml-side--right">
+                                    <span class="at-ml-jersey" style="background:#0284c7;">9</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">3</div>
+                                        <div class="x-small fw-bold text-truncate">I. Umar <span class="text-muted">F</span></div>
+                                        <div class="x-small text-muted font-mono">2 SOG, 0.84 xG</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="at-match-leader-row">
+                                <div class="at-ml-side">
+                                    <span class="at-ml-jersey" style="background:var(--at-green);">6</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">64</div>
+                                        <div class="x-small fw-bold text-truncate">E. Nwachukwu <span class="text-muted">M</span></div>
+                                        <div class="x-small text-muted font-mono">70 PASS, 2 BCC</div>
+                                    </div>
+                                </div>
+                                <div class="text-center x-small fw-bold text-muted">Accurate Passes</div>
+                                <div class="at-ml-side at-ml-side--right">
+                                    <span class="at-ml-jersey" style="background:#0284c7;">6</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">52</div>
+                                        <div class="x-small fw-bold text-truncate">F. Okafor <span class="text-muted">M</span></div>
+                                        <div class="x-small text-muted font-mono">60 PASS, 1 BCC</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="at-match-leader-row">
+                                <div class="at-ml-side">
+                                    <span class="at-ml-jersey" style="background:var(--at-green);">2</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">9</div>
+                                        <div class="x-small fw-bold text-truncate">T. Adebayo <span class="text-muted">D</span></div>
+                                        <div class="x-small text-muted font-mono">3 TKL, 6 DUELW</div>
+                                    </div>
+                                </div>
+                                <div class="text-center x-small fw-bold text-muted">Defensive Actions</div>
+                                <div class="at-ml-side at-ml-side--right">
+                                    <span class="at-ml-jersey" style="background:#0284c7;">5</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">8</div>
+                                        <div class="x-small fw-bold text-truncate">S. Garba <span class="text-muted">D</span></div>
+                                        <div class="x-small text-muted font-mono">2 TKL, 5 DUELW</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="at-match-leader-row">
+                                <div class="at-ml-side">
+                                    <span class="at-ml-jersey" style="background:var(--at-green);">1</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">3</div>
+                                        <div class="x-small fw-bold text-truncate">S. Ajayi <span class="text-muted">G</span></div>
+                                        <div class="x-small text-muted font-mono">4 SOGA, 1.19 xGC</div>
+                                    </div>
+                                </div>
+                                <div class="text-center x-small fw-bold text-muted">Saves</div>
+                                <div class="at-ml-side at-ml-side--right">
+                                    <span class="at-ml-jersey" style="background:#0284c7;">16</span>
+                                    <div class="min-w-0">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1">4</div>
+                                        <div class="x-small fw-bold text-truncate">Y. Danladi <span class="text-muted">G</span></div>
+                                        <div class="x-small text-muted font-mono">6 SOGA, 1.68 xGC</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">PREMIER LEAGUE STANDINGS</h2>
+                            <a href="standings.html" class="x-small text-at-green text-decoration-none fw-bold">Full Table &rsaquo;</a>
+                        </div>
+                        <div class="p-2">
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0 font-mono small">
+                                    <thead>
+                                        <tr class="text-muted x-small">
+                                            <th>CLUB</th>
+                                            <th class="text-end">GP</th>
+                                            <th class="text-end">W</th>
+                                            <th class="text-end">D</th>
+                                            <th class="text-end">L</th>
+                                            <th class="text-end">GD</th>
+                                            <th class="text-end">PTS</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="table-success fw-bold">
+                                            <td class="font-sans">1. Lagos United</td>
+                                            <td class="text-end">12</td><td class="text-end">8</td><td class="text-end">2</td><td class="text-end">2</td><td class="text-end">+11</td><td class="text-end text-at-green">26</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-sans">2. Rivers United</td>
+                                            <td class="text-end">12</td><td class="text-end">7</td><td class="text-end">3</td><td class="text-end">2</td><td class="text-end">+8</td><td class="text-end fw-bold">24</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-sans">3. Enyimba FC</td>
+                                            <td class="text-end">12</td><td class="text-end">7</td><td class="text-end">2</td><td class="text-end">3</td><td class="text-end">+6</td><td class="text-end fw-bold">23</td>
+                                        </tr>
+                                        <tr class="table-info fw-bold">
+                                            <td class="font-sans">4. Abuja City</td>
+                                            <td class="text-end">12</td><td class="text-end">6</td><td class="text-end">3</td><td class="text-end">3</td><td class="text-end">+4</td><td class="text-end text-at-secondary">21</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="font-sans">5. Rangers FC</td>
+                                            <td class="text-end">12</td><td class="text-end">5</td><td class="text-end">4</td><td class="text-end">3</td><td class="text-end">+2</td><td class="text-end fw-bold">19</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- TACTICAL STARTING XI PITCH WITH GOALS, CARDS & SUBS BADGES -->
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">TACTICAL STARTING XI</h2>
+                            <span class="x-small text-white-50">Badges show Goals (⚽), Cards (🟨/🟥), and Substituted Off (Red Badge + ↓)</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="row g-2">
+                                <!-- Lagos United 4-3-3 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="at-pitch-card" style="border: 1px solid rgba(23,126,70,0.55);">
+                                        <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events:none;" viewBox="0 0 500 500">
+                                            <rect x="20" y="16" width="460" height="432" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                            <line x1="20" y1="16" x2="480" y2="16" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                            <rect x="130" y="358" width="240" height="90" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                        </svg>
+
+                                        <div class="at-pitch-node" style="left:50%; top:88%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">1</div>
+                                            </div>
+                                            <div class="at-pitch-name">S. Ajayi</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:16%; top:71%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">2</div>
+                                            </div>
+                                            <div class="at-pitch-name">T. Adebayo</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:38%; top:73%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">5</div>
+                                            </div>
+                                            <div class="at-pitch-name">M. Balogun</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:62%; top:73%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">4</div>
+                                            </div>
+                                            <div class="at-pitch-name">C. Okonkwo</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:84%; top:71%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">3</div>
+                                            </div>
+                                            <div class="at-pitch-name">D. Chukwu</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:30%; top:47%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">8</div>
+                                            </div>
+                                            <div class="at-pitch-name">R. Hassan</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:50%; top:50%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">6</div>
+                                            </div>
+                                            <div class="at-pitch-name">E. Nwachukwu</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:70%; top:47%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">10</div>
+                                                <span class="at-player-badge at-badge-goal">⚽</span>
+                                            </div>
+                                            <div class="at-pitch-name">K. Lawal</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:20%; top:24%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">11</div>
+                                                <span class="at-player-badge at-badge-sub">↓</span>
+                                            </div>
+                                            <div class="at-pitch-name">J. Osei</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:50%; top:20%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">9</div>
+                                                <span class="at-player-badge at-badge-goal">⚽</span>
+                                            </div>
+                                            <div class="at-pitch-name">O. Eze</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:80%; top:24%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:var(--at-green);">7</div>
+                                            </div>
+                                            <div class="at-pitch-name">A. Sadiq</div>
+                                        </div>
+
+                                        <div class="at-pitch-footer">
+                                            <span class="small fw-bold text-at-green">LAGOS UNITED (4-3-3)</span>
+                                            <span class="x-small font-mono text-white-50">ATHLETECH</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Abuja City 4-4-2 -->
+                                <div class="col-12 col-md-6">
+                                    <div class="at-pitch-card" style="border: 1px solid rgba(56,189,248,0.55);">
+                                        <svg class="position-absolute top-0 start-0 w-100 h-100" style="pointer-events:none;" viewBox="0 0 500 500">
+                                            <rect x="20" y="16" width="460" height="432" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                            <line x1="20" y1="16" x2="480" y2="16" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                            <rect x="130" y="358" width="240" height="90" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                                        </svg>
+
+                                        <div class="at-pitch-node" style="left:50%; top:88%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">16</div>
+                                            </div>
+                                            <div class="at-pitch-name">Y. Danladi</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:18%; top:71%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">2</div>
+                                            </div>
+                                            <div class="at-pitch-name">H. Bello</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:39%; top:73%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">5</div>
+                                                <span class="at-player-badge at-badge-yc">🟨</span>
+                                            </div>
+                                            <div class="at-pitch-name">S. Garba</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:61%; top:73%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">4</div>
+                                            </div>
+                                            <div class="at-pitch-name">P. Ibrahim</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:82%; top:71%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">3</div>
+                                            </div>
+                                            <div class="at-pitch-name">N. Yusuf</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:22%; top:48%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">8</div>
+                                                <span class="at-player-badge at-badge-yc">🟨</span>
+                                            </div>
+                                            <div class="at-pitch-name">B. Musa</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:41%; top:50%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">6</div>
+                                            </div>
+                                            <div class="at-pitch-name">F. Okafor</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:59%; top:50%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">14</div>
+                                                <span class="at-player-badge at-badge-sub">↓</span>
+                                            </div>
+                                            <div class="at-pitch-name">G. Adamu</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:78%; top:48%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">11</div>
+                                            </div>
+                                            <div class="at-pitch-name">Z. Tunde</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:36%; top:23%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">9</div>
+                                                <span class="at-player-badge at-badge-goal">⚽</span>
+                                            </div>
+                                            <div class="at-pitch-name">I. Umar</div>
+                                        </div>
+
+                                        <div class="at-pitch-node" style="left:64%; top:23%;">
+                                            <div class="at-pitch-shirt-wrap">
+                                                <div class="at-pitch-shirt" style="background:#0284c7;">10</div>
+                                                <span class="at-player-badge at-badge-rc">🟥</span>
+                                            </div>
+                                            <div class="at-pitch-name">M. Kalu</div>
+                                        </div>
+
+                                        <div class="at-pitch-footer">
+                                            <span class="small fw-bold text-at-secondary">ABUJA CITY (4-4-2)</span>
+                                            <span class="x-small font-mono text-white-50">ATHLETECH</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. READ-ONLY TRACKED SHOT MAP, TIMELINE, SHOOTING STATS & SHOT LOG -->
+        <div id="tab-events-panel" style="display: none;">
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-xl-8">
+                    <section class="at-box mb-2">
+                        <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                            <h2 class="at-box-title">TRACKED SHOT MAP <span class="text-white-50 font-mono x-small">(105M &times; 68M)</span></h2>
+                            <span id="readonlyShotCountBadge" class="badge bg-dark font-mono x-small">6 Tracked Shots</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 bg-light border rounded p-2 mb-2">
+                                <div class="d-flex flex-wrap gap-1" id="readonlyTeamFilterGroup">
+                                    <button type="button" class="btn btn-sm btn-dark fw-bold x-small" onclick="setReadonlyTeamFilter('ALL', this)">All Teams</button>
+                                    <button type="button" class="btn btn-sm btn-outline-dark fw-bold x-small" onclick="setReadonlyTeamFilter('LAG', this)">Lagos Utd</button>
+                                    <button type="button" class="btn btn-sm btn-outline-dark fw-bold x-small" onclick="setReadonlyTeamFilter('ABJ', this)">Abuja City</button>
+                                </div>
+                                <select id="readonlyPlayerSelect" class="form-select form-select-sm fw-bold" style="width:auto;" onchange="renderReadonlyShotMap()">
+                                    <option value="ALL">All Tracked Players</option>
+                                </select>
+                            </div>
+
+                            <div class="d-flex justify-content-between x-small font-mono text-muted mb-1 px-1">
+                                <span>&larr; AWAY ATTACKS</span>
+                                <span>CLICK ANY MARKER TO INSPECT SHOT</span>
+                                <span>HOME ATTACKS &rarr;</span>
+                            </div>
+
+                            <div class="at-readonly-pitch mb-2">
+                                <svg viewBox="0 0 1050 680" class="w-100 h-100 d-block">
+                                    <rect width="1050" height="680" fill="#0b4a2b" />
+                                    <rect x="40" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+                                    <rect x="201.6" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+                                    <rect x="363.2" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+                                    <rect x="524.8" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+                                    <rect x="686.4" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+                                    <rect x="848" y="30" width="80.8" height="620" fill="rgba(255,255,255,0.04)" />
+
+                                    <rect x="40" y="30" width="970" height="620" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="3" />
+                                    <line x1="525" y1="30" x2="525" y2="650" stroke="rgba(255,255,255,0.78)" stroke-width="3" />
+                                    <circle cx="525" cy="340" r="91.5" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="3" />
+                                    <circle cx="525" cy="340" r="5" fill="#fff" />
+
+                                    <rect x="40" y="138.5" width="165" height="403" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <rect x="40" y="248.5" width="55" height="183" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <circle cx="150" cy="340" r="4" fill="#fff" />
+                                    <path d="M 205 268 A 91.5 91.5 0 0 1 205 412" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <rect x="16" y="303" width="24" height="74" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.5" />
+
+                                    <rect x="845" y="138.5" width="165" height="403" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <rect x="955" y="248.5" width="55" height="183" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <circle cx="900" cy="340" r="4" fill="#fff" />
+                                    <path d="M 845 268 A 91.5 91.5 0 0 0 845 412" fill="none" stroke="rgba(255,255,255,0.78)" stroke-width="2.5" />
+                                    <rect x="1010" y="303" width="24" height="74" fill="rgba(34,197,94,0.25)" stroke="#22c55e" stroke-width="2.5" />
+
+                                    <g id="readonlyPitchMarkers"></g>
+                                </svg>
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top x-small">
+                                <div class="d-flex flex-wrap gap-3">
+                                    <span><strong style="color:#22c55e;">⚽</strong> Goal</span>
+                                    <span><strong style="color:#38bdf8;">◎</strong> On Target</span>
+                                    <span><strong style="color:#ef4444;">✕</strong> Off Target</span>
+                                    <span><strong style="color:#f97316;">●</strong> Blocked</span>
+                                    <span><strong style="color:#eab308;">●</strong> Woodwork</span>
+                                    <span><strong style="color:#10b981;">⚽</strong> Penalty Goal</span>
+                                    <span><strong style="color:#a855f7;">●</strong> Own Goal</span>
+                                </div>
+                                <span class="text-muted">Click any marker or log row for details</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="at-box">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">TRACKED SHOT INSPECTOR &amp; ALL SHOT ACTIONS</h2>
+                            <div class="d-flex align-items-center gap-2 font-mono x-small">
+                                <span id="roInspCounter">1 of 6</span>
+                                <button type="button" class="btn btn-sm btn-outline-light py-0 px-1.5" onclick="stepReadonlyShot(-1)">&lsaquo;</button>
+                                <button type="button" class="btn btn-sm btn-outline-light py-0 px-1.5" onclick="stepReadonlyShot(1)">&rsaquo;</button>
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <div class="row g-2 align-items-start mb-3">
+                                <div class="col-12 col-md-5">
+                                    <div class="at-realistic-goal-frame" id="roShotNetFrame"></div>
+                                    <div class="x-small text-muted mt-1">Recorded goal frame placement</div>
+                                </div>
+                                <div class="col-12 col-md-7">
+                                    <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-2">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span id="roInspJersey" class="at-ml-jersey bg-success">9</span>
+                                            <div>
+                                                <div id="roInspPlayer" class="fw-bold text-dark">O. Eze</div>
+                                                <div id="roInspTeamRole" class="x-small text-muted">F &bull; Lagos United</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-end">
+                                            <span id="roInspBadge" class="badge bg-success font-mono x-small">GOAL</span>
+                                            <div id="roInspMinute" class="font-oswald fs-5 fw-bold text-dark lh-1 mt-1">23'</div>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 font-mono small">
+                                        <div class="col-6">
+                                            <div id="roInspDistance" class="fw-bold text-dark">14m</div>
+                                            <div class="x-small text-muted">DISTANCE &bull; <span id="roInspZone">IN BOX</span></div>
+                                        </div>
+                                        <div class="col-6">
+                                            <div id="roInspFoot" class="fw-bold text-dark">Right Foot</div>
+                                            <div id="roInspPlayType" class="x-small text-muted">REGULAR PLAY</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border-top pt-2">
+                                <div class="d-flex justify-content-between align-items-center mb-1.5">
+                                    <span class="x-small fw-bold text-uppercase text-dark">All Tracked Shot Actions Log</span>
+                                    <span id="roShotActionsTotalBadge" class="badge bg-dark font-mono x-small">6 Shots</span>
+                                </div>
+                                <div id="roAllShotActionsLog" class="d-flex flex-column gap-1.5"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-xl-4">
+                    <section class="at-box mb-2">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">MATCH TIMELINE</h2>
+                            <span class="x-small font-mono text-white-50">KO &bull; HT &bull; FT</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="at-tracker-timeline-shell">
+                                <div class="d-flex justify-content-between x-small fw-bold">
+                                    <span class="text-at-green">LAG</span>
+                                    <span class="text-white-50">GOALS &bull; CARDS &bull; SUBS</span>
+                                    <span class="text-at-secondary">ABJ</span>
+                                </div>
+                                <div class="at-tracker-timeline-track">
+                                    <div class="at-tracker-timeline-line">
+                                        <span style="position:absolute;left:0%;top:-7px;height:17px;width:2px;background:#64748b;"></span>
+                                        <span style="position:absolute;left:50%;top:-7px;height:17px;width:2px;border-left:2px dashed #94a3b8;"></span>
+                                        <span style="position:absolute;left:100%;top:-7px;height:17px;width:2px;background:#64748b;"></span>
+                                        <div id="roTimelineMarkers"></div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between font-mono x-small text-white-50">
+                                    <span>KO</span>
+                                    <span>HT</span>
+                                    <span>FT</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="at-box">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">SHOOTING &amp; MATCH STATISTICS</h2>
+                            <span class="x-small font-mono text-white-50">TRACKED</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="row g-2 text-center mb-2 pb-2 border-bottom">
+                                <div class="col-6 border-end">
+                                    <div class="d-flex justify-content-between x-small fw-bold mb-1">
+                                        <span class="text-at-green">LAGOS UTD</span>
+                                        <span id="roHdrLagShots" class="font-mono">4 Shots</span>
+                                    </div>
+                                    <div class="d-flex justify-content-around font-mono x-small">
+                                        <div>
+                                            <div id="roLagSot" class="fw-bold text-primary">75%</div>
+                                            <div id="roLagSotSub" class="text-muted">3/4</div>
+                                            <div class="text-muted" style="font-size:0.6rem;">ON TARGET</div>
+                                        </div>
+                                        <div>
+                                            <div id="roLagConv" class="fw-bold text-at-green">50%</div>
+                                            <div id="roLagConvSub" class="text-muted">2 Gls</div>
+                                            <div class="text-muted" style="font-size:0.6rem;">CONVERSION</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="d-flex justify-content-between x-small fw-bold mb-1">
+                                        <span class="text-at-secondary">ABUJA CITY</span>
+                                        <span id="roHdrAbjShots" class="font-mono">2 Shots</span>
+                                    </div>
+                                    <div class="d-flex justify-content-around font-mono x-small">
+                                        <div>
+                                            <div id="roAbjSot" class="fw-bold text-primary">50%</div>
+                                            <div id="roAbjSotSub" class="text-muted">1/2</div>
+                                            <div class="text-muted" style="font-size:0.6rem;">ON TARGET</div>
+                                        </div>
+                                        <div>
+                                            <div id="roAbjConv" class="fw-bold text-warning">50%</div>
+                                            <div id="roAbjConvSub" class="text-muted">1 Gls</div>
+                                            <div class="text-muted" style="font-size:0.6rem;">CONVERSION</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="roComparisonBars" class="d-flex flex-column gap-2 font-mono x-small"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PLAYER STATS TAB & TABLE -->
+        <div id="tab-players-panel" style="display: none;">
+            <section class="at-box mb-2">
+                <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                    <h2 class="at-box-title">PLAYER STATISTICS</h2>
+                    <div class="d-flex gap-1" id="playerStatsTeamFilter">
+                        <button type="button" class="btn btn-sm btn-light fw-bold x-small" onclick="setPlayerStatsTeam('ALL', this)">All Teams</button>
+                        <button type="button" class="btn btn-sm btn-outline-light fw-bold x-small" onclick="setPlayerStatsTeam('LAG', this)">Lagos Utd</button>
+                        <button type="button" class="btn btn-sm btn-outline-light fw-bold x-small" onclick="setPlayerStatsTeam('ABJ', this)">Abuja City</button>
+                    </div>
+                </div>
+                <div class="p-2">
+                    <div class="at-player-stats-scroll">
+                        <table class="table table-sm table-hover align-middle mb-0 font-mono small at-player-stats-table" id="playerStatsTable"></table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 4. READ-ONLY PENALTY SHOOTOUT (BOTH TEAMS LOGS + REALISTIC GOAL POST & NET) -->
+        <div id="tab-penalties-panel" style="display: none;">
+            <section class="at-box mb-2">
+                <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                    <h2 class="at-box-title">PENALTY SHOOTOUT SUMMARY</h2>
+                    <span class="badge bg-dark font-mono x-small">RECORDED PKs &bull; BOTH TEAMS</span>
+                </div>
+                <div class="p-2">
+                    <div class="row text-center align-items-center bg-light border rounded p-2 mb-3">
+                        <div class="col-4">
+                            <div class="x-small fw-bold text-at-green">LAGOS UNITED</div>
+                            <div id="pkSummaryDotsLag" class="d-flex justify-content-center gap-1 mt-1"></div>
+                        </div>
+                        <div class="col-4">
+                            <div class="x-small text-muted font-mono">PK SCORE</div>
+                            <div id="pkSummaryScore" class="font-oswald fs-3 fw-bold text-dark lh-1">2 &ndash; 1</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="x-small fw-bold text-at-secondary">ABUJA CITY</div>
+                            <div id="pkSummaryDotsAbj" class="d-flex justify-content-center gap-1 mt-1"></div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 align-items-start">
+                        <div class="col-12 col-lg-6">
+                            <div class="border rounded p-2 bg-dark text-white">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <span class="x-small font-mono text-info fw-bold">GOAL POST &amp; NET PLACEMENT MAP</span>
+                                    <span id="pkSelectedZoneLabel" class="x-small font-mono text-white-50">In Frame • Mid Right</span>
+                                </div>
+                                <div class="at-realistic-goal-frame mb-2" id="pkRealisticNetFrame"></div>
+                                <div class="d-flex justify-content-between align-items-center x-small text-white-50 font-mono">
+                                    <span><strong style="color:#22c55e;">⚽</strong> Scored</span>
+                                    <span><strong style="color:#f59e0b;">!</strong> Saved</span>
+                                    <span><strong style="color:#ef4444;">✕</strong> Missed</span>
+                                    <span>Click any kick row to focus</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-6">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small fw-bold text-dark text-uppercase">Penalty Shot Logs (Both Teams)</span>
+                                <span id="pkTotalLogCount" class="badge bg-dark font-mono x-small">6 Kicks</span>
+                            </div>
+
+                            <div class="d-flex flex-column gap-1.5 mb-3" id="pkAllTeamsSequenceLog"></div>
+
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="border rounded p-2 bg-light h-100">
+                                        <div class="x-small fw-bold text-at-green text-uppercase mb-1">Lagos United Log</div>
+                                        <div id="pkLagColumnLog" class="d-flex flex-column gap-1"></div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="border rounded p-2 bg-light h-100">
+                                        <div class="x-small fw-bold text-at-secondary text-uppercase mb-1">Abuja City Log</div>
+                                        <div id="pkAbjColumnLog" class="d-flex flex-column gap-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- STATIONARY BOTTOM SECTION: MATCH INFO, FIXTURES & NEWS -->
+        <div class="row g-2 mb-2">
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header py-2 px-3">
+                        <h2 class="at-box-title">MATCH INFORMATION</h2>
+                    </div>
+                    <div class="p-2 small">
+                        <div class="d-flex align-items-start gap-2 py-2 border-bottom">
+                            <i class="bi bi-calendar3 text-at-green mt-0.5"></i>
+                            <div class="fw-bold text-dark">4:00 PM WAT, December 7, 2026</div>
+                        </div>
+                        <div class="d-flex align-items-start gap-2 py-2 border-bottom">
+                            <i class="bi bi-geo-alt text-at-green mt-0.5"></i>
+                            <div>
+                                <div class="fw-bold text-dark">Onikan Stadium</div>
+                                <div class="x-small text-muted">Lagos Island, NG</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 py-2 border-bottom">
+                            <i class="bi bi-people text-at-green"></i>
+                            <span><strong>Attendance:</strong> 8,150</span>
+                        </div>
+                        <div class="d-flex align-items-start gap-2 py-2 border-bottom">
+                            <i class="bi bi-tv text-at-green mt-0.5"></i>
+                            <div>
+                                <div class="fw-bold text-dark">Where to Watch</div>
+                                <div class="x-small text-muted font-mono">AthleTech TV &bull; NPFL Stream</div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-start gap-2 pt-2">
+                            <i class="bi bi-person-badge text-at-green mt-0.5"></i>
+                            <div>
+                                <div class="fw-bold text-dark">Referee: J. Nwankwo</div>
+                                <div class="x-small text-muted">Weather: 28°C, Clear Night</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header py-2 px-3">
+                        <h2 class="at-box-title">MORE FIXTURES</h2>
+                    </div>
+                    <div class="p-2 d-flex flex-column gap-2">
+                        <div class="at-fd-sched-card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-dark x-small font-mono">FT</span>
+                                <a href="football-detail-page.html" class="x-small text-decoration-none fw-bold text-at-green">Match Centre</a>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Rangers FC" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Rangers FC</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">1</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-1 small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Kano Pillars" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Kano Pillars</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">1</span>
+                            </div>
+                        </div>
+
+                        <div class="at-fd-sched-card">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge bg-success text-white x-small font-mono">18:00 WAT</span>
+                                <a href="football-detail-page.html" class="x-small text-decoration-none fw-bold text-at-green">Match Centre</a>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center py-1 border-bottom small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Rivers Utd" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Rivers Utd</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">—</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center pt-1 small">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Enyimba" class="at-leader-mini-avatar">
+                                    <span class="fw-bold text-truncate">Enyimba</span>
+                                </div>
+                                <span class="font-oswald fw-bold fs-6">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <section class="at-box h-100">
+                    <div class="at-box-header flex-row align-items-center justify-content-between py-2 px-3">
+                        <h2 class="at-box-title">MATCH NEWS</h2>
+                        <a href="news.html" class="x-small text-at-green text-decoration-none fw-bold">All News &rsaquo;</a>
+                    </div>
+                    <div class="p-2 d-flex flex-column gap-2">
+                        <a href="news.html" class="d-block p-2 border rounded bg-light text-decoration-none">
+                            <div class="x-small fw-bold text-at-green">REPORT</div>
+                            <div class="small fw-bold text-dark">Lawal's late strike lifts Lagos United past Abuja City</div>
+                            <div class="x-small text-muted">1h ago • Premier League</div>
+                        </a>
+                        <a href="news.html" class="d-block p-2 border rounded bg-light text-decoration-none">
+                            <div class="x-small fw-bold text-at-green">TACTICS</div>
+                            <div class="small fw-bold text-dark">How 56% possession unlocked space on the right flank</div>
+                            <div class="x-small text-muted">3h ago • Tactical Desk</div>
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="at-footer py-3 px-3 mt-4">
+        <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-2 x-small">
+            <span>AthleTech Football &bull; Match Center</span>
+            <span class="font-mono text-white-50">LAGOS UNITED 2 – 1 ABUJA CITY</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const OUTCOME_DISPLAY = {
+            goal:         { label: 'GOAL',         badge: 'bg-success',          color: '#22c55e', symbol: '⚽', markerType: 'ball' },
+            on_target:    { label: 'ON TARGET',    badge: 'bg-info text-dark',   color: '#38bdf8', symbol: '◎', markerType: 'ring' },
+            off_target:   { label: 'OFF TARGET',   badge: 'bg-danger',           color: '#ef4444', symbol: '✕', markerType: 'cross' },
+            blocked:      { label: 'BLOCKED',      badge: 'bg-warning text-dark',color: '#f97316', symbol: '●', markerType: 'dot' },
+            woodwork:     { label: 'WOODWORK',     badge: 'bg-warning text-dark',color: '#eab308', symbol: '●', markerType: 'dot' },
+            penalty_goal: { label: 'PENALTY GOAL', badge: 'bg-success',          color: '#10b981', symbol: '⚽', markerType: 'ball' },
+            own_goal:     { label: 'OWN GOAL',     badge: 'bg-dark',             color: '#a855f7', symbol: '●', markerType: 'dot' }
+        };
+
+        const TRACKED_MATCH_DATA = {
+            shots: [
+                { id: 101, team: 'LAG', num: '9', player: 'O. Eze', pos: 'F', minute: 23, outcome: 'goal', x: 888, y: 292, gx: 226, gy: 112, dist: '14m', zone: 'IN BOX', foot: 'Right Foot', playType: 'REGULAR PLAY' },
+                { id: 102, team: 'LAG', num: '7', player: 'A. Sadiq', pos: 'F', minute: 31, outcome: 'on_target', x: 842, y: 394, gx: 126, gy: 84, dist: '19m', zone: 'IN BOX', foot: 'Left Foot', playType: 'REGULAR PLAY' },
+                { id: 103, team: 'ABJ', num: '8', player: 'B. Musa', pos: 'M', minute: 44, outcome: 'off_target', x: 225, y: 215, gx: 332, gy: 48, dist: '25m', zone: 'OUTSIDE BOX', foot: 'Right Foot', playType: 'SET PIECE' },
+                { id: 104, team: 'ABJ', num: '9', player: 'I. Umar', pos: 'F', minute: 61, outcome: 'penalty_goal', x: 150, y: 340, gx: 114, gy: 122, dist: '11m', zone: 'PENALTY SPOT', foot: 'Right Foot', playType: 'PENALTY' },
+                { id: 105, team: 'LAG', num: '10', player: 'K. Lawal', pos: 'M', minute: 78, outcome: 'goal', x: 915, y: 408, gx: 248, gy: 96, dist: '12m', zone: 'IN BOX', foot: 'Right Foot', playType: 'REGULAR PLAY' },
+                { id: 106, team: 'LAG', num: '11', player: 'J. Osei', pos: 'F', minute: 85, outcome: 'on_target', x: 820, y: 252, gx: 180, gy: 74, dist: '21m', zone: 'IN BOX', foot: 'Left Foot', playType: 'COUNTER ATTACK' }
+            ],
+            penalties: [
+                { id: 'pk-1', round: 1, team: 'LAG', teamName: 'Lagos United', num: '10', kicker: 'K. Lawal', result: 'scored', x: 246, y: 96, zone: 'In Frame • Mid Right' },
+                { id: 'pk-2', round: 1, team: 'ABJ', teamName: 'Abuja City', num: '9', kicker: 'I. Umar', result: 'saved', x: 116, y: 124, zone: 'In Frame • Low Left' },
+                { id: 'pk-3', round: 2, team: 'LAG', teamName: 'Lagos United', num: '9', kicker: 'O. Eze', result: 'scored', x: 180, y: 74, zone: 'In Frame • Top Center' },
+                { id: 'pk-4', round: 2, team: 'ABJ', teamName: 'Abuja City', num: '6', kicker: 'F. Okafor', result: 'scored', x: 122, y: 104, zone: 'In Frame • Mid Left' },
+                { id: 'pk-5', round: 3, team: 'LAG', teamName: 'Lagos United', num: '7', kicker: 'A. Sadiq', result: 'missed', x: 180, y: 16, zone: 'Over Crossbar / High Miss' },
+                { id: 'pk-6', round: 3, team: 'ABJ', teamName: 'Abuja City', num: '10', kicker: 'M. Kalu', result: 'saved', x: 238, y: 126, zone: 'In Frame • Low Right' }
+            ],
+            otherEvents: [
+                { team: 'ABJ', minute: 44, symbol: '🟨', title: 'YELLOW CARD — ABJ • #8 B. Musa (44m)' },
+                { team: 'LAG', minute: 68, symbol: '↓', title: 'SUB OFF — LAG • #11 J. Osei (68m)' },
+                { team: 'ABJ', minute: 72, symbol: '🟥', title: 'RED CARD — ABJ • #10 M. Kalu (72m)' }
+            ],
+            playerStats: [
+                { num: 1,  player: 'S. Ajayi',       team: 'LAG', pos: 'GK', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 28, tkl: 0, sv: 3, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 2,  player: 'T. Adebayo',     team: 'LAG', pos: 'DF', min: 90, g: 0, a: 1, sh: 0, sog: 0, pass: 58, tkl: 4, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 5,  player: 'M. Balogun',     team: 'LAG', pos: 'DF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 62, tkl: 3, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 4,  player: 'C. Okonkwo',     team: 'LAG', pos: 'DF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 55, tkl: 2, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 3,  player: 'D. Chukwu',      team: 'LAG', pos: 'DF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 49, tkl: 2, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 8,  player: 'R. Hassan',      team: 'LAG', pos: 'MF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 54, tkl: 2, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 6,  player: 'E. Nwachukwu',   team: 'LAG', pos: 'MF', min: 90, g: 0, a: 1, sh: 0, sog: 0, pass: 64, tkl: 3, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 10, player: 'K. Lawal',       team: 'LAG', pos: 'MF', min: 90, g: 1, a: 0, sh: 1, sog: 1, pass: 44, tkl: 1, sv: 0, yc: 0, rc: 0, status: '⚽ 78\'' },
+                { num: 11, player: 'J. Osei',        team: 'LAG', pos: 'FW', min: 68, g: 0, a: 0, sh: 1, sog: 1, pass: 22, tkl: 0, sv: 0, yc: 0, rc: 0, status: 'Subbed 68\'' },
+                { num: 9,  player: 'O. Eze',         team: 'LAG', pos: 'FW', min: 90, g: 1, a: 0, sh: 1, sog: 1, pass: 24, tkl: 0, sv: 0, yc: 0, rc: 0, status: '⚽ 23\'' },
+                { num: 7,  player: 'A. Sadiq',       team: 'LAG', pos: 'FW', min: 90, g: 0, a: 0, sh: 1, sog: 1, pass: 18, tkl: 0, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 16, player: 'Y. Danladi',     team: 'ABJ', pos: 'GK', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 24, tkl: 0, sv: 4, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 5,  player: 'S. Garba',       team: 'ABJ', pos: 'DF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 46, tkl: 3, sv: 0, yc: 1, rc: 0, status: '🟨' },
+                { num: 8,  player: 'B. Musa',        team: 'ABJ', pos: 'MF', min: 90, g: 0, a: 0, sh: 1, sog: 0, pass: 42, tkl: 2, sv: 0, yc: 1, rc: 0, status: '🟨 44\'' },
+                { num: 6,  player: 'F. Okafor',      team: 'ABJ', pos: 'MF', min: 90, g: 0, a: 0, sh: 0, sog: 0, pass: 52, tkl: 2, sv: 0, yc: 0, rc: 0, status: 'Full 90' },
+                { num: 9,  player: 'I. Umar',        team: 'ABJ', pos: 'FW', min: 90, g: 1, a: 0, sh: 1, sog: 1, pass: 21, tkl: 0, sv: 0, yc: 0, rc: 0, status: '⚽ 61\' (P)' },
+                { num: 10, player: 'M. Kalu',        team: 'ABJ', pos: 'FW', min: 72, g: 0, a: 0, sh: 0, sog: 0, pass: 19, tkl: 1, sv: 0, yc: 0, rc: 1, status: '🟥 72\'' }
+            ],
+            stats: {
+                corners: { lag: 7, abj: 4 },
+                saves: { lag: 3, abj: 4 },
+                fouls: { lag: 10, abj: 13 },
+                offsides: { lag: 2, abj: 1 },
+                yellows: { lag: 1, abj: 3 },
+                reds: { lag: 0, abj: 1 }
+            }
+        };
+
+        const viewState = {
+            teamFilter: 'ALL',
+            playerStatsTeam: 'ALL',
+            selectedShotId: TRACKED_MATCH_DATA.shots[0].id,
+            selectedPkId: TRACKED_MATCH_DATA.penalties[0].id
+        };
+
+        function buildRealisticGoalNetSvg(markersSvgContent) {
+            return `
+                <svg viewBox="0 0 360 200" class="w-100 h-100 d-block">
+                    <defs>
+                        <pattern id="goalNetMesh" width="12" height="12" patternUnits="userSpaceOnUse">
+                            <path d="M 0 6 L 6 0 L 12 6 L 6 12 Z" fill="none" stroke="rgba(226,232,240,0.22)" stroke-width="0.9" />
+                        </pattern>
+                    </defs>
+                    <rect width="360" height="200" fill="#06140d" />
+                    <rect x="0" y="0" width="360" height="28" fill="rgba(239,68,68,0.12)" />
+                    <text x="180" y="17" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="700" letter-spacing="1.4">OVER CROSSBAR / HIGH MISS</text>
+
+                    <rect x="0" y="28" width="46" height="142" fill="rgba(245,158,11,0.10)" />
+                    <text x="23" y="102" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" transform="rotate(-90 23 102)">WIDE LEFT</text>
+                    <rect x="314" y="28" width="46" height="142" fill="rgba(245,158,11,0.10)" />
+                    <text x="337" y="102" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" transform="rotate(90 337 102)">WIDE RIGHT</text>
+
+                    <rect x="46" y="28" width="268" height="142" fill="url(#goalNetMesh)" />
+                    <rect x="46" y="28" width="268" height="142" fill="none" stroke="#f8fafc" stroke-width="4" />
+
+                    <rect x="0" y="170" width="360" height="30" fill="#14532d" />
+                    <line x1="0" y1="170" x2="360" y2="170" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+
+                    ${markersSvgContent}
+                </svg>`;
+        }
+
+        function buildTrackerShotGlyph(s, active) {
+            const meta = OUTCOME_DISPLAY[s.outcome] || OUTCOME_DISPLAY.on_target;
+            const r = active ? 18 : 14;
+            if (meta.markerType === 'ball') {
+                return `
+                    <circle r="${r}" fill="${meta.color}" fill-opacity="0.95" stroke="#ffffff" stroke-width="${active ? 3.5 : 2}" />
+                    <text y="4.5" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">⚽</text>`;
+            }
+            if (meta.markerType === 'ring') {
+                return `
+                    <circle r="${r}" fill="rgba(14,34,53,0.72)" stroke="${meta.color}" stroke-width="${active ? 4 : 3}" />
+                    <circle r="${Math.max(4, r - 6)}" fill="none" stroke="#ffffff" stroke-width="1.6" />`;
+            }
+            if (meta.markerType === 'cross') {
+                return `
+                    <circle r="${r}" fill="rgba(239,68,68,0.22)" stroke="${meta.color}" stroke-width="${active ? 3.5 : 2.5}" />
+                    <text y="4.5" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900">✕</text>`;
+            }
+            return `
+                <circle r="${r}" fill="${meta.color}" fill-opacity="0.92" stroke="#ffffff" stroke-width="${active ? 3.5 : 2}" />
+                <circle r="4.5" fill="#ffffff" />`;
+        }
+
+        function switchDetailTab(tab, btn) {
+            document.querySelectorAll('.at-fd-subnav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            document.getElementById('tab-summary-panel').style.display = tab === 'summary' ? 'block' : 'none';
+            document.getElementById('tab-events-panel').style.display = tab === 'events' ? 'block' : 'none';
+            document.getElementById('tab-players-panel').style.display = tab === 'players' ? 'block' : 'none';
+            document.getElementById('tab-penalties-panel').style.display = tab === 'penalties' ? 'block' : 'none';
+        }
+
+        function setReadonlyTeamFilter(team, btn) {
+            viewState.teamFilter = team;
+            document.querySelectorAll('#readonlyTeamFilterGroup button').forEach(b => {
+                b.classList.remove('btn-dark');
+                b.classList.add('btn-outline-dark');
+            });
+            btn.classList.remove('btn-outline-dark');
+            btn.classList.add('btn-dark');
+            populateReadonlyPlayerSelect();
+            renderReadonlyShotMap();
+        }
+
+        function populateReadonlyPlayerSelect() {
+            const sel = document.getElementById('readonlyPlayerSelect');
+            const currentVal = sel.value;
+            const pool = TRACKED_MATCH_DATA.shots.filter(s => viewState.teamFilter === 'ALL' || s.team === viewState.teamFilter);
+            const names = [...new Set(pool.map(s => s.player))];
+            sel.innerHTML = `<option value="ALL">All Tracked Players</option>` +
+                names.map(n => `<option value="${n}">${n}</option>`).join('');
+            sel.value = names.includes(currentVal) ? currentVal : 'ALL';
+        }
+
+        function getVisibleReadonlyShots() {
+            const playerVal = document.getElementById('readonlyPlayerSelect').value;
+            return TRACKED_MATCH_DATA.shots.filter(s => {
+                if (viewState.teamFilter !== 'ALL' && s.team !== viewState.teamFilter) return false;
+                if (playerVal !== 'ALL' && s.player !== playerVal) return false;
+                return true;
+            });
+        }
+
+        function renderReadonlyShotMap() {
+            const group = document.getElementById('readonlyPitchMarkers');
+            const badge = document.getElementById('readonlyShotCountBadge');
+            const shots = getVisibleReadonlyShots();
+
+            badge.textContent = `${shots.length} Tracked ${shots.length === 1 ? 'Shot' : 'Shots'}`;
+            group.innerHTML = shots.map(s => {
+                const active = s.id === viewState.selectedShotId;
+                return `
+                    <g class="at-readonly-shot" transform="translate(${s.x}, ${s.y})" onclick="selectReadonlyShot(${s.id})">
+                        ${buildTrackerShotGlyph(s, active)}
+                    </g>`;
+            }).join('');
+
+            if (shots.length && !shots.some(s => s.id === viewState.selectedShotId)) {
+                viewState.selectedShotId = shots[0].id;
+            }
+            renderReadonlyShotInspector();
+        }
+
+        function selectReadonlyShot(id) {
+            viewState.selectedShotId = id;
+            renderReadonlyShotMap();
+        }
+
+        function stepReadonlyShot(delta) {
+            const shots = getVisibleReadonlyShots();
+            if (!shots.length) return;
+            const idx = shots.findIndex(s => s.id === viewState.selectedShotId);
+            const next = (Math.max(0, idx) + delta + shots.length) % shots.length;
+            viewState.selectedShotId = shots[next].id;
+            renderReadonlyShotMap();
+        }
+
+        function renderReadonlyShotInspector() {
+            const shots = getVisibleReadonlyShots();
+            const shot = shots.find(s => s.id === viewState.selectedShotId) || shots[0];
+            if (!shot) return;
+
+            const meta = OUTCOME_DISPLAY[shot.outcome] || OUTCOME_DISPLAY.on_target;
+            const idx = shots.findIndex(s => s.id === shot.id) + 1;
+
+            document.getElementById('roInspCounter').textContent = `${idx} of ${shots.length}`;
+            document.getElementById('roInspJersey').textContent = shot.num;
+            document.getElementById('roInspJersey').style.background = shot.team === 'LAG' ? '#177e46' : '#0284c7';
+            document.getElementById('roInspPlayer').textContent = shot.player;
+            document.getElementById('roInspTeamRole').textContent = `${shot.pos} • ${shot.team === 'LAG' ? 'Lagos United' : 'Abuja City'}`;
+            document.getElementById('roInspBadge').className = `badge ${meta.badge} font-mono x-small`;
+            document.getElementById('roInspBadge').textContent = meta.label;
+            document.getElementById('roInspMinute').textContent = `${shot.minute}'`;
+            document.getElementById('roInspDistance').textContent = shot.dist;
+            document.getElementById('roInspZone').textContent = shot.zone;
+            document.getElementById('roInspFoot').textContent = shot.foot;
+            document.getElementById('roInspPlayType').textContent = shot.playType;
+
+            document.getElementById('roShotNetFrame').innerHTML = buildRealisticGoalNetSvg(`
+                <circle cx="${shot.gx}" cy="${shot.gy}" r="11" fill="${meta.color}" stroke="#ffffff" stroke-width="2.5" />
+                <text x="${shot.gx}" y="${shot.gy + 4}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">${meta.symbol}</text>
+            `);
+
+            document.getElementById('roShotActionsTotalBadge').textContent = `${shots.length} Shots`;
+            document.getElementById('roAllShotActionsLog').innerHTML = shots.map((s, i) => {
+                const m = OUTCOME_DISPLAY[s.outcome] || OUTCOME_DISPLAY.on_target;
+                return `
+                    <div class="at-action-log-row d-flex justify-content-between align-items-center x-small font-mono ${s.id === shot.id ? 'active' : ''}"
+                        onclick="selectReadonlyShot(${s.id})">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <span class="badge bg-dark">#${i + 1}</span>
+                            <span class="fw-bold ${s.team === 'LAG' ? 'text-at-green' : 'text-primary'}">${s.team}</span>
+                            <span class="fw-bold text-dark text-truncate">#${s.num} ${s.player}</span>
+                            <span class="text-muted">${s.minute}' &bull; ${s.dist} &bull; ${s.playType}</span>
+                        </div>
+                        <span class="badge ${m.badge} x-small">${m.symbol} ${m.label}</span>
+                    </div>`;
+            }).join('');
+        }
+
+        function renderPenaltyShootoutBothTeams() {
+            const kicks = TRACKED_MATCH_DATA.penalties;
+            const lagKicks = kicks.filter(k => k.team === 'LAG');
+            const abjKicks = kicks.filter(k => k.team === 'ABJ');
+            const lagScored = lagKicks.filter(k => k.result === 'scored').length;
+            const abjScored = abjKicks.filter(k => k.result === 'scored').length;
+
+            document.getElementById('pkSummaryScore').textContent = `${lagScored} – ${abjScored}`;
+            document.getElementById('pkTotalLogCount').textContent = `${kicks.length} Kicks`;
+
+            const makeDots = (list) => list.map(k => {
+                const bg = k.result === 'scored' ? '#16a34a' : (k.result === 'saved' ? '#f59e0b' : '#dc2626');
+                const sym = k.result === 'scored' ? '✓' : (k.result === 'saved' ? '!' : '✕');
+                return `<span style="width:20px;height:20px;border-radius:50%;background:${bg};color:#fff;font-size:0.7rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">${sym}</span>`;
+            }).join('');
+
+            document.getElementById('pkSummaryDotsLag').innerHTML = makeDots(lagKicks);
+            document.getElementById('pkSummaryDotsAbj').innerHTML = makeDots(abjKicks);
+
+            const selectedKick = kicks.find(k => k.id === viewState.selectedPkId) || kicks[0];
+            if (selectedKick) {
+                document.getElementById('pkSelectedZoneLabel').textContent = selectedKick.zone;
+            }
+
+            const pkMarkersSvg = kicks.map(k => {
+                const isSelected = k.id === viewState.selectedPkId;
+                const fill = k.result === 'scored' ? '#22c55e' : (k.result === 'saved' ? '#f59e0b' : '#ef4444');
+                const sym = k.result === 'scored' ? '⚽' : (k.result === 'saved' ? '!' : '✕');
+                return `
+                    <g style="cursor:pointer;" onclick="selectPenaltyKick('${k.id}')">
+                        <circle cx="${k.x}" cy="${k.y}" r="${isSelected ? 12 : 9.5}" fill="${fill}"
+                            stroke="${k.team === 'LAG' ? '#ffffff' : '#38bdf8'}" stroke-width="${isSelected ? 3 : 2}" />
+                        <text x="${k.x}" y="${k.y + 3.5}" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800">${sym}</text>
+                    </g>`;
+            }).join('');
+            document.getElementById('pkRealisticNetFrame').innerHTML = buildRealisticGoalNetSvg(pkMarkersSvg);
+
+            const statusBadge = (res) => {
+                if (res === 'scored') return '<span class="badge bg-success font-mono x-small">SCORED</span>';
+                if (res === 'saved') return '<span class="badge bg-warning text-dark font-mono x-small">SAVED</span>';
+                return '<span class="badge bg-danger font-mono x-small">MISSED</span>';
+            };
+
+            document.getElementById('pkAllTeamsSequenceLog').innerHTML = kicks.map((k, idx) => `
+                <div class="at-action-log-row d-flex justify-content-between align-items-center x-small font-mono ${k.id === viewState.selectedPkId ? 'active' : ''}"
+                    onclick="selectPenaltyKick('${k.id}')">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <span class="badge bg-dark">#${idx + 1}</span>
+                        <span class="fw-bold ${k.team === 'LAG' ? 'text-at-green' : 'text-primary'}">${k.team}</span>
+                        <span class="fw-bold text-dark text-truncate">#${k.num} ${k.kicker}</span>
+                        <span class="text-muted d-none d-sm-inline">(${k.zone})</span>
+                    </div>
+                    ${statusBadge(k.result)}
+                </div>`).join('');
+
+            const renderTeamCol = (list) => list.map(k => `
+                <div class="at-action-log-row d-flex justify-content-between align-items-center x-small font-mono py-1 px-2 ${k.id === viewState.selectedPkId ? 'active' : ''}"
+                    onclick="selectPenaltyKick('${k.id}')">
+                    <span class="text-truncate fw-bold text-dark">R${k.round} &bull; #${k.num} ${k.kicker}</span>
+                    ${statusBadge(k.result)}
+                </div>`).join('');
+
+            document.getElementById('pkLagColumnLog').innerHTML = renderTeamCol(lagKicks);
+            document.getElementById('pkAbjColumnLog').innerHTML = renderTeamCol(abjKicks);
+        }
+
+        function selectPenaltyKick(id) {
+            viewState.selectedPkId = id;
+            renderPenaltyShootoutBothTeams();
+        }
+
+        function setPlayerStatsTeam(team, btn) {
+            viewState.playerStatsTeam = team;
+            document.querySelectorAll('#playerStatsTeamFilter button').forEach(b => {
+                b.classList.remove('btn-light');
+                b.classList.add('btn-outline-light');
+            });
+            btn.classList.remove('btn-outline-light');
+            btn.classList.add('btn-light');
+            renderPlayerStatsTable();
+        }
+
+        function buildTeamSectionHtml(teamCode, teamTitle, players) {
+            const tot = players.reduce((acc, p) => {
+                acc.min += p.min;
+                acc.g += p.g;
+                acc.a += p.a;
+                acc.sh += p.sh;
+                acc.sog += p.sog;
+                acc.pass += p.pass;
+                acc.tkl += p.tkl;
+                acc.sv += p.sv;
+                acc.yc += p.yc;
+                acc.rc += p.rc;
+                return acc;
+            }, { min: 0, g: 0, a: 0, sh: 0, sog: 0, pass: 0, tkl: 0, sv: 0, yc: 0, rc: 0 });
+
+            const titleClass = teamCode === 'ABJ' ? 'at-team-group-th--abj' : 'at-team-group-th--lag';
+
+            const playersHtml = players.map(p => `
+                <tr>
+                    <td class="fw-bold">${p.num}</td>
+                    <td class="font-sans fw-bold text-dark">${p.player}</td>
+                    <td><span class="fw-bold ${p.team === 'LAG' ? 'text-at-green' : 'text-at-secondary'}">${p.team}</span></td>
+                    <td class="text-muted">${p.pos}</td>
+                    <td class="text-end">${p.min}'</td>
+                    <td class="text-end fw-bold ${p.g > 0 ? 'text-at-green' : ''}">${p.g}</td>
+                    <td class="text-end">${p.a}</td>
+                    <td class="text-end">${p.sh}</td>
+                    <td class="text-end">${p.sog}</td>
+                    <td class="text-end">${p.pass}</td>
+                    <td class="text-end">${p.tkl}</td>
+                    <td class="text-end">${p.sv}</td>
+                    <td class="text-end ${p.yc > 0 ? 'text-warning fw-bold' : ''}">${p.yc}</td>
+                    <td class="text-end ${p.rc > 0 ? 'text-danger fw-bold' : ''}">${p.rc}</td>
+                    <td><span class="badge bg-light text-dark border x-small">${p.status}</span></td>
+                </tr>`).join('');
+
+            const totalRowHtml = `
+                <tr class="at-team-total-row">
+                    <td></td>
+                    <td class="font-sans">${teamCode} TEAM TOTALS</td>
+                    <td>${teamCode}</td>
+                    <td>TOT</td>
+                    <td class="text-end">${tot.min}'</td>
+                    <td class="text-end">${tot.g}</td>
+                    <td class="text-end">${tot.a}</td>
+                    <td class="text-end">${tot.sh}</td>
+                    <td class="text-end">${tot.sog}</td>
+                    <td class="text-end">${tot.pass}</td>
+                    <td class="text-end">${tot.tkl}</td>
+                    <td class="text-end">${tot.sv}</td>
+                    <td class="text-end">${tot.yc}</td>
+                    <td class="text-end">${tot.rc}</td>
+                    <td><span class="badge bg-dark x-small">TOTAL</span></td>
+                </tr>`;
+
+            return `
+                <thead>
+                    <tr>
+                        <th colspan="15" class="at-team-group-th ${titleClass}">${teamTitle} (${players.length} Players)</th>
+                    </tr>
+                    <tr class="at-col-header-row x-small">
+                        <th>#</th>
+                        <th>PLAYER</th>
+                        <th>TEAM</th>
+                        <th>POS</th>
+                        <th class="text-end">MIN</th>
+                        <th class="text-end">G</th>
+                        <th class="text-end">A</th>
+                        <th class="text-end">SH</th>
+                        <th class="text-end">SOG</th>
+                        <th class="text-end">PASS</th>
+                        <th class="text-end">TKL</th>
+                        <th class="text-end">SV</th>
+                        <th class="text-end">YC</th>
+                        <th class="text-end">RC</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${playersHtml}
+                    ${totalRowHtml}
+                </tbody>`;
+        }
+
+        function renderPlayerStatsTable() {
+            const table = document.getElementById('playerStatsTable');
+            const lagPlayers = TRACKED_MATCH_DATA.playerStats.filter(p => p.team === 'LAG');
+            const abjPlayers = TRACKED_MATCH_DATA.playerStats.filter(p => p.team === 'ABJ');
+
+            if (viewState.playerStatsTeam === 'LAG') {
+                table.innerHTML = buildTeamSectionHtml('LAG', 'Lagos United', lagPlayers);
+                return;
+            }
+            if (viewState.playerStatsTeam === 'ABJ') {
+                table.innerHTML = buildTeamSectionHtml('ABJ', 'Abuja City', abjPlayers);
+                return;
+            }
+
+            table.innerHTML =
+                buildTeamSectionHtml('LAG', 'Lagos United', lagPlayers) +
+                buildTeamSectionHtml('ABJ', 'Abuja City', abjPlayers);
+        }
+
+        function renderReadonlyAnalytics() {
+            const lagShots = TRACKED_MATCH_DATA.shots.filter(s => s.team === 'LAG');
+            const abjShots = TRACKED_MATCH_DATA.shots.filter(s => s.team === 'ABJ');
+            const lagSot = lagShots.filter(s => ['goal', 'on_target', 'penalty_goal'].includes(s.outcome)).length;
+            const abjSot = abjShots.filter(s => ['goal', 'on_target', 'penalty_goal'].includes(s.outcome)).length;
+            const lagGoals = lagShots.filter(s => ['goal', 'penalty_goal'].includes(s.outcome)).length;
+            const abjGoals = abjShots.filter(s => ['goal', 'penalty_goal'].includes(s.outcome)).length;
+
+            document.getElementById('roHdrLagShots').textContent = `${lagShots.length} Shots`;
+            document.getElementById('roHdrAbjShots').textContent = `${abjShots.length} Shots`;
+
+            document.getElementById('roLagSot').textContent = `${lagShots.length ? Math.round((lagSot / lagShots.length) * 100) : 0}%`;
+            document.getElementById('roLagSotSub').textContent = `${lagSot}/${lagShots.length}`;
+            document.getElementById('roLagConv').textContent = `${lagShots.length ? Math.round((lagGoals / lagShots.length) * 100) : 0}%`;
+            document.getElementById('roLagConvSub').textContent = `${lagGoals} Gls`;
+
+            document.getElementById('roAbjSot').textContent = `${abjShots.length ? Math.round((abjSot / abjShots.length) * 100) : 0}%`;
+            document.getElementById('roAbjSotSub').textContent = `${abjSot}/${abjShots.length}`;
+            document.getElementById('roAbjConv').textContent = `${abjShots.length ? Math.round((abjGoals / abjShots.length) * 100) : 0}%`;
+            document.getElementById('roAbjConvSub').textContent = `${abjGoals} Gls`;
+
+            const st = TRACKED_MATCH_DATA.stats;
+            const rows = [
+                { label: 'TOTAL SHOTS', lag: lagShots.length, abj: abjShots.length },
+                { label: 'SHOTS ON TARGET', lag: lagSot, abj: abjSot },
+                { label: 'CORNERS', lag: st.corners.lag, abj: st.corners.abj },
+                { label: 'GOALKEEPER SAVES', lag: st.saves.lag, abj: st.saves.abj },
+                { label: 'FOULS', lag: st.fouls.lag, abj: st.fouls.abj },
+                { label: 'OFFSIDES', lag: st.offsides.lag, abj: st.offsides.abj },
+                { label: 'YELLOW CARDS', lag: st.yellows.lag, abj: st.yellows.abj },
+                { label: 'RED CARDS', lag: st.reds.lag, abj: st.reds.abj }
+            ];
+
+            document.getElementById('roComparisonBars').innerHTML = rows.map(r => {
+                const tot = Math.max(1, r.lag + r.abj);
+                const lagW = Math.round((r.lag / tot) * 100);
+                return `
+                    <div>
+                        <div class="d-flex justify-content-between mb-0.5">
+                            <span class="text-at-green fw-bold">${r.lag}</span>
+                            <span class="text-muted">${r.label}</span>
+                            <span class="text-at-secondary fw-bold">${r.abj}</span>
+                        </div>
+                        <div class="at-stat-bar-track">
+                            <div style="width:${lagW}%;background:#177e46;"></div>
+                            <div style="width:${100 - lagW}%;background:#38bdf8;"></div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            const timelineEvents = [
+                ...TRACKED_MATCH_DATA.shots.map(s => {
+                    const meta = OUTCOME_DISPLAY[s.outcome] || OUTCOME_DISPLAY.on_target;
+                    return {
+                        shotId: s.id,
+                        team: s.team,
+                        minute: s.minute,
+                        symbol: meta.symbol,
+                        title: `${meta.label} — ${s.team} • #${s.num} ${s.player} (${s.minute}')`
+                    };
+                }),
+                ...TRACKED_MATCH_DATA.otherEvents.map(e => ({
+                    shotId: null,
+                    team: e.team,
+                    minute: e.minute,
+                    symbol: e.symbol,
+                    title: e.title
+                }))
+            ].sort((a, b) => a.minute - b.minute);
+
+            document.getElementById('roTimelineMarkers').innerHTML = timelineEvents.map(ev => {
+                const leftPct = Math.max(4, Math.min(96, (ev.minute / 90) * 100));
+                const yOffset = ev.team === 'LAG' ? '-14px' : '14px';
+                const clickAttr = ev.shotId ? `onclick="selectReadonlyShot(${ev.shotId})"` : '';
+                return `
+                    <span class="at-tl-marker" title="${ev.title}" style="left:${leftPct}%;margin-top:${yOffset};" ${clickAttr}>
+                        ${ev.symbol}
+                    </span>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.at-pie-card').forEach(card => {
+                const slot = card.querySelector('.at-pie-ring-slot');
+                if (!slot) return;
+                const made = Number(card.dataset.made) || 0;
+                const att = Math.max(1, Number(card.dataset.att) || 1);
+                const pct = Math.max(0, Math.min(100, Math.round((made / att) * 100)));
+                const color = card.dataset.color || '#177e46';
+
+                slot.innerHTML = `
+                    <svg viewBox="0 0 36 36" class="w-100 h-100">
+                        <circle cx="18" cy="18" r="15.915" fill="none" stroke="#e2e8f0" stroke-width="3.6" />
+                        <circle cx="18" cy="18" r="15.915" fill="none" stroke="${color}" stroke-width="3.6"
+                            stroke-dasharray="${pct}, 100" stroke-linecap="round" transform="rotate(-90 18 18)" />
+                        <text x="18" y="20.5" text-anchor="middle" font-size="7" font-weight="800" fill="#0e2235">${pct}%</text>
+                    </svg>`;
+            });
+
+            const playBtn = document.getElementById('playFdHighlightBtn');
+            const noteEl = document.getElementById('fdHighlightNote');
+            let playing = false;
+            if (playBtn && noteEl) {
+                playBtn.addEventListener('click', () => {
+                    playing = !playing;
+                    const icon = playBtn.querySelector('i');
+                    if (icon) icon.className = playing ? 'bi bi-pause-fill fs-2 text-dark' : 'bi bi-play-fill fs-2 text-dark';
+                    noteEl.textContent = playing
+                        ? 'Playing highlight reel (03:08): K. Lawal nets a 78th-minute winner after I. Umar equalized from the spot for Abuja City.'
+                        : 'K. Lawal nets a 78th-minute winner after I. Umar equalized from the spot for Abuja City.';
+                });
+            }
+
+            populateReadonlyPlayerSelect();
+            renderReadonlyShotMap();
+            renderPenaltyShootoutBothTeams();
+            renderPlayerStatsTable();
+            renderReadonlyAnalytics();
+        });
+    </script>
+</body>
+</html>

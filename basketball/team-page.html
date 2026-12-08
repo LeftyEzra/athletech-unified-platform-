@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Profile — AthleTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        .at-pitch-wrap {
+            max-width: 420px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 8px;
+            border: 1px solid var(--at-border);
+            border-radius: 4px;
+        }
+        .at-pitch-wrap svg {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            display: block;
+        }
+        .at-gallery-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .at-gallery-img:hover {
+            transform: scale(1.02);
+            opacity: 0.92;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2" style="position: sticky; top: 0; z-index: 1030;">
+        <div class="container-fluid px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
+                <img src="../static/img/IMG_0934.PNG" alt="A" class="at-logo-emblem">
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">TEAM PROFILE &amp; ROSTER</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0">
+                    <div class="at-pill-switch" role="group" aria-label="Sport switch">
+                        <a href="basketball.html" class="at-pill-btn active">
+                            <i class="bi bi-basketball me-1"></i>Basketball
+                        </a>
+                        <a href="../football/football.html" class="at-pill-btn">
+                            <i class="bi bi-dribbble me-1"></i>Football
+                        </a>
+                    </div>
+                </div>
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="team-page.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link" href="stat-leaders.html">Leaders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-0 px-md-2 px-lg-4 pt-0 pb-3 pt-lg-3">
+        <!-- 1. TEAM BANNER & CORE PER-GAME METRICS (WITH SOCIALS) -->
+        <section id="teamSection" class="mb-3">
+            <div class="at-club-hero mb-2">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-club-hero-logo">
+                        <div>
+                            <div class="x-small text-at-accent fw-bold text-uppercase">2026 &bull; Premier &bull; Men's &bull; East</div>
+                            <h1 class="font-oswald fs-3 fw-bold mb-1">TITAN HOOPS</h1>
+                            <div class="small text-white-50">Coach: D. Adeyemi &bull; Home Venue: East Arena &bull; Record: 10–2</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge bg-success px-3 py-2">W4 Streak</span>
+                        <span class="badge bg-dark border border-secondary px-3 py-2">Rank #1</span>
+                        <div class="at-social-links ms-sm-1" aria-label="Team social media links">
+                            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="X / Twitter" aria-label="X / Twitter">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="Instagram" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="Facebook" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="YouTube" aria-label="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="TikTok" aria-label="TikTok">
+                                <i class="bi bi-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">86.4</div>
+                        <div class="at-stat-label">PTS / G</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">74.8</div>
+                        <div class="at-stat-label">OPP PTS / G</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">41.2</div>
+                        <div class="at-stat-label">REB / G</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">19.6</div>
+                        <div class="at-stat-label">AST / G</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. SHOOTING ZONE MAP (6) & ACTIVE ROSTER (6) -->
+        <div class="row g-3 mb-3">
+            <!-- Shooting Performance SVG Court (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="shootingZoneSection">
+                    <div class="at-box-header">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-bullseye text-at-accent me-2"></i>SHOOTING ZONE MAP</h2>
+                            <small class="text-white-50">Field goal, free throw, and three-point efficiency</small>
+                        </div>
+                    </div>
+                    <div class="p-2 p-sm-3 d-flex align-items-center justify-content-center">
+                        <div class="at-pitch-wrap w-100">
+                            <svg viewBox="0 0 500 450" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+                                <defs>
+                                    <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="135%">
+                                        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#081420" flood-opacity="0.24" />
+                                    </filter>
+                                    <linearGradient id="hardwoodGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f5e6cc" />
+                                        <stop offset="50%" stop-color="#edd5ad" />
+                                        <stop offset="100%" stop-color="#e3c492" />
+                                    </linearGradient>
+                                    <linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e86a17" stop-opacity="0.32" />
+                                        <stop offset="100%" stop-color="#e86a17" stop-opacity="0.14" />
+                                    </linearGradient>
+                                    <pattern id="woodPlanks" width="500" height="18" patternUnits="userSpaceOnUse">
+                                        <line x1="0" y1="18" x2="500" y2="18" stroke="#c8a46d" stroke-width="0.6" stroke-opacity="0.45" />
+                                    </pattern>
+                                </defs>
+
+                                <rect x="0" y="0" width="500" height="450" rx="4" fill="url(#hardwoodGrad)" />
+                                <rect x="0" y="0" width="500" height="450" rx="4" fill="url(#woodPlanks)" />
+
+                                <path d="M 60 20 L 60 120 A 190 190 0 0 0 440 120 L 440 20 L 470 20 L 470 430 L 30 430 L 30 20 Z"
+                                      fill="#0e2235" fill-opacity="0.045" />
+                                <rect x="175" y="20" width="150" height="190" fill="url(#paintGrad)" />
+
+                                <g stroke="#0e2235" stroke-width="2" fill="none">
+                                    <line x1="30" y1="20" x2="470" y2="20" />
+                                    <line x1="30" y1="20" x2="30" y2="430" />
+                                    <line x1="470" y1="20" x2="470" y2="430" />
+
+                                    <line x1="60" y1="20" x2="60" y2="120" />
+                                    <line x1="440" y1="20" x2="440" y2="120" />
+                                    <path d="M 60 120 A 190 190 0 0 0 440 120" stroke-linecap="round" />
+
+                                    <rect x="175" y="20" width="150" height="190" />
+                                    <path d="M 175 210 A 75 75 0 0 0 325 210" stroke-dasharray="6 4" />
+                                    <path d="M 218 63 A 32 32 0 0 0 282 63" stroke="#0e2235" stroke-width="1.4" stroke-dasharray="3 3" />
+
+                                    <path d="M 237 64 L 241 82 M 245 64 L 247 82 M 255 64 L 253 82 M 263 64 L 259 82" stroke="#64748b" stroke-width="1" />
+                                    <line x1="208" y1="47" x2="292" y2="47" stroke="#0e2235" stroke-width="4" stroke-linecap="round" />
+                                    <circle cx="250" cy="63" r="13" stroke="#e86a17" stroke-width="2.5" />
+                                </g>
+
+                                <g transform="translate(182, 92)" filter="url(#pillShadow)">
+                                    <rect width="136" height="30" rx="15" fill="#0e2235" stroke="#34d399" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="64" height="22" rx="11" fill="#34d399" />
+                                    <text x="36" y="18" text-anchor="middle" fill="#0e2235" font-size="8.5" font-weight="800" letter-spacing="0.04em">FG% 🏀</text>
+                                    <text x="103" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">47.8%</text>
+                                </g>
+
+                                <g transform="translate(184, 222)" filter="url(#pillShadow)">
+                                    <rect width="132" height="30" rx="15" fill="#ffffff" stroke="#0e2235" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="60" height="22" rx="11" fill="#0e2235" />
+                                    <text x="34" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">FT% 🏀</text>
+                                    <text x="99" y="20" text-anchor="middle" fill="#0e2235" font-size="13.5" font-weight="900">78.5%</text>
+                                </g>
+
+                                <g transform="translate(334, 290)" filter="url(#pillShadow)">
+                                    <line x1="12" y1="15" x2="-34" y2="-16" stroke="#e86a17" stroke-width="1.8" stroke-dasharray="3 2" />
+                                    <circle cx="-34" cy="-16" r="4" fill="#e86a17" />
+                                    <rect width="132" height="30" rx="15" fill="#0e2235" stroke="#e86a17" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="60" height="22" rx="11" fill="#e86a17" />
+                                    <text x="34" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">3PT% 🏀</text>
+                                    <text x="99" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">36.4%</text>
+                                </g>
+
+                                <g transform="translate(30, 396)" filter="url(#pillShadow)">
+                                    <rect width="440" height="32" rx="5" fill="#0e2235" />
+                                    <text x="220" y="21" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0.05em">
+                                        REGULAR SEASON SHOOTING PERFORMANCE
+                                    </text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Active Roster with Vertical Scroll (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="rosterSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-people-fill text-at-accent me-2"></i>ACTIVE ROSTER</h2>
+                            <small class="text-white-50">Scrollable squad list &bull; Active rotation</small>
+                        </div>
+                        <input type="search" id="rosterSearch" class="form-control form-control-sm w-auto" placeholder="Filter player...">
+                    </div>
+                    <div class="at-roster-scroll-y">
+                        <table class="table table-hover align-middle mb-0 at-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Player</th>
+                                    <th>Pos</th>
+                                    <th>GP</th>
+                                    <th>PPG</th>
+                                    <th>RPG</th>
+                                    <th>APG</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="js-roster-row" data-search="j. carter guard #7">
+                                    <td class="fw-bold">7</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>J. Carter</span>
+                                        </a>
+                                    </td>
+                                    <td>G</td>
+                                    <td>12</td>
+                                    <td class="fw-bold text-at-accent">22.4</td>
+                                    <td>4.8</td>
+                                    <td>6.1</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="m. obi forward #14">
+                                    <td class="fw-bold">14</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>M. Obi</span>
+                                        </a>
+                                    </td>
+                                    <td>F</td>
+                                    <td>12</td>
+                                    <td class="fw-bold">16.2</td>
+                                    <td>8.5</td>
+                                    <td>2.3</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="k. adeboye guard forward #23">
+                                    <td class="fw-bold">23</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>K. Adeboye</span>
+                                        </a>
+                                    </td>
+                                    <td>G/F</td>
+                                    <td>12</td>
+                                    <td class="fw-bold">18.9</td>
+                                    <td>5.4</td>
+                                    <td>4.2</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="t. balogun center #31">
+                                    <td class="fw-bold">31</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>T. Balogun</span>
+                                        </a>
+                                    </td>
+                                    <td>C</td>
+                                    <td>12</td>
+                                    <td class="fw-bold">11.4</td>
+                                    <td>7.6</td>
+                                    <td>1.5</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="d. nwosu guard #4">
+                                    <td class="fw-bold">4</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>D. Nwosu</span>
+                                        </a>
+                                    </td>
+                                    <td>G</td>
+                                    <td>11</td>
+                                    <td class="fw-bold">8.7</td>
+                                    <td>2.6</td>
+                                    <td>3.4</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="s. mensah forward #19">
+                                    <td class="fw-bold">19</td>
+                                    <td>
+                                        <a href="player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>S. Mensah</span>
+                                        </a>
+                                    </td>
+                                    <td>F</td>
+                                    <td>10</td>
+                                    <td class="fw-bold">8.8</td>
+                                    <td>4.5</td>
+                                    <td>2.1</td>
+                                </tr>
+                                <tr id="rosterEmptyRow" class="d-none">
+                                    <td colspan="7" class="text-center text-muted py-4">No roster players match that search.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 2. TEAM TOP 3 STAT LEADERS -->
+        <section class="at-box mb-3" id="teamTop3Section">
+            <div class="at-box-header flex-wrap gap-2">
+                <div>
+                    <h2 class="at-box-title"><i class="bi bi-trophy-fill text-at-accent me-2"></i>TEAM TOP 3 STAT LEADERS</h2>
+                    <small class="text-white-50">Home: 6–0 &bull; Away: 4–2 &bull; Point Diff: +11.6</small>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-1" id="top3FilterGroup">
+                    <button type="button" class="at-mini-pill active" data-top3-filter="all">All</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="pts">PTS</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="reb">REB</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="ast">AST</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="stl">STL</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="blk">BLK</button>
+                </div>
+            </div>
+
+            <div class="p-3">
+                <div class="row g-3" id="top3Grid">
+                    <!-- PTS Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="pts">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Points Per Game (PPG)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>J. Carter</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">22.4</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>K. Adeboye</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">18.9</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>M. Obi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">16.2</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REB Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="reb">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Rebounds Per Game (RPG)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>M. Obi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">8.5</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>K. Adeboye</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">5.4</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>J. Carter</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AST Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="ast">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Assists Per Game (APG)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>J. Carter</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">6.1</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>K. Adeboye</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">4.2</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>M. Obi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">2.3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STL Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-6" data-stat-group="stl">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Steals Per Game (SPG)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>J. Carter</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">2.1</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>K. Adeboye</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">1.4</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>M. Obi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">1.1</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLK Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-6" data-stat-group="blk">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Blocks Per Game (BPG)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>M. Obi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">1.9</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>K. Adeboye</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">0.7</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>J. Carter</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">0.4</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- 4. SCHEDULE & RESULTS (6) & STANDINGS (6) -->
+        <div class="row g-3 mb-3">
+            <!-- Schedule & Results (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="scheduleResultsSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-calendar-event text-at-accent me-2"></i>SCHEDULE &amp; RESULTS</h2>
+                            <small class="text-white-50">Recent &amp; Upcoming Games</small>
+                        </div>
+                        <a href="basketball-schedule.html" class="btn btn-sm btn-outline-light fw-bold">
+                            <i class="bi bi-calendar3 me-1"></i>View Calendar
+                        </a>
+                    </div>
+                    <div class="p-2 p-sm-3 d-flex flex-column gap-2">
+                        <a href="game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-matchup mb-1">
+                                    <span class="at-fixture-side">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Titan Hoops</span>
+                                    </span>
+                                    <span class="at-fixture-vs">vs</span>
+                                    <span class="at-fixture-side at-fixture-side--right">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Crest BC</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">Final &bull; East Arena &bull; Dec 05</div>
+                            </div>
+                            <span class="badge bg-success at-fixture-badge">W 84–79</span>
+                        </a>
+
+                        <a href="game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-matchup mb-1">
+                                    <span class="at-fixture-side">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Summit Guardians</span>
+                                    </span>
+                                    <span class="at-fixture-vs">@</span>
+                                    <span class="at-fixture-side at-fixture-side--right">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Titan Hoops</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">19:00 WAT &bull; Summit Dome &bull; Dec 12</div>
+                            </div>
+                            <span class="badge bg-secondary at-fixture-badge">UPCOMING</span>
+                        </a>
+
+                        <a href="game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-matchup mb-1">
+                                    <span class="at-fixture-side">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Titan Hoops</span>
+                                    </span>
+                                    <span class="at-fixture-vs">vs</span>
+                                    <span class="at-fixture-side at-fixture-side--right">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Harbor Hoops</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">17:30 WAT &bull; East Arena &bull; Dec 16</div>
+                            </div>
+                            <span class="badge bg-secondary at-fixture-badge">UPCOMING</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Standings (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="standingsSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-list-ol text-at-accent me-2"></i>STANDINGS</h2>
+                            <small class="text-white-50">Premier &bull; East Division Table</small>
+                        </div>
+                        <a href="standings.html" class="btn btn-sm btn-outline-light fw-bold">Full standing</a>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="table table-hover align-middle mb-0 at-table">
+                            <thead>
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Position</th>
+                                    <th>W</th>
+                                    <th>L</th>
+                                    <th>PPG</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-active fw-semibold">
+                                    <td>
+                                        <a href="team-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <span class="fw-bold text-at-accent">#</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                            <span>Titan Hoops</span>
+                                        </a>
+                                    </td>
+                                    <td class="fw-bold text-at-accent">1</td>
+                                    <td>10</td>
+                                    <td>2</td>
+                                    <td class="fw-bold text-at-accent">86.4</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="fw-bold">#</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                            <span>Summit Guardians</span>
+                                        </a>
+                                    </td>
+                                    <td class="fw-bold">2</td>
+                                    <td>8</td>
+                                    <td>4</td>
+                                    <td class="fw-bold">81.2</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="fw-bold">#</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                            <span>Crest BC</span>
+                                        </a>
+                                    </td>
+                                    <td class="fw-bold">3</td>
+                                    <td>7</td>
+                                    <td>5</td>
+                                    <td class="fw-bold">79.5</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <a href="team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="fw-bold">#</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                            <span>Harbor Hoops</span>
+                                        </a>
+                                    </td>
+                                    <td class="fw-bold">4</td>
+                                    <td>6</td>
+                                    <td>6</td>
+                                    <td class="fw-bold">77.8</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 5. TEAM NEWS (12 COLS) -->
+        <section class="at-box mb-3" id="teamNewsSection">
+            <div class="at-box-header flex-wrap gap-2">
+                <div>
+                    <h2 class="at-box-title"><i class="bi bi-newspaper text-at-accent me-2"></i>TITAN HOOPS NEWS</h2>
+                    <small class="text-white-50">Latest Game Recaps &amp; Squad Updates</small>
+                </div>
+                <a href="news.html" class="btn btn-sm btn-outline-light fw-bold">All News</a>
+            </div>
+            <div class="p-2 p-sm-3">
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Game Recap &bull; 1d ago</div>
+                                <h3 class="at-news-card-title">Fourth Straight Win Lifts Titan Hoops to Top Spot</h3>
+                                <p class="at-news-card-excerpt">Carter scored 24 points and Obi pulled down 11 rebounds as Titan Hoops edged Crest BC 84–79.</p>
+                                <a href="game-details-page.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">Read box score &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Injury &amp; Roster &bull; 3d ago</div>
+                                <h3 class="at-news-card-title">Full Squad Cleared Ahead of Road Trip to Summit Guardians</h3>
+                                <p class="at-news-card-excerpt">Coach Adeyemi confirmed a healthy rotation before Friday's East Conference clash.</p>
+                                <a href="news.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">More club updates &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Club Notes &bull; 6d ago</div>
+                                <h3 class="at-news-card-title">East Arena Attendance Sets Season High for Sunday Matinee</h3>
+                                <p class="at-news-card-excerpt">Strong home support powered Titan Hoops' fourth-quarter defensive run.</p>
+                                <a href="news.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">View all news &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TEAM PHOTO GALLERY -->
+        <section class="at-box" id="teamGallerySection">
+            <div class="at-box-header">
+                <h2 class="at-box-title"><i class="bi bi-images text-at-accent me-2"></i>TEAM GALLERY &amp; PHOTOS</h2>
+                <span class="x-small text-white-50">Click any photo to preview</span>
+            </div>
+            <div class="p-3">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <figure class="mb-0">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-gallery-img js-gallery-photo" data-caption="East Arena Tip-Off vs Crest BC">
+                            <figcaption class="x-small text-muted mt-1 text-truncate">East Arena Tip-Off</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <figure class="mb-0">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-gallery-img js-gallery-photo" data-caption="Post-Game Huddle After W4 Streak">
+                            <figcaption class="x-small text-muted mt-1 text-truncate">Post-Game Huddle</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <figure class="mb-0">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-gallery-img js-gallery-photo" data-caption="Morning Shooting &amp; Conditioning Session">
+                            <figcaption class="x-small text-muted mt-1 text-truncate">Practice Session</figcaption>
+                        </figure>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <figure class="mb-0">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-gallery-img js-gallery-photo" data-caption="Coach Adeyemi Drawing Up Fourth-Quarter Set">
+                            <figcaption class="x-small text-muted mt-1 text-truncate">Timeout Adjustments</figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Gallery Lightbox Modal -->
+    <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header py-2">
+                    <h5 class="modal-title fs-6 fw-bold" id="galleryModalCaption">Team Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-2 text-center">
+                    <img src="" alt="A" id="galleryModalImg" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Roster search filter
+            const rosterSearch = document.getElementById("rosterSearch");
+            const rosterRows = document.querySelectorAll(".js-roster-row");
+            const rosterEmptyRow = document.getElementById("rosterEmptyRow");
+
+            if (rosterSearch) {
+                rosterSearch.addEventListener("input", () => {
+                    const q = rosterSearch.value.trim().toLowerCase();
+                    let visibleCount = 0;
+
+                    rosterRows.forEach(row => {
+                        const text = (row.dataset.search || row.textContent || "").toLowerCase();
+                        const match = !q || text.includes(q);
+                        row.classList.toggle("d-none", !match);
+                        if (match) visibleCount++;
+                    });
+
+                    if (rosterEmptyRow) {
+                        rosterEmptyRow.classList.toggle("d-none", visibleCount > 0);
+                    }
+                });
+            }
+
+            // Top-3 stat group filter pills
+            const top3Buttons = document.querySelectorAll("#top3FilterGroup [data-top3-filter]");
+            const top3Groups = document.querySelectorAll("#top3Grid [data-stat-group]");
+
+            top3Buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const filter = btn.dataset.top3Filter;
+                    top3Buttons.forEach(b => b.classList.toggle("active", b === btn));
+                    top3Groups.forEach(group => {
+                        const show = filter === "all" || group.dataset.statGroup === filter;
+                        group.classList.toggle("d-none", !show);
+                    });
+                });
+            });
+
+            // Gallery photo preview modal
+            const modalEl = document.getElementById("galleryModal");
+            const modalImg = document.getElementById("galleryModalImg");
+            const modalCaption = document.getElementById("galleryModalCaption");
+
+            if (modalEl && modalImg && window.bootstrap) {
+                const bsModal = new bootstrap.Modal(modalEl);
+                document.querySelectorAll(".js-gallery-photo").forEach(img => {
+                    img.addEventListener("click", () => {
+                        modalImg.src = img.src;
+                        if (modalCaption) modalCaption.textContent = img.dataset.caption || "Team Photo";
+                        bsModal.show();
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

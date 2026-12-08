@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Profile — AthleTech Football</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        .at-pitch-wrap {
+            max-width: 420px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 8px;
+            border: 1px solid var(--at-border);
+            border-radius: 4px;
+        }
+        .at-pitch-wrap svg {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            display: block;
+        }
+    </style>
+</head>
+<body class="theme-football">
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2" style="position: sticky; top: 0; z-index: 1030;">
+        <div class="container-fluid px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="football.html">
+                <img src="../static/img/IMG_0934.PNG" alt="A" class="at-logo-emblem">
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">PITCH</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block" style="letter-spacing: 0.08em;">CLUB PROFILE &amp; SQUAD</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0">
+                    <div class="at-pill-switch" role="group" aria-label="Sport switch">
+                        <a href="../basketball/basketball.html" class="at-pill-btn">
+                            <i class="bi bi-basketball me-1"></i>Basketball
+                        </a>
+                        <a href="football.html" class="at-pill-btn active">
+                            <i class="bi bi-dribbble me-1"></i>Football
+                        </a>
+                    </div>
+                </div>
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="football.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football-standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="football-team-page.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football stat leaders.html">Leaders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football-news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-fluid px-0 px-md-2 px-lg-4 pt-0 pb-3 pt-lg-3">
+        <!-- 1. TEAM STATS & CLUB BANNER (WITH SOCIALS) -->
+        <section id="teamStatsSection" class="mb-3">
+            <div class="at-club-hero mb-2">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-club-hero-logo">
+                        <div>
+                            <div class="x-small text-at-accent fw-bold text-uppercase">2026 &bull; Premier &bull; Men's &bull; East</div>
+                            <h1 class="font-oswald fs-3 fw-bold mb-1">APEX UNITED FC</h1>
+                            <div class="small text-white-50">Manager: R. Okafor &bull; Stadium: Apex Stadium &bull; Record: 10W–1D–1L</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="badge bg-success px-3 py-2">31 PTS</span>
+                        <span class="badge bg-dark border border-secondary px-3 py-2">Rank #1</span>
+                        <div class="at-social-links ms-sm-1" aria-label="Club social media links">
+                            <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="X / Twitter" aria-label="X / Twitter">
+                                <i class="bi bi-twitter-x"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="Instagram" aria-label="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="Facebook" aria-label="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="YouTube" aria-label="YouTube">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="at-social-btn" title="TikTok" aria-label="TikTok">
+                                <i class="bi bi-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-2">
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">28</div>
+                        <div class="at-stat-label">Goals For (GF)</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">9</div>
+                        <div class="at-stat-label">Goals Against (GA)</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value text-at-accent">+19</div>
+                        <div class="at-stat-label">Goal Diff (GD)</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="at-stat-tile">
+                        <div class="at-stat-value">6</div>
+                        <div class="at-stat-label">Clean Sheets</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3 & 4. PITCH PERFORMANCE MAP (6) + ROSTER (6) -->
+        <div class="row g-3 mb-3">
+            <!-- Pitch Performance Map (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="pitchPerformanceSection">
+                    <div class="at-box-header">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-grid-3x3-gap-fill text-at-accent me-2"></i>PITCH PERFORMANCE MAP</h2>
+                            <small class="text-white-50">Attacking efficiency, passing accuracy, and possession</small>
+                        </div>
+                    </div>
+                    <div class="p-2 p-sm-3 d-flex align-items-center justify-content-center">
+                        <div class="at-pitch-wrap w-100">
+                            <svg viewBox="0 0 500 450" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+                                <defs>
+                                    <filter id="pitchPillShadow" x="-15%" y="-15%" width="130%" height="135%">
+                                        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#081420" flood-opacity="0.24" />
+                                    </filter>
+                                    <linearGradient id="pitchGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1f9d55" stop-opacity="0.22" />
+                                        <stop offset="100%" stop-color="#177e46" stop-opacity="0.14" />
+                                    </linearGradient>
+                                    <pattern id="pitchStripes" width="500" height="44" patternUnits="userSpaceOnUse">
+                                        <rect x="0" y="0" width="500" height="22" fill="#177e46" fill-opacity="0.06" />
+                                    </pattern>
+                                </defs>
+
+                                <rect x="0" y="0" width="500" height="450" rx="4" fill="#f4fbf7" />
+                                <rect x="30" y="20" width="440" height="360" fill="url(#pitchGrad)" />
+                                <rect x="30" y="20" width="440" height="360" fill="url(#pitchStripes)" />
+
+                                <g stroke="#0e2235" stroke-width="2" fill="none">
+                                    <rect x="30" y="20" width="440" height="360" />
+                                    <line x1="30" y1="200" x2="470" y2="200" />
+                                    <circle cx="250" cy="200" r="52" />
+                                    <circle cx="250" cy="200" r="3" fill="#0e2235" />
+
+                                    <rect x="135" y="20" width="230" height="95" />
+                                    <rect x="192" y="20" width="116" height="38" />
+                                    <path d="M 205 115 A 55 55 0 0 0 295 115" stroke-dasharray="5 4" />
+
+                                    <rect x="216" y="8" width="68" height="12" fill="#177e46" fill-opacity="0.25" />
+                                </g>
+
+                                <g transform="translate(182, 54)" filter="url(#pitchPillShadow)">
+                                    <rect width="136" height="30" rx="15" fill="#0e2235" stroke="#34d399" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="64" height="22" rx="11" fill="#177e46" />
+                                    <text x="36" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">SHOTS% ⚽</text>
+                                    <text x="103" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">54.2%</text>
+                                </g>
+
+                                <g transform="translate(182, 185)" filter="url(#pitchPillShadow)">
+                                    <rect width="136" height="30" rx="15" fill="#ffffff" stroke="#0e2235" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="62" height="22" rx="11" fill="#0e2235" />
+                                    <text x="35" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">PASS% ⚽</text>
+                                    <text x="101" y="20" text-anchor="middle" fill="#0e2235" font-size="13.5" font-weight="900">84.6%</text>
+                                </g>
+
+                                <g transform="translate(332, 275)" filter="url(#pitchPillShadow)">
+                                    <line x1="12" y1="15" x2="-30" y2="-15" stroke="#177e46" stroke-width="1.8" stroke-dasharray="3 2" />
+                                    <circle cx="-30" cy="-15" r="4" fill="#177e46" />
+                                    <rect width="136" height="30" rx="15" fill="#0e2235" stroke="#177e46" stroke-width="1.5" />
+                                    <rect x="4" y="4" width="62" height="22" rx="11" fill="#177e46" />
+                                    <text x="35" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">POSS% ⚽</text>
+                                    <text x="101" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">61.0%</text>
+                                </g>
+
+                                <g transform="translate(30, 396)" filter="url(#pitchPillShadow)">
+                                    <rect width="440" height="32" rx="5" fill="#0e2235" />
+                                    <text x="220" y="21" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0.05em">
+                                        REGULAR SEASON PITCH PERFORMANCE
+                                    </text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Roster (col-lg-6 with vertical scroll) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="rosterSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-people-fill text-at-accent me-2"></i>FIRST TEAM ROSTER</h2>
+                            <small class="text-white-50">Scrollable squad list &bull; 10 active players</small>
+                        </div>
+                        <input type="search" id="rosterSearch" class="form-control form-control-sm w-auto" placeholder="Filter player or pos...">
+                    </div>
+
+                    <div class="at-roster-scroll-y">
+                        <table class="table table-hover align-middle mb-0 at-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Player</th>
+                                    <th>Pos</th>
+                                    <th>APP</th>
+                                    <th>G</th>
+                                    <th>A</th>
+                                    <th>YC / RC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="js-roster-row" data-search="d. nwosu gk #1">
+                                    <td class="fw-bold">1</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>D. Nwosu</span>
+                                        </a>
+                                    </td>
+                                    <td>GK</td>
+                                    <td>12</td>
+                                    <td>0</td>
+                                    <td>0</td>
+                                    <td>0 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="e. boateng def #4">
+                                    <td class="fw-bold">4</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>E. Boateng</span>
+                                        </a>
+                                    </td>
+                                    <td>DEF</td>
+                                    <td>12</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>2 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="t. balogun def #5">
+                                    <td class="fw-bold">5</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>T. Balogun</span>
+                                        </a>
+                                    </td>
+                                    <td>DEF</td>
+                                    <td>11</td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>1 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="c. mensah def #2">
+                                    <td class="fw-bold">2</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>C. Mensah</span>
+                                        </a>
+                                    </td>
+                                    <td>DEF</td>
+                                    <td>10</td>
+                                    <td>0</td>
+                                    <td>2</td>
+                                    <td>1 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="i. daniels def #3">
+                                    <td class="fw-bold">3</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>I. Daniels</span>
+                                        </a>
+                                    </td>
+                                    <td>DEF</td>
+                                    <td>9</td>
+                                    <td>0</td>
+                                    <td>1</td>
+                                    <td>0 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="s. kante mid #8">
+                                    <td class="fw-bold">8</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>S. Kante</span>
+                                        </a>
+                                    </td>
+                                    <td>MID</td>
+                                    <td>12</td>
+                                    <td>3</td>
+                                    <td class="fw-bold text-at-accent">8</td>
+                                    <td>2 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="o. salisu mid #6">
+                                    <td class="fw-bold">6</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>O. Salisu</span>
+                                        </a>
+                                    </td>
+                                    <td>MID</td>
+                                    <td>11</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>3 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="r. azeez mid #10">
+                                    <td class="fw-bold">10</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>R. Azeez</span>
+                                        </a>
+                                    </td>
+                                    <td>MID</td>
+                                    <td>9</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                    <td>1 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="v. adeyemi fwd #9">
+                                    <td class="fw-bold">9</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>V. Adeyemi</span>
+                                        </a>
+                                    </td>
+                                    <td>FWD</td>
+                                    <td>12</td>
+                                    <td class="fw-bold text-at-accent">11</td>
+                                    <td>4</td>
+                                    <td>1 / 0</td>
+                                </tr>
+                                <tr class="js-roster-row" data-search="l. mensah fwd #11">
+                                    <td class="fw-bold">11</td>
+                                    <td>
+                                        <a href="football-player-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-roster-avatar">
+                                            <span>L. Mensah</span>
+                                        </a>
+                                    </td>
+                                    <td>FWD</td>
+                                    <td>12</td>
+                                    <td class="fw-bold text-at-accent">7</td>
+                                    <td>3</td>
+                                    <td>1 / 0</td>
+                                </tr>
+                                <tr id="rosterEmptyRow" class="d-none">
+                                    <td colspan="7" class="text-center text-muted py-4">No squad players match that search.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+
+        <!-- 2. CLUB TOP LEADERS -->
+        <section class="at-box mb-3" id="clubTopLeadersSection">
+            <div class="at-box-header flex-wrap gap-2">
+                <div>
+                    <h2 class="at-box-title"><i class="bi bi-trophy-fill text-at-accent me-2"></i>CLUB TOP LEADERS</h2>
+                    <small class="text-white-50">Top 3 Apex United FC performers by statistical category</small>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-1" id="top3FilterGroup">
+                    <button type="button" class="at-mini-pill active" data-top3-filter="all">All</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="goals">Goals</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="assists">Assists</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="chances">Key Passes</button>
+                    <button type="button" class="at-mini-pill" data-top3-filter="saves">Saves &amp; CS</button>
+                </div>
+            </div>
+
+            <div class="p-3">
+                <div class="row g-3" id="top3Grid">
+                    <!-- Goals Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="goals">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Goals Scored (G)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>V. Adeyemi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">11</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>L. Mensah</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">7</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>S. Kante</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assists Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="assists">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Assists (A)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>S. Kante</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">8</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>V. Adeyemi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">4</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>L. Mensah</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Passes Top 3 -->
+                    <div class="col-12 col-md-6 col-xl-4" data-stat-group="chances">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Key Passes (KP)</div>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-dark">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>S. Kante</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold text-at-accent">29</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>L. Mensah</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">21</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border">
+                                    <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                        <span class="badge bg-secondary">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                        <span>V. Adeyemi</span>
+                                    </a>
+                                    <span class="font-oswald fw-bold">16</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saves & Defensive Actions -->
+                    <div class="col-12" data-stat-group="saves">
+                        <div class="border rounded p-2 bg-light h-100">
+                            <div class="x-small fw-bold text-uppercase text-at-accent mb-2">Saves &amp; Defensive Standouts</div>
+                            <div class="row g-2">
+                                <div class="col-12 col-md-4">
+                                    <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border h-100">
+                                        <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                            <span class="badge bg-dark">1</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                            <span>D. Nwosu (GK)</span>
+                                        </a>
+                                        <span class="font-oswald fw-bold text-at-accent">38 SV</span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border h-100">
+                                        <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                            <span class="badge bg-secondary">2</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                            <span>E. Boateng (DEF)</span>
+                                        </a>
+                                        <span class="font-oswald fw-bold">44 CLR</span>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <div class="d-flex justify-content-between align-items-center bg-white p-2 rounded border h-100">
+                                        <a href="football-player-page.html" class="d-flex align-items-center gap-2 text-decoration-none text-dark small fw-bold">
+                                            <span class="badge bg-secondary">3</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-leader-mini-avatar">
+                                            <span>S. Kante (MID)</span>
+                                        </a>
+                                        <span class="font-oswald fw-bold">31 INT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- 5 & 6. FIXTURES & RESULTS (6) + STANDINGS (6) -->
+        <div class="row g-3 mb-3">
+            <!-- Fixtures & Results (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="fixturesResultsSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-calendar-event text-at-accent me-2"></i>FIXTURES &amp; RESULTS</h2>
+                            <small class="text-white-50">Recent &amp; Upcoming Matches</small>
+                        </div>
+                        <a href="football-schedule.html" class="btn btn-sm btn-outline-light fw-bold">
+                            <i class="bi bi-calendar3 me-1"></i>View Calendar
+                        </a>
+                    </div>
+                    <div class="p-2 p-sm-3 d-flex flex-column gap-2">
+                        <a href="football-game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-teams mb-1">
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Apex United</span>
+                                    </span>
+                                    <span class="at-fixture-vs">vs</span>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Harbor Athletic</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">FT &bull; Apex Stadium &bull; Dec 05</div>
+                            </div>
+                            <span class="badge bg-success at-fixture-badge">W 2–1</span>
+                        </a>
+
+                        <a href="football-game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-teams mb-1">
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Crest Rovers</span>
+                                    </span>
+                                    <span class="at-fixture-vs">vs</span>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Apex United</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">16:00 WAT &bull; Crest Park &bull; Dec 13</div>
+                            </div>
+                            <span class="badge bg-secondary at-fixture-badge">UPCOMING</span>
+                        </a>
+
+                        <a href="football-game-details-page.html" class="at-fixture-row text-decoration-none text-dark">
+                            <div class="at-fixture-info">
+                                <div class="at-fixture-teams mb-1">
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Apex United</span>
+                                    </span>
+                                    <span class="at-fixture-vs">vs</span>
+                                    <span class="d-inline-flex align-items-center gap-1">
+                                        <img src="../static/img/IMG_0934.PNG" alt="A" class="at-fixture-crest">
+                                        <span class="at-fixture-name">Metro City SC</span>
+                                    </span>
+                                </div>
+                                <div class="x-small text-muted">16:00 WAT &bull; Apex Stadium &bull; Dec 17</div>
+                            </div>
+                            <span class="badge bg-secondary at-fixture-badge">UPCOMING</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Standings (col-lg-6) -->
+            <div class="col-12 col-lg-6">
+                <section class="at-box h-100" id="standingsSection">
+                    <div class="at-box-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="at-box-title"><i class="bi bi-list-ol text-at-accent me-2"></i>STANDINGS</h2>
+                            <small class="text-white-50">Premier &bull; East Division Table</small>
+                        </div>
+                        <a href="football-standings.html" class="btn btn-sm btn-outline-light fw-bold">Full Standing</a>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="table table-hover align-middle mb-0 at-table">
+                            <thead>
+                                <tr>
+                                    <th>Pos</th>
+                                    <th>Club</th>
+                                    <th>P</th>
+                                    <th>W</th>
+                                    <th>D</th>
+                                    <th>L</th>
+                                    <th>GD</th>
+                                    <th>PTS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="table-active fw-semibold">
+                                    <td class="fw-bold text-at-accent">1</td>
+                                    <td>
+                                        <a href="football-team-page.html" class="d-inline-flex align-items-center gap-2 fw-bold text-decoration-none text-dark">
+                                            <span class="team-code-badge" style="width: 26px; height: 26px; font-size: 0.65rem;">APX</span>
+                                            <span>Apex United FC</span>
+                                        </a>
+                                    </td>
+                                    <td>12</td>
+                                    <td>10</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td class="fw-bold text-at-accent">+19</td>
+                                    <td class="fw-bold text-at-accent">31</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">2</td>
+                                    <td>
+                                        <a href="football-team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="team-code-badge" style="width: 26px; height: 26px; font-size: 0.65rem;">HRB</span>
+                                            <span>Harbor Athletic</span>
+                                        </a>
+                                    </td>
+                                    <td>12</td>
+                                    <td>8</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>+11</td>
+                                    <td class="fw-bold">26</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">3</td>
+                                    <td>
+                                        <a href="football-team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="team-code-badge" style="width: 26px; height: 26px; font-size: 0.65rem;">CRS</span>
+                                            <span>Crest Rovers FC</span>
+                                        </a>
+                                    </td>
+                                    <td>12</td>
+                                    <td>7</td>
+                                    <td>3</td>
+                                    <td>2</td>
+                                    <td>+8</td>
+                                    <td class="fw-bold">24</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">4</td>
+                                    <td>
+                                        <a href="football-team-page.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-dark">
+                                            <span class="team-code-badge" style="width: 26px; height: 26px; font-size: 0.65rem;">MTR</span>
+                                            <span>Metro City SC</span>
+                                        </a>
+                                    </td>
+                                    <td>12</td>
+                                    <td>6</td>
+                                    <td>2</td>
+                                    <td>4</td>
+                                    <td>+3</td>
+                                    <td class="fw-bold">20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 7. NEWS -->
+        <section class="at-box" id="newsSection">
+            <div class="at-box-header flex-wrap gap-2">
+                <div>
+                    <h2 class="at-box-title"><i class="bi bi-newspaper text-at-accent me-2"></i>APEX UNITED NEWS</h2>
+                    <small class="text-white-50">Latest Match Reports &amp; Squad Updates</small>
+                </div>
+                <a href="football-news.html" class="btn btn-sm btn-outline-light fw-bold">All News</a>
+            </div>
+            <div class="p-2 p-sm-3">
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Match Report &bull; 2h ago</div>
+                                <h3 class="at-news-card-title">Adeyemi Late Brace Keeps Apex United Clear at the Summit</h3>
+                                <p class="at-news-card-excerpt">An 83rd-minute winner settled a tense home clash against Harbor Athletic.</p>
+                                <a href="football-game-details-page.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">View match report &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Squad Update &bull; 2d ago</div>
+                                <h3 class="at-news-card-title">Kante Leads League Charts in Assists Ahead of Away Trip</h3>
+                                <p class="at-news-card-excerpt">Manager R. Okafor praised midfield balance before facing Crest Rovers FC.</p>
+                                <a href="football-news.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">More club updates &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <article class="at-news-card">
+                            <img src="../static/img/IMG_0934.PNG" alt="A" class="at-news-card-img">
+                            <div class="at-news-card-body">
+                                <div class="x-small fw-bold text-at-accent text-uppercase">Club Notes &bull; 5d ago</div>
+                                <h3 class="at-news-card-title">Apex Stadium Crowd Boosts Sixth Clean Sheet of Campaign</h3>
+                                <p class="at-news-card-excerpt">Goalkeeper D. Nwosu and the backline held firm in second-half pressure.</p>
+                                <a href="football-news.html" class="x-small fw-bold text-decoration-none text-at-accent mt-auto">View all news &rsaquo;</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Squad search filter
+            const rosterSearch = document.getElementById("rosterSearch");
+            const rosterRows = document.querySelectorAll(".js-roster-row");
+            const rosterEmptyRow = document.getElementById("rosterEmptyRow");
+
+            if (rosterSearch) {
+                rosterSearch.addEventListener("input", () => {
+                    const q = rosterSearch.value.trim().toLowerCase();
+                    let visibleCount = 0;
+
+                    rosterRows.forEach(row => {
+                        const text = (row.dataset.search || row.textContent || "").toLowerCase();
+                        const match = !q || text.includes(q);
+                        row.classList.toggle("d-none", !match);
+                        if (match) visibleCount++;
+                    });
+
+                    if (rosterEmptyRow) {
+                        rosterEmptyRow.classList.toggle("d-none", visibleCount > 0);
+                    }
+                });
+            }
+
+            // Top-3 stat group filter pills
+            const top3Buttons = document.querySelectorAll("#top3FilterGroup [data-top3-filter]");
+            const top3Groups = document.querySelectorAll("#top3Grid [data-stat-group]");
+
+            top3Buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const filter = btn.dataset.top3Filter;
+                    top3Buttons.forEach(b => b.classList.toggle("active", b === btn));
+                    top3Groups.forEach(group => {
+                        const show = filter === "all" || group.dataset.statGroup === filter;
+                        group.classList.toggle("d-none", !show);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

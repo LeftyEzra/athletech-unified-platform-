@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Players Directory — AthleTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+</head>
+<body class="theme-football">
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="football.html">
+                <span class="at-logo-emblem">A</span>
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">FOOTBALL PLAYERS DIRECTORY</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="football.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football-standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football-teams.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="football-players.html">Players</a></li>
+                    <li class="nav-item"><a class="nav-link" href="football-news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="at-control-bar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-6 col-sm-auto">
+                    <select id="playerPosFilter" class="form-select form-select-sm at-control-select" aria-label="Filter Position">
+                        <option value="all" selected>All Positions</option>
+                        <option value="FWD">Forwards (FWD)</option>
+                        <option value="MID">Midfielders (MID)</option>
+                        <option value="DEF">Defenders (DEF)</option>
+                        <option value="GK">Goalkeepers (GK)</option>
+                    </select>
+                </div>
+                <div class="col-6 col-sm-auto">
+                    <select id="playerYearFilter" class="form-select form-select-sm at-control-select" aria-label="Filter Year">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text at-control-select border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="search" id="playersSearchInput" class="form-control form-control-sm at-control-select border-start-0" placeholder="Search player or club...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container-fluid px-0 px-lg-4 py-3">
+        <section class="at-box">
+            <div class="at-box-header">
+                <div>
+                    <h1 class="at-box-title"><i class="bi bi-person-lines-fill text-at-accent me-2"></i>REGISTERED FOOTBALL PLAYERS</h1>
+                    <small class="text-white-50">Click any player to view full season stats and match log</small>
+                </div>
+            </div>
+
+            <div class="at-scroll-x">
+                <table class="table table-hover align-middle mb-0 at-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Club</th>
+                            <th>Pos</th>
+                            <th>APP</th>
+                            <th>Goals</th>
+                            <th>Assists</th>
+                            <th>Clean Sheets</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- {% for p in players %} -->
+                        <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="v. adeyemi apex united fc">
+                            <td>
+                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">V. Adeyemi</a>
+                            </td>
+                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
+                            <td><span class="badge bg-dark">FWD</span></td>
+                            <td>12</td>
+                            <td class="fw-bold text-at-accent">11</td>
+                            <td>4</td>
+                            <td>&mdash;</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="MID" data-year="2026" data-search="s. kante apex united fc">
+                            <td>
+                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">S. Kante</a>
+                            </td>
+                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
+                            <td><span class="badge bg-dark">MID</span></td>
+                            <td>12</td>
+                            <td>3</td>
+                            <td class="fw-bold text-at-accent">8</td>
+                            <td>&mdash;</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="GK" data-year="2026" data-search="d. nwosu apex united fc">
+                            <td>
+                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">D. Nwosu</a>
+                            </td>
+                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
+                            <td><span class="badge bg-dark">GK</span></td>
+                            <td>12</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td class="fw-bold text-at-accent">6</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <!-- {% endfor %} -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const posEl = document.getElementById("playerPosFilter");
+            const yrEl = document.getElementById("playerYearFilter");
+            const searchEl = document.getElementById("playersSearchInput");
+
+            function filterPlayers() {
+                const pos = posEl ? posEl.value : "all";
+                const yr = yrEl ? yrEl.value : "";
+                const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+                document.querySelectorAll(".js-player-row").forEach(row => {
+                    const matchPos = pos === "all" || row.dataset.pos === pos;
+                    const matchYr = !yr || !row.dataset.year || row.dataset.year === yr;
+                    const text = (row.dataset.search || row.textContent || "").toLowerCase();
+                    const matchQ = !q || text.includes(q);
+                    row.classList.toggle("d-none", !(matchPos && matchYr && matchQ));
+                });
+            }
+
+            if (posEl) posEl.addEventListener("change", filterPlayers);
+            if (yrEl) yrEl.addEventListener("change", filterPlayers);
+            if (searchEl) searchEl.addEventListener("input", filterPlayers);
+        });
+    </script>
+</body>
+</html>
