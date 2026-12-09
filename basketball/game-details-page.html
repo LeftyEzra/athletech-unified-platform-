@@ -62,12 +62,14 @@
             text-align: left;
             padding-left: 0.35rem;
         }
+      
+
         .at-gd-subnav {
             position: sticky;
             top: 50px;
             z-index: 1020;
-            background: #ffffff;
-            border-bottom: 2px solid var(--at-border);
+            background-color: #ffffff !important;
+            border-bottom: 2px solid var(--at-border, #e2e8f0);
             display: flex;
             flex-wrap: nowrap;
             overflow-x: auto;
@@ -75,6 +77,8 @@
             gap: 0.25rem;
             padding: 0.35rem 0.5rem;
         }
+
+
         .at-gd-subnav-btn {
             flex: 0 0 auto;
             border: none;
@@ -324,7 +328,7 @@
             position: sticky;
             left: 0;
             z-index: 2;
-            background: #ffffff;
+            
             border-right: 2px solid #cbd5e1 !important;
             min-width: 150px;
             max-width: 150px;
@@ -359,9 +363,254 @@
         .at-nba-game-card {
             border: 1px solid var(--at-border);
             border-radius: 6px;
-            background: #ffffff;
+            
             padding: 8px 10px;
         }
+
+
+#basketball-preview-panel {
+    --home-color: var(--at-orange, #e86a17);
+    --away-color: #177e46;
+}
+
+#basketball-preview-panel .d12-butterfly-box {
+    background: #ffffff;
+    color: var(--at-navy, #0f172a);
+    padding: 18px 12px 20px;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+    width: 100%;
+}
+
+#basketball-preview-panel .d12-chart {
+    --d12-limit: 108;
+    --d12-max-bar: 215px;
+    --d12-center-w: 52px;
+    --d12-yellow: #d97706;
+    --d12-num: #f59e0b;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+#basketball-preview-panel .d12-title {
+    text-align: center;
+    color: var(--d12-yellow);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    margin-bottom: 12px;
+    line-height: 1.25;
+}
+
+#basketball-preview-panel .d12-headers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--d12-center-w) minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--d12-yellow);
+}
+
+#basketball-preview-panel .d12-h-left,
+#basketball-preview-panel .d12-h-right {
+    text-align: center;
+}
+
+#basketball-preview-panel .d12-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--d12-center-w) minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+#basketball-preview-panel .d12-row:last-child {
+    margin-bottom: 0;
+}
+
+/* Keep value snug against the outer edge of its bar */
+#basketball-preview-panel .d12-left {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    min-width: 0;
+}
+
+#basketball-preview-panel .d12-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+#basketball-preview-panel .d12-num {
+    font-family: monospace;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--d12-num);
+    line-height: 1;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#basketball-preview-panel .d12-bar {
+    height: 22px;
+    width: clamp(4px, calc(var(--val) / var(--d12-limit) * var(--d12-max-bar)), var(--d12-max-bar));
+    flex-shrink: 0;
+    border-radius: 0;
+}
+
+#basketball-preview-panel .d12-left .d12-bar {
+    background: var(--home-color, #e86a17);
+}
+
+#basketball-preview-panel .d12-right .d12-bar {
+    background: var(--away-color, #177e46);
+}
+
+#basketball-preview-panel .d12-stat {
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: var(--at-navy, #0f172a);
+    line-height: 1.1;
+    min-width: 0;
+}
+
+/* Players to Watch: no truncated stats on narrow screens */
+#basketball-preview-panel .at-pre-leader-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+#basketball-preview-panel .at-pre-leader-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f6;
+}
+
+#basketball-preview-panel .at-pre-leader-row:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+}
+
+#basketball-preview-panel .at-pre-leader-person {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+#basketball-preview-panel .at-pre-leader-person--right {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+#basketball-preview-panel .at-pre-leader-meta {
+    min-width: 0;
+    flex: 1;
+}
+
+#basketball-preview-panel .at-pre-leader-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+#basketball-preview-panel .at-pre-leader-sub {
+    font-size: 0.66rem;
+    color: #64748b;
+    font-family: monospace;
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+#basketball-preview-panel .at-pre-leader-cat {
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #475569;
+    line-height: 1.2;
+    min-width: 0;
+}
+
+#basketball-preview-panel .at-pre-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1.5px solid #cbd5e1;
+}
+
+@media (max-width: 640px) {
+    #basketball-preview-panel .d12-chart {
+        --d12-max-bar: 120px;
+        --d12-center-w: 44px;
+    }
+
+    #basketball-preview-panel .d12-title {
+        font-size: 1rem;
+    }
+
+    #basketball-preview-panel .d12-headers {
+        font-size: 0.78rem;
+    }
+
+    #basketball-preview-panel .d12-num {
+        font-size: 0.74rem;
+    }
+
+    #basketball-preview-panel .d12-stat {
+        font-size: 0.72rem;
+    }
+
+    #basketball-preview-panel .d12-bar {
+        height: 18px;
+    }
+
+    #basketball-preview-panel .at-pre-leader-head,
+    #basketball-preview-panel .at-pre-leader-row {
+        grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    #basketball-preview-panel .at-pre-leader-name {
+        font-size: 0.74rem;
+    }
+
+    #basketball-preview-panel .at-pre-leader-sub {
+        font-size: 0.62rem;
+    }
+
+    #basketball-preview-panel .at-pre-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.62rem;
+    }
+}
     </style>
 </head>
 <body>
@@ -451,9 +700,10 @@
 
     <!-- SUB-NAVIGATION TABS -->
     <nav class="at-gd-subnav" aria-label="Game tabs">
-        <button type="button" class="at-gd-subnav-btn active" data-tab="summary">Summary / Recap</button>
-        <button type="button" class="at-gd-subnav-btn" data-tab="boxscore">Box Score</button>
-        <button type="button" class="at-gd-subnav-btn" data-tab="playbyplay">Play-By-Play</button>
+        <button type="button" class="at-gd-subnav-btn active" data-tab="pregame" onclick="switchGameTab('pregame', this)">Pre-Game</button>
+        <button type="button" class="at-gd-subnav-btn" data-tab="summary" onclick="switchGameTab('summary', this)">Summary / Recap</button>
+        <button type="button" class="at-gd-subnav-btn" data-tab="boxscore" onclick="switchGameTab('boxscore', this)">Box Score</button>
+        <button type="button" class="at-gd-subnav-btn" data-tab="playbyplay" onclick="switchGameTab('playbyplay', this)">Play-By-Play</button>
     </nav>
 
     <main class="container-fluid px-0 px-md-2 px-lg-3 py-2">
@@ -574,8 +824,780 @@
             </div>
         </div>
 
+
+
+
+
+        <!-- PRE-GAME MATCH PREVIEW (SHOWN WHEN GAME HAS NOT BEEN PLAYED YET) -->
+        <div id="basketball-preview-panel">
+
+
+            <!-- 1. PICK THE WINNER POLL -->
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">FAN POLL &bull; PICK THE WINNER</h2>
+                            <span id="pollTotalVotesBadge" class="badge bg-dark font-mono x-small">1,240 Votes</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="small fw-bold text-dark mb-2">Who wins tonight's matchup at National Stadium Indoor Hall?</div>
+                            <div class="row g-2 align-items-center">
+                                <div class="col-12 col-md-6">
+                                    <button type="button" id="voteHomeBtn" onclick="castWinnerVote('HOME')"
+                                        class="btn btn-outline-dark w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold">
+                                        <span><i class="bi bi-check-circle me-2"></i>Rivers Hoopers (Home)</span>
+                                        <span id="homeVotePct" class="font-mono">58%</span>
+                                    </button>
+                                    <div class="progress mt-1" style="height: 6px;">
+                                        <div id="homeVoteBar" class="progress-bar bg-success" style="width: 58%;"></div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <button type="button" id="voteAwayBtn" onclick="castWinnerVote('AWAY')"
+                                        class="btn btn-outline-dark w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold">
+                                        <span><i class="bi bi-check-circle me-2"></i>Lagos Legends (Away)</span>
+                                        <span id="awayVotePct" class="font-mono">42%</span>
+                                    </button>
+                                    <div class="progress mt-1" style="height: 6px;">
+                                        <div id="awayVoteBar" class="progress-bar bg-primary" style="width: 42%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="pollVoteStatus" class="x-small text-muted font-mono mt-2">Click a team to lock in your prediction.</div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 2. BUTTERFLY TEAM COMPARISON & 3. PLAYERS TO WATCH -->
+            <div class="row g-2 mb-2">
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">TEAM STAT COMPARISON</h2>
+                            <span class="x-small font-mono text-white-50">LIMIT: 120</span>
+                        </div>
+                        <div class="d12-butterfly-box">
+                            <div class="d12-chart">
+
+                                <div class="d12-headers">
+                                    <div class="d12-h-left">Hoopers</div>
+                                    <div></div>
+                                    <div class="d12-h-right">Legends</div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">107</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 107;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">Pts</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 104;"></div>
+                                        </div>
+                                        <span class="d12-num">104</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">88</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 88;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">FGA</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 95;"></div>
+                                        </div>
+                                        <span class="d12-num">95</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">41</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 41;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">FGM</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 41;"></div>
+                                        </div>
+                                        <span class="d12-num">41</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">37</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 37;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">3PA</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 26;"></div>
+                                        </div>
+                                        <span class="d12-num">26</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">7</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 7;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">3PM</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 9;"></div>
+                                        </div>
+                                        <span class="d12-num">9</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">20</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 20;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">FTA</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 17;"></div>
+                                        </div>
+                                        <span class="d12-num">17</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">18</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 18; "></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">FTM</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 13;"></div>
+                                        </div>
+                                        <span class="d12-num">13</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">14</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 14;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">OREB</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 14;"></div>
+                                        </div>
+                                        <span class="d12-num">14</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">38</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 38; "></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">DREB</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 40; "></div>
+                                        </div>
+                                        <span class="d12-num">40</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">52</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 52; "></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">REB</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 54; "></div>
+                                        </div>
+                                        <span class="d12-num">54</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">29</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 29;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">AST</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 31;"></div>
+                                        </div>
+                                        <span class="d12-num">31</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">9</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 9; "></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">BLK</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 6; "></div>
+                                        </div>
+                                        <span class="d12-num">6</span>
+                                    </div>
+                                </div>
+
+                                <div class="d12-row">
+                                    <div class="d12-left">
+                                        <span class="d12-num">13</span>
+                                        <div class="d12-slot-left">
+                                            <div class="d12-bar" style="--val: 13;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="d12-stat">TOV</div>
+                                    <div class="d12-right">
+                                        <div class="d12-slot-right">
+                                            <div class="d12-bar" style="--val: 13;"></div>
+                                        </div>
+                                        <span class="d12-num">13</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- PLAYERS TO WATCH -->
+                <div class="col-12 col-lg-6">
+                    <section class="at-box h-100">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">PLAYERS TO WATCH</h2>
+                            <span class="x-small font-mono text-white-50">SEASON LEADERS</span>
+                        </div>
+                        <div class="p-3">
+                            <div class="at-pre-leader-head">
+                                <span style="color:#e86a17;">RIV</span>
+                                <span class="text-center font-mono text-muted">STAT</span>
+                                <span class="text-end" style="color:#177e46;">LAG</span>
+                            </div>
+
+                            <!-- Points Leader -->
+                            <div class="at-pre-leader-row">
+                                <div class="at-pre-leader-person">
+                                    <img src="../static/img/players/okafor.jpg" alt="C. Okafor" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'CO'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">21.4</div>
+                                        <div class="at-pre-leader-name">C. Okafor <span class="text-muted fw-normal">#11</span></div>
+                                        <div class="at-pre-leader-sub">48.5% FG &bull; 3.1 3PM</div>
+                                    </div>
+                                </div>
+                                <div class="at-pre-leader-cat">Points</div>
+                                <div class="at-pre-leader-person at-pre-leader-person--right">
+                                    <img src="../static/img/players/adeleke.jpg" alt="D. Adeleke" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'DA'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">19.8</div>
+                                        <div class="at-pre-leader-name">D. Adeleke <span class="text-muted fw-normal">#7</span></div>
+                                        <div class="at-pre-leader-sub">46.9% FG &bull; 84% FT</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Rebounds Leader -->
+                            <div class="at-pre-leader-row">
+                                <div class="at-pre-leader-person">
+                                    <img src="../static/img/players/musa.jpg" alt="M. Musa" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'MM'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">10.6</div>
+                                        <div class="at-pre-leader-name">M. Musa <span class="text-muted fw-normal">#34</span></div>
+                                        <div class="at-pre-leader-sub">7.2 DRB &bull; 3.4 ORB</div>
+                                    </div>
+                                </div>
+                                <div class="at-pre-leader-cat">Rebounds</div>
+                                <div class="at-pre-leader-person at-pre-leader-person--right">
+                                    <img src="../static/img/players/balogun.jpg" alt="T. Balogun" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'TB'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">11.2</div>
+                                        <div class="at-pre-leader-name">T. Balogun <span class="text-muted fw-normal">#23</span></div>
+                                        <div class="at-pre-leader-sub">7.3 DRB &bull; 3.9 ORB</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Assists Leader -->
+                            <div class="at-pre-leader-row">
+                                <div class="at-pre-leader-person">
+                                    <img src="../static/img/players/eze.jpg" alt="K. Eze" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'KE'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">7.3</div>
+                                        <div class="at-pre-leader-name">K. Eze <span class="text-muted fw-normal">#4</span></div>
+                                        <div class="at-pre-leader-sub">2.3 TO &bull; 32.4 MIN</div>
+                                    </div>
+                                </div>
+                                <div class="at-pre-leader-cat">Assists</div>
+                                <div class="at-pre-leader-person at-pre-leader-person--right">
+                                    <img src="../static/img/players/ibrahim.jpg" alt="S. Ibrahim" class="at-pre-avatar"
+                                        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'at-pre-avatar',textContent:'SI'}));">
+                                    <div class="at-pre-leader-meta">
+                                        <div class="font-oswald fs-5 fw-bold text-dark lh-1 mb-1">6.8</div>
+                                        <div class="at-pre-leader-name">S. Ibrahim <span class="text-muted fw-normal">#1</span></div>
+                                        <div class="at-pre-leader-sub">2.4 TO &bull; 31.0 MIN</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 4. INJURY REPORT (BOTH TEAMS) -->
+            <div class="row g-2 mb-2">
+                <div class="col-12">
+                    <section class="at-box">
+                        <div class="at-box-header py-2 px-3">
+                            <h2 class="at-box-title">INJURY REPORT</h2>
+                            <span class="x-small font-mono text-white-50">OFFICIAL PRE-GAME STATUS</span>
+                        </div>
+                        <div class="p-2">
+                            <div class="row g-2">
+                                <div class="col-12 col-md-6">
+                                    <div class="border rounded p-2 bg-light h-100">
+                                        <div class="x-small fw-bold text-uppercase mb-2" style="color:#e86a17;">Rivers Hoopers</div>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm align-middle mb-0 x-small">
+                                                <thead>
+                                                    <tr class="text-muted">
+                                                        <th>PLAYER</th>
+                                                        <th>POS</th>
+                                                        <th>INJURY</th>
+                                                        <th class="text-end">STATUS</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="fw-bold text-dark">A. Nwachukwu</td>
+                                                        <td>PF</td>
+                                                        <td>Left Ankle Sprain</td>
+                                                        <td class="text-end"><span class="badge bg-danger">OUT</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="fw-bold text-dark">E. Uche</td>
+                                                        <td>SG</td>
+                                                        <td>Hamstring Tightness</td>
+                                                        <td class="text-end"><span class="badge bg-warning text-dark">QUESTIONABLE</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="border rounded p-2 bg-light h-100">
+                                        <div class="x-small fw-bold text-uppercase mb-2" style="color:#177e46;">Lagos Legends</div>
+                                        <div class="table-responsive">
+                                            <table class="table table-sm align-middle mb-0 x-small">
+                                                <thead>
+                                                    <tr class="text-muted">
+                                                        <th>PLAYER</th>
+                                                        <th>POS</th>
+                                                        <th>INJURY</th>
+                                                        <th class="text-end">STATUS</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="fw-bold text-dark">O. Daniels</td>
+                                                        <td>C</td>
+                                                        <td>Right Knee Soreness</td>
+                                                        <td class="text-end"><span class="badge bg-warning text-dark">GAME-TIME DEC.</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="fw-bold text-dark">P. Chinedu</td>
+                                                        <td>PG</td>
+                                                        <td>Shoulder Contusion</td>
+                                                        <td class="text-end"><span class="badge bg-info text-dark">PROBABLE</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 5. STANDARD SEASON PLAYER STATISTICS TABLE (STICKY # & PLAYER) -->
+        <style>
+    #basketball-preview-panel .at-nba-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #ffffff;
+    }
+    #basketball-preview-panel .at-nba-stats-table {
+        width: max-content;
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 0.78rem;
+    }
+    #basketball-preview-panel .at-nba-group-row th {
+        padding: 7px 12px;
+        font-family: 'Oswald', 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-align: left;
+        border-bottom: 1px solid #cbd5e1;
+    }
+    #basketball-preview-panel .at-nba-group-row--home th {
+        background: #fff7ed;
+        color: #9a3412;
+        border-left: 4px solid var(--home-color, #e86a17);
+    }
+    #basketball-preview-panel .at-nba-group-row--away th {
+        background: #f0fdf4;
+        color: #166534;
+        border-left: 4px solid var(--away-color, #177e46);
+    }
+    #basketball-preview-panel .at-nba-col-head th {
+        background: #f8fafc;
+        color: #475569;
+        font-family: monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 6px 10px;
+        border-bottom: 1.5px solid #cbd5e1;
+        white-space: nowrap;
+    }
+    #basketball-preview-panel .at-nba-stats-table td {
+        padding: 8px 10px;
+        font-family: monospace;
+        font-variant-numeric: tabular-nums;
+        color: #0f172a;
+        border-bottom: 1px solid #eef2f6;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+    #basketball-preview-panel .at-nba-stats-table tbody tr:last-child td {
+        border-bottom: 1px solid #cbd5e1;
+    }
+    #basketball-preview-panel .at-nba-stats-table tbody tr:hover td {
+        background: #f8fafc;
+    }
+
+    /* Sticky Player Identity Column */
+    #basketball-preview-panel .at-nba-sticky-player {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #ffffff;
+        min-width: 115px;
+        max-width: 115px;
+        border-right: 2px solid #cbd5e1 !important;
+        box-shadow: 2px 0 6px rgba(15, 23, 42, 0.06);
+    }
+    #basketball-preview-panel .at-nba-col-head th.at-nba-sticky-player {
+        z-index: 3;
+        background: #f1f5f9;
+        color: #0f172a;
+    }
+    #basketball-preview-panel .at-nba-stats-table tbody tr:hover td.at-nba-sticky-player {
+        background: #f1f5f9;
+    }
+    #basketball-preview-panel .at-nba-player-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        min-width: 0;
+    }
+    #basketball-preview-panel .at-nba-jersey {
+        font-family: monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        color: #64748b;
+        flex-shrink: 0;
+    }
+    #basketball-preview-panel .at-nba-player-name {
+        font-weight: 700;
+        font-size: 0.74rem;
+        color: #0f172a;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #basketball-preview-panel .at-nba-pos {
+        display: none;
+    }
+    #basketball-preview-panel .at-nba-pts--home {
+        color: var(--home-color, #e86a17) !important;
+        font-weight: 800;
+    }
+    #basketball-preview-panel .at-nba-pts--away {
+        color: var(--away-color, #177e46) !important;
+        font-weight: 800;
+    }
+    #basketball-preview-panel .at-nba-bold {
+        font-weight: 700;
+    }
+
+    @media (min-width: 576px) {
+    #basketball-preview-panel .at-nba-sticky-player {
+        width: 165px;
+        min-width: 165px;
+        max-width: 165px;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    #basketball-preview-panel .at-nba-player-name {
+        font-size: 0.78rem;
+    }
+
+    #basketball-preview-panel .at-nba-pos {
+        display: inline-block;
+        font-family: monospace;
+        font-size: 0.64rem;
+        font-weight: 700;
+        color: #475569;
+        background: #f1f5f9;
+        border-radius: 4px;
+        padding: 1px 4px;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+}
+</style>
+
+<div class="row g-2 mb-2">
+    <div class="col-12">
+        <section class="at-box">
+            <div class="at-box-header py-2 px-3">
+                <h2 class="at-box-title">ROSTER &amp; SEASON PLAYER STATISTICS</h2>
+                <span class="x-small font-mono text-white-50">PER GAME AVERAGES</span>
+            </div>
+            <div class="p-2">
+                <div class="at-nba-table-wrap">
+                    <table class="at-nba-stats-table">
+                        <thead>
+                            <tr class="at-nba-group-row at-nba-group-row--home">
+                                <th colspan="11">Rivers Hoopers &bull; Season Per-Game Averages</th>
+                            </tr>
+                            <tr class="at-nba-col-head">
+                                <th class="at-nba-sticky-player">PLAYER</th>
+                                <th class="text-end">GP</th>
+                                <th class="text-end">MIN</th>
+                                <th class="text-end">PTS</th>
+                                <th class="text-end">REB</th>
+                                <th class="text-end">AST</th>
+                                <th class="text-end">STL</th>
+                                <th class="text-end">BLK</th>
+                                <th class="text-end">TO</th>
+                                <th class="text-end">FG%</th>
+                                <th class="text-end">3P%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#4</span>
+                                        <span class="at-nba-player-name">K. Eze</span>
+                                        <span class="at-nba-pos">PG</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">12</td>
+                                <td class="text-end">31.4</td>
+                                <td class="text-end at-nba-pts--home">14.8</td>
+                                <td class="text-end">3.9</td>
+                                <td class="text-end at-nba-bold">7.3</td>
+                                <td class="text-end">1.9</td>
+                                <td class="text-end">0.2</td>
+                                <td class="text-end">2.3</td>
+                                <td class="text-end">46.1%</td>
+                                <td class="text-end">37.4%</td>
+                            </tr>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#11</span>
+                                        <span class="at-nba-player-name">C. Okafor</span>
+                                        <span class="at-nba-pos">SG</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">12</td>
+                                <td class="text-end">33.0</td>
+                                <td class="text-end at-nba-pts--home">21.4</td>
+                                <td class="text-end">4.6</td>
+                                <td class="text-end">3.1</td>
+                                <td class="text-end">1.4</td>
+                                <td class="text-end">0.4</td>
+                                <td class="text-end">2.1</td>
+                                <td class="text-end">48.5%</td>
+                                <td class="text-end">40.2%</td>
+                            </tr>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#34</span>
+                                        <span class="at-nba-player-name">M. Musa</span>
+                                        <span class="at-nba-pos">C</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">12</td>
+                                <td class="text-end">29.8</td>
+                                <td class="text-end at-nba-pts--home">15.2</td>
+                                <td class="text-end at-nba-bold">10.6</td>
+                                <td class="text-end">1.8</td>
+                                <td class="text-end">0.7</td>
+                                <td class="text-end">1.8</td>
+                                <td class="text-end">1.9</td>
+                                <td class="text-end">56.4%</td>
+                                <td class="text-end">25.0%</td>
+                            </tr>
+                        </tbody>
+
+                        <thead>
+                            <tr class="at-nba-group-row at-nba-group-row--away">
+                                <th colspan="11">Lagos Legends &bull; Season Per-Game Averages</th>
+                            </tr>
+                            <tr class="at-nba-col-head">
+                                <th class="at-nba-sticky-player">PLAYER</th>
+                                <th class="text-end">GP</th>
+                                <th class="text-end">MIN</th>
+                                <th class="text-end">PTS</th>
+                                <th class="text-end">REB</th>
+                                <th class="text-end">AST</th>
+                                <th class="text-end">STL</th>
+                                <th class="text-end">BLK</th>
+                                <th class="text-end">TO</th>
+                                <th class="text-end">FG%</th>
+                                <th class="text-end">3P%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#1</span>
+                                        <span class="at-nba-player-name">S. Ibrahim</span>
+                                        <span class="at-nba-pos">PG</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">12</td>
+                                <td class="text-end">30.5</td>
+                                <td class="text-end at-nba-pts--away">13.2</td>
+                                <td class="text-end">3.5</td>
+                                <td class="text-end at-nba-bold">6.8</td>
+                                <td class="text-end">1.6</td>
+                                <td class="text-end">0.1</td>
+                                <td class="text-end">2.4</td>
+                                <td class="text-end">44.8%</td>
+                                <td class="text-end">35.9%</td>
+                            </tr>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#7</span>
+                                        <span class="at-nba-player-name">D. Adeleke</span>
+                                        <span class="at-nba-pos">SF</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">12</td>
+                                <td class="text-end">32.6</td>
+                                <td class="text-end at-nba-pts--away">19.8</td>
+                                <td class="text-end">5.8</td>
+                                <td class="text-end">2.9</td>
+                                <td class="text-end">1.5</td>
+                                <td class="text-end">0.6</td>
+                                <td class="text-end">2.0</td>
+                                <td class="text-end">46.9%</td>
+                                <td class="text-end">38.7%</td>
+                            </tr>
+                            <tr>
+                                <td class="at-nba-sticky-player">
+                                    <div class="at-nba-player-cell">
+                                        <span class="at-nba-jersey">#23</span>
+                                        <span class="at-nba-player-name">T. Balogun</span>
+                                        <span class="at-nba-pos">PF</span>
+                                    </div>
+                                </td>
+                                <td class="text-end">11</td>
+                                <td class="text-end">31.1</td>
+                                <td class="text-end at-nba-pts--away">14.5</td>
+                                <td class="text-end at-nba-bold">11.2</td>
+                                <td class="text-end">2.1</td>
+                                <td class="text-end">0.9</td>
+                                <td class="text-end">1.5</td>
+                                <td class="text-end">1.7</td>
+                                <td class="text-end">52.0%</td>
+                                <td class="text-end">31.6%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+        </div>
+
+
+
+
+        
+
+
+
+
+
+
         <!-- 1. SUMMARY / RECAP TAB PANEL -->
-        <div id="tab-summary-panel">
+        <div id="tab-summary-panel" style="display: none;">
 
             <!-- FULL 12-COL VIDEO HIGHLIGHTS -->
             <div class="row g-2 mb-2">
@@ -1245,26 +2267,39 @@
         const summaryShotSlot = document.getElementById("summaryShotSlot");
         const playbyplayShotSlot = document.getElementById("playbyplayShotSlot");
         const summaryViewPbpWrap = document.getElementById("summaryViewPbpWrap");
+        const pregamePanel = document.getElementById("basketball-preview-panel");
+        const summaryPanel = document.getElementById("tab-summary-panel");
+        const boxscorePanel = document.getElementById("tab-boxscore-panel");
+        const playbyplayPanel = document.getElementById("tab-playbyplay-panel");
 
         function activateTab(tabName) {
             document.querySelectorAll(".at-gd-subnav-btn").forEach(b => {
                 b.classList.toggle("active", b.dataset.tab === tabName);
             });
 
-            document.getElementById("tab-summary-panel").style.display = tabName === "summary" ? "block" : "none";
-            document.getElementById("tab-boxscore-panel").style.display = tabName === "boxscore" ? "block" : "none";
-            document.getElementById("tab-playbyplay-panel").style.display = tabName === "playbyplay" ? "block" : "none";
+            if (pregamePanel) pregamePanel.style.display = tabName === "pregame" ? "block" : "none";
+            if (summaryPanel) summaryPanel.style.display = tabName === "summary" ? "block" : "none";
+            if (boxscorePanel) boxscorePanel.style.display = tabName === "boxscore" ? "block" : "none";
+            if (playbyplayPanel) playbyplayPanel.style.display = tabName === "playbyplay" ? "block" : "none";
 
-            if (tabName === "summary") {
-                summaryShotSlot.appendChild(shotPlayRow);
-                shotChartCol.className = "col-12";
-                playLogCol.style.display = "none";
-                summaryViewPbpWrap.style.display = "flex";
+            if (tabName === "pregame") {
+                if (shotPlayRow) shotPlayRow.style.display = "none";
+            } else if (tabName === "summary") {
+                if (shotPlayRow) {
+                    shotPlayRow.style.display = "";
+                    if (summaryShotSlot) summaryShotSlot.appendChild(shotPlayRow);
+                }
+                if (shotChartCol) shotChartCol.className = "col-12";
+                if (playLogCol) playLogCol.style.display = "none";
+                if (summaryViewPbpWrap) summaryViewPbpWrap.style.display = "flex";
             } else if (tabName === "playbyplay") {
-                playbyplayShotSlot.appendChild(shotPlayRow);
-                shotChartCol.className = "col-12 col-lg-7";
-                playLogCol.style.display = "block";
-                summaryViewPbpWrap.style.display = "none";
+                if (shotPlayRow) {
+                    shotPlayRow.style.display = "";
+                    if (playbyplayShotSlot) playbyplayShotSlot.appendChild(shotPlayRow);
+                }
+                if (shotChartCol) shotChartCol.className = "col-12 col-lg-7";
+                if (playLogCol) playLogCol.style.display = "block";
+                if (summaryViewPbpWrap) summaryViewPbpWrap.style.display = "none";
             }
         }
 
@@ -1272,15 +2307,27 @@
             btn.addEventListener("click", () => activateTab(btn.dataset.tab));
         });
 
-        document.getElementById("viewPlayByPlayBtn").addEventListener("click", () => {
-            activateTab("playbyplay");
-            window.scrollTo({ top: document.querySelector(".at-gd-subnav").offsetTop - 48, behavior: "smooth" });
-        });
+        const viewPlayByPlayBtn = document.getElementById("viewPlayByPlayBtn");
+        if (viewPlayByPlayBtn) {
+            viewPlayByPlayBtn.addEventListener("click", () => {
+                activateTab("playbyplay");
+                const subnav = document.querySelector(".at-gd-subnav");
+                if (subnav) {
+                    window.scrollTo({ top: subnav.offsetTop - 48, behavior: "smooth" });
+                }
+            });
+        }
 
-        document.getElementById("playHighlightBtn").addEventListener("click", () => {
-            document.getElementById("highlightStatusNote").textContent =
-                "Playing Q4 Highlights (02:14): D. Carter deep 3PT + S. Ajegbeyi putback dunk.";
-        });
+        const playHighlightBtn = document.getElementById("playHighlightBtn");
+        if (playHighlightBtn) {
+            playHighlightBtn.addEventListener("click", () => {
+                const note = document.getElementById("highlightStatusNote");
+                if (note) {
+                    note.textContent =
+                        "Playing Q4 Highlights (02:14): D. Carter deep 3PT + S. Ajegbeyi putback dunk.";
+                }
+            });
+        }
 
         function hydrateShootingPieRings() {
             document.querySelectorAll(".at-pie-card").forEach(card => {
@@ -1312,6 +2359,7 @@
         function renderScoreTrend() {
             const svg = document.getElementById("scoreTrendSvg");
             const tip = document.getElementById("trendHoverTip");
+            if (!svg) return;
             const pts = [
                 { label: "Start (0-0)", h: 0, a: 0, q: "Q1" },
                 { label: "End Q1 • CB 22 - TH 21", h: 21, a: 22, q: "Q1" },
@@ -1344,6 +2392,7 @@
             });
 
             svg.innerHTML = html;
+            if (!tip) return;
             svg.querySelectorAll(".trend-pt").forEach(el => {
                 el.addEventListener("mouseenter", (e) => {
                     tip.textContent = el.dataset.txt;
@@ -1372,6 +2421,7 @@
             const group = document.getElementById("courtShotsGroup");
             const svg = document.getElementById("fullCourtSvg");
             const tip = document.getElementById("shotHoverTip");
+            if (!group || !svg || !tip) return;
             group.innerHTML = "";
 
             courtShots.forEach(s => {
@@ -1417,65 +2467,116 @@
         let selectBoxEnabled = false;
         let dragStart = null;
 
-        document.getElementById("toggleSelectBoxBtn").addEventListener("click", () => {
-            selectBoxEnabled = !selectBoxEnabled;
-            document.getElementById("selectBoxState").textContent = selectBoxEnabled ? "On" : "Off";
-            if (!selectBoxEnabled) boxRectEl.style.display = "none";
-        });
+        const toggleSelectBoxBtn = document.getElementById("toggleSelectBoxBtn");
+        if (toggleSelectBoxBtn && boxRectEl) {
+            toggleSelectBoxBtn.addEventListener("click", () => {
+                selectBoxEnabled = !selectBoxEnabled;
+                const stateEl = document.getElementById("selectBoxState");
+                if (stateEl) stateEl.textContent = selectBoxEnabled ? "On" : "Off";
+                if (!selectBoxEnabled) boxRectEl.style.display = "none";
+            });
+        }
 
-        courtSvg.addEventListener("mousedown", (e) => {
-            if (!selectBoxEnabled) return;
-            const r = courtSvg.getBoundingClientRect();
-            dragStart = { px: e.clientX - r.left, py: e.clientY - r.top };
-            boxRectEl.style.display = "block";
-            boxRectEl.style.left = `${dragStart.px}px`;
-            boxRectEl.style.top = `${dragStart.py}px`;
-            boxRectEl.style.width = "0px";
-            boxRectEl.style.height = "0px";
-        });
+        if (courtSvg && boxRectEl) {
+            courtSvg.addEventListener("mousedown", (e) => {
+                if (!selectBoxEnabled) return;
+                const r = courtSvg.getBoundingClientRect();
+                dragStart = { px: e.clientX - r.left, py: e.clientY - r.top };
+                boxRectEl.style.display = "block";
+                boxRectEl.style.left = `${dragStart.px}px`;
+                boxRectEl.style.top = `${dragStart.py}px`;
+                boxRectEl.style.width = "0px";
+                boxRectEl.style.height = "0px";
+            });
 
-        window.addEventListener("mousemove", (e) => {
-            if (!dragStart) return;
-            const r = courtSvg.getBoundingClientRect();
-            const curX = Math.max(0, Math.min(r.width, e.clientX - r.left));
-            const curY = Math.max(0, Math.min(r.height, e.clientY - r.top));
-            boxRectEl.style.left = `${Math.min(dragStart.px, curX)}px`;
-            boxRectEl.style.top = `${Math.min(dragStart.py, curY)}px`;
-            boxRectEl.style.width = `${Math.abs(curX - dragStart.px)}px`;
-            boxRectEl.style.height = `${Math.abs(curY - dragStart.py)}px`;
-        });
+            window.addEventListener("mousemove", (e) => {
+                if (!dragStart) return;
+                const r = courtSvg.getBoundingClientRect();
+                const curX = Math.max(0, Math.min(r.width, e.clientX - r.left));
+                const curY = Math.max(0, Math.min(r.height, e.clientY - r.top));
+                boxRectEl.style.left = `${Math.min(dragStart.px, curX)}px`;
+                boxRectEl.style.top = `${Math.min(dragStart.py, curY)}px`;
+                boxRectEl.style.width = `${Math.abs(curX - dragStart.px)}px`;
+                boxRectEl.style.height = `${Math.abs(curY - dragStart.py)}px`;
+            });
 
-        window.addEventListener("mouseup", () => { dragStart = null; });
+            window.addEventListener("mouseup", () => { dragStart = null; });
 
-        courtSvg.addEventListener("mousemove", (e) => {
-            const r = courtSvg.getBoundingClientRect();
-            const x = Math.round((e.clientX - r.left) * (1000 / r.width));
-            const y = Math.round((e.clientY - r.top) * (520 / r.height));
-            const feet = (Math.min(Math.hypot(x - 78, y - 260), Math.hypot(x - 922, y - 260)) / (920 / 94)).toFixed(1);
-            zoneText.textContent = `${feet} ft`;
-            feetTag.textContent = `${feet} ft`;
-            feetTag.style.left = `${e.clientX - r.left}px`;
-            feetTag.style.top = `${e.clientY - r.top}px`;
-            feetTag.style.opacity = "1";
-        });
+            courtSvg.addEventListener("mousemove", (e) => {
+                const r = courtSvg.getBoundingClientRect();
+                const x = Math.round((e.clientX - r.left) * (1000 / r.width));
+                const y = Math.round((e.clientY - r.top) * (520 / r.height));
+                const feet = (Math.min(Math.hypot(x - 78, y - 260), Math.hypot(x - 922, y - 260)) / (920 / 94)).toFixed(1);
+                if (zoneText) zoneText.textContent = `${feet} ft`;
+                if (feetTag) {
+                    feetTag.textContent = `${feet} ft`;
+                    feetTag.style.left = `${e.clientX - r.left}px`;
+                    feetTag.style.top = `${e.clientY - r.top}px`;
+                    feetTag.style.opacity = "1";
+                }
+            });
 
-        courtSvg.addEventListener("mouseleave", () => {
-            feetTag.style.opacity = "0";
-            zoneText.textContent = "Hover court to measure";
-        });
+            courtSvg.addEventListener("mouseleave", () => {
+                if (feetTag) feetTag.style.opacity = "0";
+                if (zoneText) zoneText.textContent = "Hover court to measure";
+            });
+        }
 
-        document.getElementById("resetShotFiltersBtn").addEventListener("click", () => {
-            boxRectEl.style.display = "none";
-            document.getElementById("allPlayersBtnLabel").textContent = "All Players";
-            document.getElementById("allShotsBtnLabel").textContent = "All Shots";
-            document.getElementById("allQuartersBtnLabel").textContent = "All Quarters";
-        });
+        const resetShotFiltersBtn = document.getElementById("resetShotFiltersBtn");
+        if (resetShotFiltersBtn) {
+            resetShotFiltersBtn.addEventListener("click", () => {
+                if (boxRectEl) boxRectEl.style.display = "none";
+                const playersLbl = document.getElementById("allPlayersBtnLabel");
+                const shotsLbl = document.getElementById("allShotsBtnLabel");
+                const quartersLbl = document.getElementById("allQuartersBtnLabel");
+                if (playersLbl) playersLbl.textContent = "All Players";
+                if (shotsLbl) shotsLbl.textContent = "All Shots";
+                if (quartersLbl) quartersLbl.textContent = "All Quarters";
+            });
+        }
 
-        activateTab("summary");
+        const params = new URLSearchParams(window.location.search);
+        const startTab = params.get("status") === "upcoming" ? "pregame" : "summary";
+
+        activateTab(startTab);
         hydrateShootingPieRings();
         renderScoreTrend();
         renderShotMarkers();
     });
-    </script>
+
+    const pollState = { home: 719, away: 521, voted: null };
+
+    function castWinnerVote(side) {
+        if (pollState.voted === side) return;
+        if (pollState.voted === "HOME") pollState.home--;
+        if (pollState.voted === "AWAY") pollState.away--;
+
+        if (side === "HOME") pollState.home++;
+        if (side === "AWAY") pollState.away++;
+        pollState.voted = side;
+
+        const total = pollState.home + pollState.away;
+        const homePct = Math.round((pollState.home / total) * 100);
+        const awayPct = 100 - homePct;
+
+        document.getElementById("homeVotePct").textContent = `${homePct}%`;
+        document.getElementById("awayVotePct").textContent = `${awayPct}%`;
+        document.getElementById("homeVoteBar").style.width = `${homePct}%`;
+        document.getElementById("awayVoteBar").style.width = `${awayPct}%`;
+        document.getElementById("pollTotalVotesBadge").textContent = `${total.toLocaleString()} Votes`;
+
+        document.getElementById("voteHomeBtn").className = side === "HOME"
+            ? "btn btn-success w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold"
+            : "btn btn-outline-dark w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold";
+
+        document.getElementById("voteAwayBtn").className = side === "AWAY"
+            ? "btn btn-primary w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold"
+            : "btn btn-outline-dark w-100 d-flex justify-content-between align-items-center py-2 px-3 fw-bold";
+
+        document.getElementById("pollVoteStatus").textContent =
+            `You picked ${side === "HOME" ? "Rivers Hoopers" : "Lagos Legends"} (${total.toLocaleString()} total votes).`;
+    }
+</script>
+
 </body>
 </html>
