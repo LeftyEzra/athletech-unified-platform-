@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Players Directory — AthleTech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        :root {
+            --at-accent: #e86a17;
+            --at-accent-soft: rgba(232, 106, 23, 0.12);
+        }
+
+        .at-player-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1.5px solid var(--at-accent, #e86a17);
+            flex-shrink: 0;
+        }
+
+        .at-team-mini {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .at-pos-pill {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
+            font-size: 0.72rem;
+        }
+    </style>
+</head>
+<body class="theme-basketball">
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
+                <span class="at-logo-emblem">A</span>
+                <div class="lh-1">
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">BASKETBALL PLAYERS DIRECTORY</div>
+                </div>
+            </a>
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-teams.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="basketball-players.html">Players</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-news.html">News</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="at-control-bar py-2">
+        <div class="container-fluid px-2 px-lg-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-6 col-sm-auto">
+                    <select id="playerPosFilter" class="form-select form-select-sm at-control-select" aria-label="Filter Position">
+                        <option value="all" selected>All Positions</option>
+                        <option value="G">Guards (G)</option>
+                        <option value="F">Forwards (F)</option>
+                        <option value="C">Centers (C)</option>
+                    </select>
+                </div>
+                <div class="col-6 col-sm-auto">
+                    <select id="playerYearFilter" class="form-select form-select-sm at-control-select" aria-label="Filter Year">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text at-control-select border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="search" id="playersSearchInput" class="form-control form-control-sm at-control-select border-start-0" placeholder="Search player or team...">
+                    </div>
+                </div>
+                <div class="col-12 col-sm-auto ms-sm-auto d-flex align-items-center justify-content-between justify-content-sm-end gap-2">
+                    <span class="x-small text-white-50 font-mono" id="playersVisibleCount">Showing 5 players</span>
+                    <button type="button" id="resetPlayersBtn" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 0.72rem;">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container-fluid px-0 px-lg-4 py-3">
+        <section class="at-box">
+            <div class="at-box-header">
+                <div>
+                    <h1 class="at-box-title"><i class="bi bi-person-lines-fill text-at-accent me-2"></i>REGISTERED BASKETBALL PLAYERS</h1>
+                    <small class="text-white-50">Click any player to view full season stats and game log</small>
+                </div>
+            </div>
+
+            <div class="at-scroll-x">
+                <table class="table table-hover align-middle mb-0 at-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Team</th>
+                            <th class="text-center">Pos</th>
+                            <th class="text-center">GP</th>
+                            <th class="text-center">PPG</th>
+                            <th class="text-center">RPG</th>
+                            <th class="text-center">APG</th>
+                            <th class="text-center">EFF</th>
+                            <th class="text-end"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- {% for p in players %} -->
+                        <tr class="js-player-row" data-pos="G" data-year="2026" data-search="j. carter titan hoops g">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="J. Carter" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="player-page.html" class="fw-bold text-decoration-none text-dark d-block">J. Carter</a>
+                                        <span class="x-small text-muted font-mono">#3</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Titan Hoops" class="at-team-mini">
+                                    <a href="team-page.html" class="text-decoration-none text-muted small fw-semibold">Titan Hoops</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">G</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">22.8</td>
+                            <td class="text-center font-mono">5.4</td>
+                            <td class="text-center font-mono">6.2</td>
+                            <td class="text-center font-mono fw-semibold">25.4</td>
+                            <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="G" data-year="2026" data-search="d. vance crest bc g">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="player-page.html" class="fw-bold text-decoration-none text-dark d-block">D. Vance</a>
+                                        <span class="x-small text-muted font-mono">#1</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Crest BC" class="at-team-mini">
+                                    <a href="team-page.html" class="text-decoration-none text-muted small fw-semibold">Crest BC</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">G</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">20.4</td>
+                            <td class="text-center font-mono">4.6</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">7.9</td>
+                            <td class="text-center font-mono fw-semibold">21.9</td>
+                            <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="F" data-year="2026" data-search="k. brooks northside falcons f">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="player-page.html" class="fw-bold text-decoration-none text-dark d-block">K. Brooks</a>
+                                        <span class="x-small text-muted font-mono">#14</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Northside Falcons" class="at-team-mini">
+                                    <a href="team-page.html" class="text-decoration-none text-muted small fw-semibold">Northside Falcons</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">F</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono">17.2</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">11.4</td>
+                            <td class="text-center font-mono">2.8</td>
+                            <td class="text-center font-mono fw-semibold">23.1</td>
+                            <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="C" data-year="2026" data-search="a. mercer titan hoops c">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="A. Mercer" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="player-page.html" class="fw-bold text-decoration-none text-dark d-block">A. Mercer</a>
+                                        <span class="x-small text-muted font-mono">#32</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Titan Hoops" class="at-team-mini">
+                                    <a href="team-page.html" class="text-decoration-none text-muted small fw-semibold">Titan Hoops</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">C</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono">14.6</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">10.6</td>
+                            <td class="text-center font-mono">1.9</td>
+                            <td class="text-center font-mono fw-semibold">20.8</td>
+                            <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="F" data-year="2025" data-search="r. sterling lagos royals f">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="R. Sterling" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="player-page.html" class="fw-bold text-decoration-none text-dark d-block">R. Sterling</a>
+                                        <span class="x-small text-muted font-mono">#21</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Lagos Royals" class="at-team-mini">
+                                    <a href="team-page.html" class="text-decoration-none text-muted small fw-semibold">Lagos Royals</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">F</span></td>
+                            <td class="text-center font-mono">24</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">18.1</td>
+                            <td class="text-center font-mono">7.3</td>
+                            <td class="text-center font-mono">3.4</td>
+                            <td class="text-center font-mono fw-semibold">19.6</td>
+                            <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <!-- {% endfor %} -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const posEl = document.getElementById("playerPosFilter");
+            const yrEl = document.getElementById("playerYearFilter");
+            const searchEl = document.getElementById("playersSearchInput");
+            const resetBtn = document.getElementById("resetPlayersBtn");
+            const countEl = document.getElementById("playersVisibleCount");
+
+            function filterPlayers() {
+                const pos = posEl ? posEl.value : "all";
+                const yr = yrEl ? yrEl.value : "";
+                const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+                let visible = 0;
+
+                document.querySelectorAll(".js-player-row").forEach(row => {
+                    const matchPos = pos === "all" || row.dataset.pos === pos;
+                    const matchYr = !yr || !row.dataset.year || row.dataset.year === yr;
+                    const text = (row.dataset.search || row.textContent || "").toLowerCase();
+                    const matchQ = !q || text.includes(q);
+                    const show = matchPos && matchYr && matchQ;
+                    row.classList.toggle("d-none", !show);
+                    if (show) visible += 1;
+                });
+
+                if (countEl) {
+                    countEl.textContent = `Showing ${visible} ${visible === 1 ? "player" : "players"}`;
+                }
+            }
+
+            if (posEl) posEl.addEventListener("change", filterPlayers);
+            if (yrEl) yrEl.addEventListener("change", filterPlayers);
+            if (searchEl) searchEl.addEventListener("input", filterPlayers);
+            if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                    if (posEl) posEl.value = "all";
+                    if (yrEl) yrEl.value = "2026";
+                    if (searchEl) searchEl.value = "";
+                    filterPlayers();
+                });
+            }
+
+            filterPlayers();
+        });
+    </script>
+</body>
+</html>
