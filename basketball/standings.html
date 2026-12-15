@@ -1,117 +1,981 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-sport="basketball" data-mode="league">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full Standings — AthleTech</title>
+    <title>Basketball Standings | Athletech</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../static/css/athletech.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --at-navy: #0e2235;
+            --at-navy-dark: #081420;
+            --at-navy-mid: #162e45;
+            --at-orange: #e86a17;
+            --at-green: #177e46;
+            --at-bg: #eef2f6;
+            --at-card: #ffffff;
+            --at-border: #d8e0ea;
+            --at-accent: #e86a17;
+            --at-accent-soft: rgba(232, 106, 23, 0.12);
+        }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--at-bg);
+            color: var(--at-navy);
+            min-height: 100vh;
+        }
+
+        .container-fluid,
+        .row > [class*="col-"],
+        .d-flex > div {
+            min-width: 0;
+        }
+
+        section[id] { scroll-margin-top: 82px; }
+        .font-oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.03em; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .text-at-accent { color: var(--at-accent) !important; }
+        .text-at-green { color: var(--at-green) !important; }
+        .x-small { font-size: 0.7rem; }
+
+        /* Navbar */
+        .at-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: linear-gradient(90deg, var(--at-navy) 0%, var(--at-navy-mid) 100%);
+            box-shadow: 0 4px 18px rgba(8, 20, 32, 0.28);
+            width: 100%;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .at-logo-emblem {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--at-accent);
+            box-shadow: inset 0 0 0 2px rgba(232, 106, 23, 0.25);
+            flex-shrink: 0;
+        }
+
+        .at-pill-switch {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .at-pill-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .at-pill-btn:hover { color: #fff; }
+        .at-pill-btn.active { background: var(--at-accent); color: #fff; }
+
+        .at-control-select {
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(203, 213, 225, 0.22);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+
+        .at-control-select:focus {
+            background-color: #16324b;
+            border-color: var(--at-accent);
+            color: #fff;
+            box-shadow: none;
+        }
+
+        .at-control-select option {
+            background-color: var(--at-navy);
+            color: #fff;
+        }
+
+        .btn-at-gender {
+            border: 1px solid rgba(203, 213, 225, 0.25);
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.06);
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.28rem 0.55rem;
+        }
+
+        .btn-check:checked + .btn-at-gender {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #fff;
+        }
+
+        /* Header Bar */
+        .at-page-strip {
+            background: var(--at-card);
+            border-bottom: 3px solid var(--at-accent);
+            padding: 0.7rem 0;
+            box-shadow: 0 2px 6px rgba(14, 34, 53, 0.05);
+        }
+
+        /* Cards & Tables */
+        .at-box {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            border-radius: 0px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
+        }
+
+        .at-box-header {
+            background: var(--at-navy);
+            color: #fff;
+            padding: 11px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .at-box-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.04em;
+        }
+
+        .at-field-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+
+        .at-scroll-x {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .at-table {
+            width: 100%;
+            min-width: 640px;
+            margin-bottom: 0;
+        }
+
+        .at-table th, .at-table td {
+            white-space: nowrap;
+        }
+
+        .at-table thead th {
+            background: #e9eff5;
+            color: var(--at-navy);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0.52rem 0.45rem;
+        }
+
+        .at-table td {
+            padding: 0.56rem 0.45rem;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: middle;
+            font-size: 0.82rem;
+            color: var(--at-navy);
+        }
+
+        .at-table tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .at-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .rank-col {
+            width: 36px;
+            font-weight: 800;
+            border-left: 4px solid transparent;
+        }
+        .z-top { border-left-color: var(--at-green); }
+        .z-mid { border-left-color: var(--at-orange); }
+        .z-low { border-left-color: #dc2626; }
+
+        .at-team-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            object-fit: cover;
+            border: 1.5px solid var(--at-accent);
+            flex-shrink: 0;
+        }
+
+        .at-team-link {
+            color: var(--at-navy);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .at-team-link:hover {
+            color: var(--at-accent);
+            text-decoration: underline;
+        }
+
+        .at-legend-swatch {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+    </style>
 </head>
 <body>
-    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2" style="position: sticky; top: 0; z-index: 1030;">
-        <div class="container-fluid px-2 px-lg-4">
+
+    <!-- 1. NAVBAR -->
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
+        <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
-                <span class="at-logo-emblem">A</span>
+                <img src="../static/img/IMG_0934.PNG" alt="AT" class="at-logo-emblem">
                 <div class="lh-1">
-                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
-                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">COMPLETE LEAGUE TABLE</div>
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">BASKETBALL</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block" style="letter-spacing: 0.08em;">CONFERENCES, LEAGUES &amp; PLAYOFFS</div>
                 </div>
             </a>
-            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+
+            <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#bballStandingsNav" aria-controls="bballStandingsNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="">Standings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="teams.html">Teams</a></li>
-                    <li class="nav-item"><a class="nav-link" href="players.html">Players</a></li>
-                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
-                </ul>
+
+            <div class="collapse navbar-collapse" id="bballStandingsNav">
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0">
+                    <div class="at-pill-switch" role="group" aria-label="Sport switch">
+                        <a href="basketball.html" class="at-pill-btn active">
+                            <i class="bi bi-basketball me-1"></i>Basketball
+                        </a>
+                        <a href="football.html" class="at-pill-btn">
+                            <i class="bi bi-dribbble me-1"></i>Football
+                        </a>
+                    </div>
+
+                    <div class="at-pill-switch" role="group" aria-label="Season stage switch">
+                        <button type="button" class="at-pill-btn active" data-stage-btn="REGULAR">Regular Season</button>
+                        <button type="button" class="at-pill-btn" data-stage-btn="PLAYOFFS">Playoffs</button>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto mt-3 mt-lg-0">
+                    <select id="bLeagueSelect" class="form-select form-select-sm at-control-select w-auto" aria-label="Select League">
+                        <option value="pro_league" selected>Pro League</option>
+                        <option value="atlantic_league">Atlantic League</option>
+                    </select>
+
+                    <select id="bYearNavSelect" class="form-select form-select-sm at-control-select w-auto" aria-label="Select Year">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+
+                    <div class="btn-group" role="group" aria-label="Category">
+                        <input type="radio" class="btn-check" name="bGenderOpt" id="bMen" value="Men's" checked>
+                        <label class="btn btn-sm btn-at-gender" for="bMen">MEN'S</label>
+
+                        <input type="radio" class="btn-check" name="bGenderOpt" id="bWomen" value="Women's">
+                        <label class="btn btn-sm btn-at-gender" for="bWomen">WOMEN'S</label>
+                    </div>
+
+                    <div class="input-group input-group-sm" style="width: 195px;">
+                        <span class="input-group-text at-control-select border-end-0"><i class="bi bi-search"></i></span>
+                        <input type="search" id="bTeamSearch" class="form-control form-control-sm at-control-select border-start-0" placeholder="Filter team...">
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <main class="container-fluid px-0 px-lg-4 py-3">
-        <section class="at-box">
-            <div class="at-box-header">
-                <div>
-                    <h1 class="at-box-title"><i class="bi bi-trophy text-at-accent me-2"></i>COMPLETE STANDINGS</h1>
-                    <small class="text-white-50">Filter by team, year, or division</small>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <select id="stYear" class="form-select form-select-sm w-auto">
+    <!-- 2. PAGE LABEL & QUICK NAV -->
+    <div class="at-page-strip">
+        <div class="container-fluid px-2 px-sm-3 px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <h1 class="font-oswald fw-bold fs-4 text-uppercase mb-0" style="color: var(--at-navy);">Basketball Standings</h1>
+                <span class="badge fw-bold x-small text-white" style="background: var(--at-accent);" id="bActiveContextBadge">PRO LEAGUE • 2026 • REGULAR SEASON</span>
+            </div>
+            <div class="d-flex align-items-center gap-3 x-small fw-bold">
+                <a href="basketball-schedule.html" class="text-decoration-none" style="color: var(--at-navy);">Schedule</a>
+                <a href="#bStandingsGroups" class="text-at-accent text-decoration-none">Standings</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MAIN CONTENT -->
+    <main class="container-fluid px-2 px-sm-3 px-lg-4 py-3">
+        <!-- 1: Year | 2: Conference & Group By | 3: Season Stage | 4: Reset View -->
+        <div class="at-box p-3 mb-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-sm-6 col-md-3">
+                    <label for="bYearSelect" class="at-field-label">Year</label>
+                    <select id="bYearSelect" class="form-select form-select-sm fw-semibold">
                         <option value="2026" selected>2026</option>
                         <option value="2025">2025</option>
                     </select>
-                    <input type="search" id="stSearch" class="form-control form-control-sm w-auto" placeholder="Search team...">
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <label for="bConfGroupSelect" class="at-field-label">Conference &amp; Group By</label>
+                    <select id="bConfGroupSelect" class="form-select form-select-sm fw-semibold">
+                        <option value="ALL_GROUPED" selected>All Conferences (Grouped)</option>
+                        <option value="East">East Conference</option>
+                        <option value="West">West Conference</option>
+                        <option value="COMBINED">Combined League Table</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <label for="bStageSelect" class="at-field-label">Season Stage</label>
+                    <select id="bStageSelect" class="form-select form-select-sm fw-semibold">
+                        <option value="REGULAR" selected>Regular Season</option>
+                        <option value="PLAYOFFS">Playoffs</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-md-3">
+                    <label class="at-field-label d-block">Reset View</label>
+                    <button type="button" class="btn btn-sm btn-outline-dark w-100 fw-bold" id="bResetBtn">Reset Standings Filters</button>
                 </div>
             </div>
+        </div>
 
-            <div class="at-scroll-x">
-                <table class="table table-hover align-middle mb-0 at-table">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Club</th>
-                            <th>GP</th>
-                            <th>W</th>
-                            <th>L</th>
-                            <th>PCT / PTS</th>
-                            <th>DIFF</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- {% for row in standings_rows %} -->
-                        <tr class="js-st-row" data-year="2026" data-search="titan hoops th east">
-                            <td class="rank-col z-top">1</td>
-                            <td>
-                                <a href="team-page.html" class="team-line text-decoration-none text-dark fw-bold">
-                                    <span class="team-code-badge">TH</span>
-                                    <span>Titan Hoops</span>
-                                </a>
-                            </td>
-                            <td>12</td>
-                            <td>10</td>
-                            <td>2</td>
-                            <td class="fw-bold text-at-accent">.833</td>
-                            <td class="text-at-green fw-bold">+139</td>
-                        </tr>
-                        <!-- {% endfor %} -->
-                    </tbody>
-                </table>
+        <div class="row g-3">
+            <!-- Standings Blocks (Populate with Django {% for %} loops) -->
+            <div class="col-lg-9" id="bStandingsGroups">
+
+                <!-- REGULAR SEASON: EAST CONFERENCE -->
+                <section class="at-box mb-3 js-b-block" data-stage="REGULAR" data-conf="East" data-group="conference">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">EAST CONFERENCE • REGULAR SEASON</h2>
+                        <span class="x-small text-white-50 font-mono js-b-meta">2026 • Pro League</span>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="at-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">#</th>
+                                    <th class="text-start">Team</th>
+                                    <th class="text-center">W</th>
+                                    <th class="text-center">L</th>
+                                    <th class="text-center">PCT</th>
+                                    <th class="text-center">GB</th>
+                                    <th class="text-center">PPG</th>
+                                    <th class="text-center">OPPG</th>
+                                    <th class="text-end">STRK</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- {% for t in east_standings %} -->
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="celtics bos">
+                                    <td class="rank-col z-top">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Celtics" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Celtics</a>
+                                            <span class="x-small text-muted font-mono">(BOS)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">17</td>
+                                    <td class="text-center font-mono">8</td>
+                                    <td class="text-center font-mono fw-bold">.680</td>
+                                    <td class="text-center font-mono text-muted">-</td>
+                                    <td class="text-center font-mono">118.4</td>
+                                    <td class="text-center font-mono text-muted">109.2</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W4</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="hawks atl">
+                                    <td class="rank-col z-top">2</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Hawks" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Hawks</a>
+                                            <span class="x-small text-muted font-mono">(ATL)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">14</td>
+                                    <td class="text-center font-mono">11</td>
+                                    <td class="text-center font-mono fw-bold">.560</td>
+                                    <td class="text-center font-mono text-muted">3.0</td>
+                                    <td class="text-center font-mono">115.1</td>
+                                    <td class="text-center font-mono text-muted">113.0</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W2</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="raptors tor">
+                                    <td class="rank-col z-mid">3</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Raptors" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Raptors</a>
+                                            <span class="x-small text-muted font-mono">(TOR)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">10</td>
+                                    <td class="text-center font-mono">14</td>
+                                    <td class="text-center font-mono fw-bold">.417</td>
+                                    <td class="text-center font-mono text-muted">6.5</td>
+                                    <td class="text-center font-mono">110.8</td>
+                                    <td class="text-center font-mono text-muted">112.4</td>
+                                    <td class="text-end font-mono fw-bold text-muted">L1</td>
+                                </tr>
+                                <!-- {% endfor %} -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- REGULAR SEASON: WEST CONFERENCE -->
+                <section class="at-box mb-3 js-b-block" data-stage="REGULAR" data-conf="West" data-group="conference">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">WEST CONFERENCE • REGULAR SEASON</h2>
+                        <span class="x-small text-white-50 font-mono js-b-meta">2026 • Pro League</span>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="at-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">#</th>
+                                    <th class="text-start">Team</th>
+                                    <th class="text-center">W</th>
+                                    <th class="text-center">L</th>
+                                    <th class="text-center">PCT</th>
+                                    <th class="text-center">GB</th>
+                                    <th class="text-center">PPG</th>
+                                    <th class="text-center">OPPG</th>
+                                    <th class="text-end">STRK</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- {% for t in west_standings %} -->
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="thunder okc">
+                                    <td class="rank-col z-top">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Thunder" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Thunder</a>
+                                            <span class="x-small text-muted font-mono">(OKC)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">18</td>
+                                    <td class="text-center font-mono">7</td>
+                                    <td class="text-center font-mono fw-bold">.720</td>
+                                    <td class="text-center font-mono text-muted">-</td>
+                                    <td class="text-center font-mono">119.6</td>
+                                    <td class="text-center font-mono text-muted">107.5</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W5</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="nuggets den">
+                                    <td class="rank-col z-top">2</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Nuggets" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Nuggets</a>
+                                            <span class="x-small text-muted font-mono">(DEN)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">15</td>
+                                    <td class="text-center font-mono">10</td>
+                                    <td class="text-center font-mono fw-bold">.600</td>
+                                    <td class="text-center font-mono text-muted">3.0</td>
+                                    <td class="text-center font-mono">116.2</td>
+                                    <td class="text-center font-mono text-muted">111.4</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W2</td>
+                                </tr>
+                                <!-- {% endfor %} -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- REGULAR SEASON: COMBINED LEAGUE TABLE (SHOWN WHEN COMBINED IS SELECTED) -->
+                <section class="at-box mb-3 js-b-block d-none" data-stage="REGULAR" data-conf="ALL" data-group="combined">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">COMBINED LEAGUE STANDINGS • ALL CONFERENCES</h2>
+                        <span class="x-small text-white-50 font-mono js-b-meta">2026 • Pro League</span>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="at-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">#</th>
+                                    <th class="text-start">Team</th>
+                                    <th class="text-center">CONF</th>
+                                    <th class="text-center">W</th>
+                                    <th class="text-center">L</th>
+                                    <th class="text-center">PCT</th>
+                                    <th class="text-center">PPG</th>
+                                    <th class="text-center">OPPG</th>
+                                    <th class="text-end">STRK</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- {% for t in combined_standings %} -->
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="thunder okc west">
+                                    <td class="rank-col z-top">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Thunder" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Thunder</a>
+                                            <span class="x-small text-muted font-mono">(OKC)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border x-small">West</span></td>
+                                    <td class="text-center font-mono fw-bold text-at-green">18</td>
+                                    <td class="text-center font-mono">7</td>
+                                    <td class="text-center font-mono fw-bold">.720</td>
+                                    <td class="text-center font-mono">119.6</td>
+                                    <td class="text-center font-mono text-muted">107.5</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W5</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="celtics bos east">
+                                    <td class="rank-col z-top">2</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Celtics" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Celtics</a>
+                                            <span class="x-small text-muted font-mono">(BOS)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border x-small">East</span></td>
+                                    <td class="text-center font-mono fw-bold text-at-green">17</td>
+                                    <td class="text-center font-mono">8</td>
+                                    <td class="text-center font-mono fw-bold">.680</td>
+                                    <td class="text-center font-mono">118.4</td>
+                                    <td class="text-center font-mono text-muted">109.2</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W4</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="nuggets den west">
+                                    <td class="rank-col z-top">3</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Nuggets" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Nuggets</a>
+                                            <span class="x-small text-muted font-mono">(DEN)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border x-small">West</span></td>
+                                    <td class="text-center font-mono fw-bold text-at-green">15</td>
+                                    <td class="text-center font-mono">10</td>
+                                    <td class="text-center font-mono fw-bold">.600</td>
+                                    <td class="text-center font-mono">116.2</td>
+                                    <td class="text-center font-mono text-muted">111.4</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W2</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="hawks atl east">
+                                    <td class="rank-col z-top">4</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Hawks" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Hawks</a>
+                                            <span class="x-small text-muted font-mono">(ATL)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border x-small">East</span></td>
+                                    <td class="text-center font-mono fw-bold text-at-green">14</td>
+                                    <td class="text-center font-mono">11</td>
+                                    <td class="text-center font-mono fw-bold">.560</td>
+                                    <td class="text-center font-mono">115.1</td>
+                                    <td class="text-center font-mono text-muted">113.0</td>
+                                    <td class="text-end font-mono fw-bold text-at-green">W2</td>
+                                </tr>
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="raptors tor east">
+                                    <td class="rank-col z-mid">5</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Raptors" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Raptors</a>
+                                            <span class="x-small text-muted font-mono">(TOR)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center"><span class="badge bg-light text-dark border x-small">East</span></td>
+                                    <td class="text-center font-mono fw-bold text-at-green">10</td>
+                                    <td class="text-center font-mono">14</td>
+                                    <td class="text-center font-mono fw-bold">.417</td>
+                                    <td class="text-center font-mono">110.8</td>
+                                    <td class="text-center font-mono text-muted">112.4</td>
+                                    <td class="text-end font-mono fw-bold text-muted">L1</td>
+                                </tr>
+                                <!-- {% endfor %} -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PLAYOFFS: EAST -->
+                <section class="at-box mb-3 js-b-block d-none" data-stage="PLAYOFFS" data-conf="East" data-group="conference">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">EAST PLAYOFFS • POSTSEASON</h2>
+                        <span class="x-small text-white-50 font-mono">Series &amp; Playoff Record</span>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="at-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">SEED</th>
+                                    <th class="text-start">Team</th>
+                                    <th class="text-center">W</th>
+                                    <th class="text-center">L</th>
+                                    <th class="text-center">SERIES</th>
+                                    <th class="text-center">PPG</th>
+                                    <th class="text-end">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- {% for t in playoff_east_standings %} -->
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="celtics bos">
+                                    <td class="rank-col z-top">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Celtics" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Celtics</a>
+                                            <span class="x-small text-muted font-mono">(BOS)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">8</td>
+                                    <td class="text-center font-mono">2</td>
+                                    <td class="text-center font-mono fw-bold text-at-accent">2-0</td>
+                                    <td class="text-center font-mono">116.5</td>
+                                    <td class="text-end"><span class="badge bg-light text-dark border x-small">Conf. Finals</span></td>
+                                </tr>
+                                <!-- {% endfor %} -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PLAYOFFS: WEST -->
+                <section class="at-box mb-3 js-b-block d-none" data-stage="PLAYOFFS" data-conf="West" data-group="conference">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">WEST PLAYOFFS • POSTSEASON</h2>
+                        <span class="x-small text-white-50 font-mono">Series &amp; Playoff Record</span>
+                    </div>
+                    <div class="at-scroll-x">
+                        <table class="at-table">
+                            <thead>
+                                <tr>
+                                    <th class="text-start">SEED</th>
+                                    <th class="text-start">Team</th>
+                                    <th class="text-center">W</th>
+                                    <th class="text-center">L</th>
+                                    <th class="text-center">SERIES</th>
+                                    <th class="text-center">PPG</th>
+                                    <th class="text-end">STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- {% for t in playoff_west_standings %} -->
+                                <tr class="js-b-row" data-league="pro_league" data-year="2026" data-gender="Men's" data-search="thunder okc">
+                                    <td class="rank-col z-top">1</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Thunder" class="at-team-avatar">
+                                            <a href="team-page.html" class="at-team-link">Thunder</a>
+                                            <span class="x-small text-muted font-mono">(OKC)</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono fw-bold text-at-green">8</td>
+                                    <td class="text-center font-mono">1</td>
+                                    <td class="text-center font-mono fw-bold text-at-accent">2-0</td>
+                                    <td class="text-center font-mono">118.2</td>
+                                    <td class="text-end"><span class="badge bg-light text-dark border x-small">Conf. Finals</span></td>
+                                </tr>
+                                <!-- {% endfor %} -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
 
-            <div class="p-3 border-top bg-light d-flex flex-wrap gap-3 x-small text-muted">
-                <span><i class="bi bi-square-fill text-at-green me-1"></i>Playoff / Top Seed</span>
-                <span><i class="bi bi-square-fill text-at-accent me-1"></i>Play-In / Mid Zone</span>
-                <span><i class="bi bi-square-fill text-danger me-1"></i>Relegation / Bottom Zone</span>
+            <!-- Right Rail -->
+            <div class="col-lg-3">
+                <div class="at-box mb-3">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">SEEDING LEGEND</h2>
+                    </div>
+                    <div class="p-3 d-flex flex-column gap-2 x-small">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="at-legend-swatch" style="background: var(--at-green);"></span>
+                            <span>Top Seeds: Guaranteed Playoff Berth</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="at-legend-swatch" style="background: var(--at-orange);"></span>
+                            <span>Play-In / Postseason Contention</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="at-legend-swatch" style="background: #dc2626;"></span>
+                            <span>Elimination Zone</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="at-box">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">ACTIVE VIEW</h2>
+                    </div>
+                    <div class="p-3">
+                        <p class="small text-muted mb-0" id="bFilterSummary">2026 • Pro League • Men's • Regular Season</p>
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
+
+        <!-- BASKETBALL GLOSSARY & NEWS -->
+<section class="mt-4" id="bBasketballExtras" aria-label="Basketball Glossary and News">
+    <div class="row g-3">
+        <!-- Glossary (Left / Main) -->
+        <div class="col-lg-7">
+            <div class="at-box h-100" id="bStandingsGlossary">
+                <div class="at-box-header">
+                    <h2 class="at-box-title">BASKETBALL STANDINGS GLOSSARY</h2>
+                    <span class="x-small text-white-50">Stat Definitions</span>
+                </div>
+                <div class="p-3">
+                    <div class="row g-2">
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">W / L</span>
+                                <div class="small fw-bold">Wins &amp; Losses</div>
+                                <div class="x-small text-muted">Total regular season or playoff victories and defeats.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">PCT</span>
+                                <div class="small fw-bold">Winning Percentage</div>
+                                <div class="x-small text-muted">Wins divided by total games played (e.g., .680).</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">GB</span>
+                                <div class="small fw-bold">Games Behind</div>
+                                <div class="x-small text-muted">How far a team trails the conference or division leader.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">PPG / OPPG</span>
+                                <div class="small fw-bold">Points Per Game &amp; Opponent PPG</div>
+                                <div class="x-small text-muted">Average points scored and points allowed per game.</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">STRK</span>
+                                <div class="small fw-bold">Current Streak</div>
+                                <div class="x-small text-muted">Active consecutive wins (W) or losses (L).</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="p-2 border bg-light h-100">
+                                <span class="badge fw-bold font-mono mb-1" style="background: var(--at-accent-soft); color: var(--at-accent);">SEED / SERIES</span>
+                                <div class="small fw-bold">Playoff Seed &amp; Series Record</div>
+                                <div class="x-small text-muted">Postseason bracket rank and head-to-head series wins.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basketball News (Right / Rail) -->
+        <div class="col-lg-5">
+            <div class="at-box h-100" id="bStandingsNews">
+                <div class="at-box-header">
+                    <h2 class="at-box-title">BASKETBALL NEWS</h2>
+                    <span class="x-small text-white-50">League Updates</span>
+                </div>
+                <div class="p-3 d-flex flex-column gap-2">
+                    <!-- Loop Django queryset here: {% for article in basketball_news %} -->
+                    <article class="p-2 border bg-light">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <span class="badge x-small text-white" style="background: var(--at-accent);">STANDINGS</span>
+                            <span class="x-small text-muted font-mono">Dec 15, 2026</span>
+                        </div>
+                        <h3 class="small fw-bold mb-1" style="color: var(--at-navy);">
+                            <a href="#bStandingsGroups" class="text-decoration-none" style="color: var(--at-navy);">Conference Leaders Pull Clear Ahead of Midseason</a>
+                        </h3>
+                        <p class="x-small text-muted mb-0">Top-seeded squads build momentum across both East and West tables.</p>
+                    </article>
+                    <article class="p-2 border bg-light">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                            <span class="badge x-small text-white" style="background: var(--at-navy);">POSTSEASON</span>
+                            <span class="x-small text-muted font-mono">Dec 12, 2026</span>
+                        </div>
+                        <h3 class="small fw-bold mb-1" style="color: var(--at-navy);">
+                            <a href="#bStandingsGroups" class="text-decoration-none" style="color: var(--at-navy);">Play-In Race Tightens in Lower Conference Spots</a>
+                        </h3>
+                        <p class="x-small text-muted mb-0">Teams separated by narrow margins as series matchups take shape.</p>
+                    </article>
+                    <!-- {% empty %} -->
+                    <!-- <p class="small text-muted mb-0">No basketball news available.</p> -->
+                    <!-- {% endfor %} -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const yearEl = document.getElementById("stYear");
-            const searchEl = document.getElementById("stSearch");
+            function refreshBasketballStandingsUI() {
+                const leagueSelect = document.getElementById("bLeagueSelect");
+                const yearSelect = document.getElementById("bYearSelect");
+                const yearNavSelect = document.getElementById("bYearNavSelect");
+                const confGroupSelect = document.getElementById("bConfGroupSelect");
+                const stageSelect = document.getElementById("bStageSelect");
+                const searchInput = document.getElementById("bTeamSearch");
 
-            function filterStandings() {
-                const yr = yearEl ? yearEl.value : "";
-                const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
-                document.querySelectorAll(".js-st-row").forEach(row => {
-                    const matchYr = !yr || !row.dataset.year || row.dataset.year === yr;
-                    const text = (row.dataset.search || row.textContent || "").toLowerCase();
-                    const matchQ = !q || text.includes(q);
-                    row.classList.toggle("d-none", !(matchYr && matchQ));
+                const leagueKey = leagueSelect ? leagueSelect.value : "pro_league";
+                const leagueLabel = leagueSelect && leagueSelect.selectedIndex >= 0
+                    ? leagueSelect.options[leagueSelect.selectedIndex].text
+                    : "Pro League";
+                const yearKey = yearSelect ? yearSelect.value : "2026";
+                const confGroupVal = confGroupSelect ? confGroupSelect.value : "ALL_GROUPED";
+                const stage = stageSelect ? stageSelect.value : "REGULAR";
+                const gender = document.querySelector("input[name='bGenderOpt']:checked")?.value || "Men's";
+                const search = (searchInput ? searchInput.value : "").trim().toLowerCase();
+
+                if (yearNavSelect && yearNavSelect.value !== yearKey) {
+                    yearNavSelect.value = yearKey;
+                }
+
+                document.querySelectorAll("[data-stage-btn]").forEach((btn) => {
+                    btn.classList.toggle("active", btn.dataset.stageBtn === stage);
+                });
+
+                const stageLabel = stage === "PLAYOFFS" ? "PLAYOFFS" : "REGULAR SEASON";
+                const badgeEl = document.getElementById("bActiveContextBadge");
+                const summaryEl = document.getElementById("bFilterSummary");
+
+                if (badgeEl) {
+                    badgeEl.textContent = `${leagueLabel.toUpperCase()} • ${yearKey} • ${stageLabel}`;
+                }
+                if (summaryEl) {
+                    summaryEl.textContent = `${yearKey} • ${leagueLabel} • ${gender} • ${stage === "PLAYOFFS" ? "Playoffs" : "Regular Season"}`;
+                }
+
+                document.querySelectorAll(".js-b-meta").forEach((el) => {
+                    el.textContent = `${yearKey} • ${leagueLabel}`;
+                });
+
+                document.querySelectorAll(".js-b-block").forEach((block) => {
+                    const blockStage = block.dataset.stage;
+                    const blockConf = block.dataset.conf;
+                    const blockGroup = block.dataset.group;
+
+                    if (blockStage !== stage) {
+                        block.classList.add("d-none");
+                        return;
+                    }
+
+                    if (stage === "REGULAR" && confGroupVal === "COMBINED") {
+                        block.classList.toggle("d-none", blockGroup !== "combined");
+                        return;
+                    }
+
+                    if (blockGroup === "combined") {
+                        block.classList.add("d-none");
+                        return;
+                    }
+
+                    const matchesConf = confGroupVal === "ALL_GROUPED" || blockConf === confGroupVal;
+                    block.classList.toggle("d-none", !matchesConf);
+                });
+
+                document.querySelectorAll(".js-b-row").forEach((row) => {
+                    const rowLeague = row.dataset.league;
+                    const rowYear = row.dataset.year;
+                    const rowGender = row.dataset.gender;
+                    const rowSearch = (row.dataset.search || row.textContent || "").toLowerCase();
+
+                    const matchesLeague = !rowLeague || rowLeague === leagueKey;
+                    const matchesYear = !rowYear || rowYear === yearKey;
+                    const matchesGender = !rowGender || rowGender === gender;
+                    const matchesSearch = !search || rowSearch.includes(search);
+
+                    row.classList.toggle("d-none", !(matchesLeague && matchesYear && matchesGender && matchesSearch));
                 });
             }
 
-            if (yearEl) yearEl.addEventListener("change", filterStandings);
-            if (searchEl) searchEl.addEventListener("input", filterStandings);
+            document.querySelectorAll("[data-stage-btn]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const stageSelect = document.getElementById("bStageSelect");
+                    if (stageSelect) stageSelect.value = btn.dataset.stageBtn;
+                    refreshBasketballStandingsUI();
+                });
+            });
+
+            document.getElementById("bYearNavSelect")?.addEventListener("change", (e) => {
+                const yearSelect = document.getElementById("bYearSelect");
+                if (yearSelect) yearSelect.value = e.target.value;
+                refreshBasketballStandingsUI();
+            });
+
+            ["bLeagueSelect", "bYearSelect", "bConfGroupSelect", "bStageSelect"].forEach((id) => {
+                document.getElementById(id)?.addEventListener("change", refreshBasketballStandingsUI);
+            });
+
+            document.querySelectorAll("input[name='bGenderOpt']").forEach((radio) => {
+                radio.addEventListener("change", refreshBasketballStandingsUI);
+            });
+
+            document.getElementById("bTeamSearch")?.addEventListener("input", refreshBasketballStandingsUI);
+
+            document.getElementById("bResetBtn")?.addEventListener("click", () => {
+                const leagueSelect = document.getElementById("bLeagueSelect");
+                const yearSelect = document.getElementById("bYearSelect");
+                const yearNavSelect = document.getElementById("bYearNavSelect");
+                const confGroupSelect = document.getElementById("bConfGroupSelect");
+                const stageSelect = document.getElementById("bStageSelect");
+                const searchInput = document.getElementById("bTeamSearch");
+
+                if (leagueSelect) leagueSelect.value = "pro_league";
+                if (yearSelect) yearSelect.value = "2026";
+                if (yearNavSelect) yearNavSelect.value = "2026";
+                if (confGroupSelect) confGroupSelect.value = "ALL_GROUPED";
+                if (stageSelect) stageSelect.value = "REGULAR";
+                if (searchInput) searchInput.value = "";
+                refreshBasketballStandingsUI();
+            });
+
+            refreshBasketballStandingsUI();
         });
     </script>
 </body>
