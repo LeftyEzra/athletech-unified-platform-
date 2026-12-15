@@ -29,6 +29,25 @@
             letter-spacing: 0.04em;
             font-size: 0.72rem;
         }
+
+        /* Sticky first column (Player image + name) during horizontal table scroll */
+        .at-table th.at-sticky-player,
+        .at-table td.at-sticky-player {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background-color: #ffffff;
+            box-shadow: 2px 0 6px rgba(14, 34, 53, 0.08);
+        }
+
+        .at-table thead th.at-sticky-player {
+            z-index: 3;
+            background-color: #e9eff5;
+        }
+
+        .at-table tbody tr:hover td.at-sticky-player {
+            background-color: #f8fafc;
+        }
     </style>
 </head>
 <body class="theme-football">
@@ -102,7 +121,7 @@
                 <table class="table table-hover align-middle mb-0 at-table">
                     <thead>
                         <tr>
-                            <th>Player</th>
+                            <th class="at-sticky-player">Player</th>
                             <th>Club</th>
                             <th class="text-center">Pos</th>
                             <th class="text-center">APP</th>
@@ -115,12 +134,11 @@
                     <tbody>
                         <!-- {% for p in players %} -->
                         <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="v. adeyemi apex united fc fwd">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="V. Adeyemi" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">V. Adeyemi</a>
-                                        <span class="x-small text-muted font-mono">#9</span>
                                     </div>
                                 </div>
                             </td>
@@ -138,12 +156,11 @@
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="l. torres vanguard city fwd">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="L. Torres" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">L. Torres</a>
-                                        <span class="x-small text-muted font-mono">#11</span>
                                     </div>
                                 </div>
                             </td>
@@ -161,12 +178,11 @@
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="MID" data-year="2026" data-search="s. kante apex united fc mid">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="S. Kante" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">S. Kante</a>
-                                        <span class="x-small text-muted font-mono">#8</span>
                                     </div>
                                 </div>
                             </td>
@@ -184,12 +200,11 @@
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="DEF" data-year="2026" data-search="k. mensah crest rovers fc def">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="K. Mensah" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">K. Mensah</a>
-                                        <span class="x-small text-muted font-mono">#4</span>
                                     </div>
                                 </div>
                             </td>
@@ -207,12 +222,11 @@
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="GK" data-year="2026" data-search="d. nwosu apex united fc gk">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="D. Nwosu" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">D. Nwosu</a>
-                                        <span class="x-small text-muted font-mono">#1</span>
                                     </div>
                                 </div>
                             </td>
@@ -230,12 +244,11 @@
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="MID" data-year="2025" data-search="r. costa harbor athletic mid">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="R. Costa" class="at-player-avatar">
                                     <div class="lh-sm">
                                         <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">R. Costa</a>
-                                        <span class="x-small text-muted font-mono">#10</span>
                                     </div>
                                 </div>
                             </td>
