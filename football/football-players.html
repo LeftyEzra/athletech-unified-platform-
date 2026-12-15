@@ -8,6 +8,28 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        .at-player-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1.5px solid var(--at-accent, #177e46);
+            flex-shrink: 0;
+        }
+        .at-club-mini {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .at-pos-pill {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
+            font-size: 0.72rem;
+        }
+    </style>
 </head>
 <body class="theme-football">
     <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
@@ -59,6 +81,10 @@
                         <input type="search" id="playersSearchInput" class="form-control form-control-sm at-control-select border-start-0" placeholder="Search player or club...">
                     </div>
                 </div>
+                <div class="col-12 col-sm-auto ms-sm-auto d-flex align-items-center justify-content-between justify-content-sm-end gap-2">
+                    <span class="x-small text-white-50 font-mono" id="playersVisibleCount">Showing 6 players</span>
+                    <button type="button" id="resetPlayersBtn" class="btn btn-sm btn-outline-light py-0 px-2" style="font-size: 0.72rem;">Reset</button>
+                </div>
             </div>
         </div>
     </div>
@@ -78,50 +104,152 @@
                         <tr>
                             <th>Player</th>
                             <th>Club</th>
-                            <th>Pos</th>
-                            <th>APP</th>
-                            <th>Goals</th>
-                            <th>Assists</th>
-                            <th>Clean Sheets</th>
-                            <th></th>
+                            <th class="text-center">Pos</th>
+                            <th class="text-center">APP</th>
+                            <th class="text-center">Goals</th>
+                            <th class="text-center">Assists</th>
+                            <th class="text-center">Clean Sheets</th>
+                            <th class="text-end"></th>
                         </tr>
                     </thead>
                     <tbody>
                         <!-- {% for p in players %} -->
-                        <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="v. adeyemi apex united fc">
+                        <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="v. adeyemi apex united fc fwd">
                             <td>
-                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">V. Adeyemi</a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="V. Adeyemi" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">V. Adeyemi</a>
+                                        <span class="x-small text-muted font-mono">#9</span>
+                                    </div>
+                                </div>
                             </td>
-                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
-                            <td><span class="badge bg-dark">FWD</span></td>
-                            <td>12</td>
-                            <td class="fw-bold text-at-accent">11</td>
-                            <td>4</td>
-                            <td>&mdash;</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Apex United FC" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Apex United FC</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">FWD</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">11</td>
+                            <td class="text-center font-mono">4</td>
+                            <td class="text-center text-muted">&mdash;</td>
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
-                        <tr class="js-player-row" data-pos="MID" data-year="2026" data-search="s. kante apex united fc">
+                        <tr class="js-player-row" data-pos="FWD" data-year="2026" data-search="l. torres vanguard city fwd">
                             <td>
-                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">S. Kante</a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="L. Torres" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">L. Torres</a>
+                                        <span class="x-small text-muted font-mono">#11</span>
+                                    </div>
+                                </div>
                             </td>
-                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
-                            <td><span class="badge bg-dark">MID</span></td>
-                            <td>12</td>
-                            <td>3</td>
-                            <td class="fw-bold text-at-accent">8</td>
-                            <td>&mdash;</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Vanguard City" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Vanguard City</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">FWD</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">10</td>
+                            <td class="text-center font-mono">3</td>
+                            <td class="text-center text-muted">&mdash;</td>
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
-                        <tr class="js-player-row" data-pos="GK" data-year="2026" data-search="d. nwosu apex united fc">
+                        <tr class="js-player-row" data-pos="MID" data-year="2026" data-search="s. kante apex united fc mid">
                             <td>
-                                <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark">D. Nwosu</a>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="S. Kante" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">S. Kante</a>
+                                        <span class="x-small text-muted font-mono">#8</span>
+                                    </div>
+                                </div>
                             </td>
-                            <td><a href="football-team-page.html" class="text-decoration-none text-muted">Apex United FC</a></td>
-                            <td><span class="badge bg-dark">GK</span></td>
-                            <td>12</td>
-                            <td>0</td>
-                            <td>0</td>
-                            <td class="fw-bold text-at-accent">6</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Apex United FC" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Apex United FC</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">MID</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono">3</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">8</td>
+                            <td class="text-center text-muted">&mdash;</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="DEF" data-year="2026" data-search="k. mensah crest rovers fc def">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="K. Mensah" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">K. Mensah</a>
+                                        <span class="x-small text-muted font-mono">#4</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Crest Rovers FC" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Crest Rovers FC</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">DEF</span></td>
+                            <td class="text-center font-mono">11</td>
+                            <td class="text-center font-mono">2</td>
+                            <td class="text-center font-mono">2</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">5</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="GK" data-year="2026" data-search="d. nwosu apex united fc gk">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="D. Nwosu" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">D. Nwosu</a>
+                                        <span class="x-small text-muted font-mono">#1</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Apex United FC" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Apex United FC</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">GK</span></td>
+                            <td class="text-center font-mono">12</td>
+                            <td class="text-center font-mono">0</td>
+                            <td class="text-center font-mono">0</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">6</td>
+                            <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
+                        </tr>
+                        <tr class="js-player-row" data-pos="MID" data-year="2025" data-search="r. costa harbor athletic mid">
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img src="../static/img/IMG_0934.PNG" alt="R. Costa" class="at-player-avatar">
+                                    <div class="lh-sm">
+                                        <a href="football-player-page.html" class="fw-bold text-decoration-none text-dark d-block">R. Costa</a>
+                                        <span class="x-small text-muted font-mono">#10</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Harbor Athletic" class="at-club-mini">
+                                    <a href="football-team-page.html" class="text-decoration-none text-muted small fw-semibold">Harbor Athletic</a>
+                                </div>
+                            </td>
+                            <td class="text-center"><span class="badge bg-dark at-pos-pill">MID</span></td>
+                            <td class="text-center font-mono">24</td>
+                            <td class="text-center font-mono">7</td>
+                            <td class="text-center font-mono fw-bold text-at-accent">9</td>
+                            <td class="text-center text-muted">&mdash;</td>
                             <td class="text-end"><a href="football-player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <!-- {% endfor %} -->
@@ -137,24 +265,43 @@
             const posEl = document.getElementById("playerPosFilter");
             const yrEl = document.getElementById("playerYearFilter");
             const searchEl = document.getElementById("playersSearchInput");
+            const resetBtn = document.getElementById("resetPlayersBtn");
+            const countEl = document.getElementById("playersVisibleCount");
 
             function filterPlayers() {
                 const pos = posEl ? posEl.value : "all";
                 const yr = yrEl ? yrEl.value : "";
                 const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+                let visible = 0;
 
                 document.querySelectorAll(".js-player-row").forEach(row => {
                     const matchPos = pos === "all" || row.dataset.pos === pos;
                     const matchYr = !yr || !row.dataset.year || row.dataset.year === yr;
                     const text = (row.dataset.search || row.textContent || "").toLowerCase();
                     const matchQ = !q || text.includes(q);
-                    row.classList.toggle("d-none", !(matchPos && matchYr && matchQ));
+                    const show = matchPos && matchYr && matchQ;
+                    row.classList.toggle("d-none", !show);
+                    if (show) visible += 1;
                 });
+
+                if (countEl) {
+                    countEl.textContent = `Showing ${visible} ${visible === 1 ? "player" : "players"}`;
+                }
             }
 
             if (posEl) posEl.addEventListener("change", filterPlayers);
             if (yrEl) yrEl.addEventListener("change", filterPlayers);
             if (searchEl) searchEl.addEventListener("input", filterPlayers);
+            if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                    if (posEl) posEl.value = "all";
+                    if (yrEl) yrEl.value = "2026";
+                    if (searchEl) searchEl.value = "";
+                    filterPlayers();
+                });
+            }
+
+            filterPlayers();
         });
     </script>
 </body>
