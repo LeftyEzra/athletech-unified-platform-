@@ -3,20 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Player Profile — AthleTech</title>
+    <title>J. Carter — AthleTech Basketball</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../static/css/athletech.css">
+    <style>
+        :root {
+            --at-accent: #e86a17;
+            --at-accent-soft: rgba(232, 106, 23, 0.12);
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        /* Remove mobile horizontal padding/gutters so elements stay full-width & readable */
+        @media (max-width: 767.98px) {
+            section,
+            .container,
+            .container-fluid,
+            .tab-content,
+            .tab-pane,
+            .card-body,
+            #glossary-section,
+            #glossary-section .glossary-card,
+            #careerRecordSection .card {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .row {
+                --bs-gutter-x: 0.5rem;
+            }
+
+            .at-box,
+            .card {
+                border-radius: 0 !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+            }
+        }
+
+        /* Hero with transparent player background image */
+        .at-player-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #111827 0%, #1f2937 60%, #2b180e 100%);
+            color: #ffffff;
+            border-bottom: 3px solid var(--at-accent);
+        }
+
+        .at-hero-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .at-player-hero > .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .at-player-avatar-lg {
+            width: 132px;
+            height: 132px;
+            border-radius: 12px;
+            object-fit: cover;
+            object-position: top;
+            border: 2px solid var(--at-accent);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .at-social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .at-social-links a:hover {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #ffffff;
+        }
+
+        .at-hero-stat {
+            background: rgba(17, 24, 39, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            padding: 10px 12px;
+            min-width: 78px;
+            flex: 1 1 0;
+        }
+
+        .at-hero-stat-val {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .at-hero-stat-lbl {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: var(--at-accent);
+        }
+
+        /* Sticky sub-navigation bar */
+        .player-nav-wrapper {
+            position: sticky;
+            top: 0;
+            z-index: 1020;
+            background: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 4px;
+        }
+
+        .player-nav-wrapper .nav-tabs {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 0;
+            flex: 1 1 auto;
+        }
+
+        .player-nav-wrapper .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .player-nav-wrapper .nav-link {
+            white-space: nowrap;
+            color: #374151;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            padding: 12px 14px;
+        }
+
+        .player-nav-wrapper .nav-link:hover {
+            color: var(--at-accent);
+        }
+
+        .player-nav-wrapper .nav-link.active {
+            color: var(--at-accent);
+            background: transparent;
+            border-bottom-color: var(--at-accent);
+        }
+
+        .button-nav {
+            border: 1px solid #dee2e6;
+            background: #ffffff;
+            color: #111827;
+            border-radius: 6px;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .button-nav:hover {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #ffffff;
+        }
+
+        /* Accent helpers */
+        .at-accent-bar {
+            background-color: var(--at-accent) !important;
+            color: #ffffff !important;
+        }
+
+        .at-accent-text {
+            color: var(--at-accent) !important;
+        }
+
+        .stat-box-rectangular {
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .at-pitch-wrap svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Sticky first column across all horizontal stat tables */
+        .at-table th.at-sticky-col,
+        .at-table td.at-sticky-col,
+        .player-stats-table th:first-child,
+        .player-stats-table td:first-child {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background-color: #ffffff;
+            box-shadow: 2px 0 6px rgba(14, 34, 53, 0.08);
+        }
+
+        .at-table thead th.at-sticky-col,
+        .player-stats-table thead th:first-child {
+            z-index: 3;
+            background-color: var(--at-accent);
+            color: #ffffff;
+        }
+
+        .player-stats-table {
+            width: 100%;
+            min-width: 980px;
+            font-size: 0.78rem;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .player-stats-table th,
+        .player-stats-table td {
+            padding: 8px 6px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .player-stats-table thead th {
+            background: #1f2937;
+            color: #ffffff;
+            font-size: 0.72rem;
+            letter-spacing: 0.03em;
+        }
+
+        .player-stats-table thead th.at-season-col {
+            background: var(--at-accent);
+            color: #ffffff;
+        }
+
+        /* Glossary */
+        #glossary-section .glossary-card {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        #glossary-section .glossary-table {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+
+        #glossary-section .glossary-table td {
+            padding: 5px 4px;
+            border-color: #f3f4f6;
+        }
+
+        #glossary-section .stat-abbr {
+            font-weight: 800;
+            width: 58px;
+            color: var(--at-accent);
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* Horizontal sliders for Merchandise & Other Players */
+        .game-slider-wrapper,
+        .player-slider-wrapper {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+            padding: 8px 0;
+        }
+
+        .game-slider-wrapper::-webkit-scrollbar,
+        .player-slider-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .game-scroll-row,
+        .player-scroll-grid {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 12px;
+        }
+
+        .merch-card-col {
+            flex: 0 0 88%;
+            max-width: 88%;
+        }
+
+        @media (min-width: 768px) {
+            .merch-card-col {
+                flex: 0 0 48%;
+                max-width: 48%;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .merch-card-col {
+                flex: 0 0 24%;
+                max-width: 24%;
+            }
+        }
+
+        .merch-card-inner {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .merch-img-fixed {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            object-position: top;
+        }
+
+
+        .player-stats-container {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-x pan-y;
+        }
+
+        .player-stats-table {
+            width: max-content;
+            min-width: 980px;
+            font-size: 0.78rem;
+            text-align: center;
+            margin-bottom: 0;
+        }
+
+        .player-card-col {
+            flex: 0 0 200px;
+        }
+
+        .player-card-content {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .player-img-fixed {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 6px;
+        }
+
+        .jersey-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--at-accent);
+            color: #ffffff;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .stat-badges {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin: 8px 0;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .badge-ppg {
+            background: var(--at-accent);
+            color: #ffffff;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .badge-rpg,
+        .badge-apg {
+            background: #f3f4f6;
+            color: #111827;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Career Records */
+        .career-records {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 992px) {
+            .career-records {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .career-records {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+        .record-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-top: 3px solid var(--at-accent);
+            border-radius: 8px;
+            padding: 16px;
+            color: #f9fafb;
+        }
+
+        .record-title {
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .record-details {
+            font-size: 0.85rem;
+            color: #d1d5db;
+        }
+
+        .at-nav-btn {
+            background: var(--at-accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .at-nav-btn:hover {
+            opacity: 0.9;
+        }
+    </style>
 </head>
-<body>
-    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2" style="position: sticky; top: 0; z-index: 1030;">
+<body class="theme-basketball">
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
         <div class="container-fluid px-2 px-lg-4">
             <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="basketball.html">
                 <span class="at-logo-emblem">A</span>
                 <div class="lh-1">
                     <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">HUB</span></div>
-                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">PLAYER PROFILE &amp; GAME LOG</div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block">BASKETBALL PLAYER PROFILE</div>
                 </div>
             </a>
             <button class="navbar-toggler border-0 p-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
@@ -25,121 +489,1141 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto fw-semibold small gap-lg-3 mt-2 mt-lg-0">
                     <li class="nav-item"><a class="nav-link" href="basketball.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="standings.html">Standings</a></li>
-                    <li class="nav-item"><a class="nav-link" href="team-page.html">Teams</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="player-page.html">Players</a></li>
-                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-standings.html">Standings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-teams.html">Teams</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="basketball-players.html">Players</a></li>
+                    <li class="nav-item"><a class="nav-link" href="basketball-news.html">News</a></li>
                 </ul>
             </div>
         </div>
     </header>
 
-    <main class="container-fluid px-0 px-lg-4 py-3">
-        <!-- Player Identity Header -->
-        <section class="at-score-banner mb-3">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="at-player-avatar">JC</div>
+    <!-- Player Details Header with Transparent Player Image Background & Social Links -->
+    <section class="at-player-hero py-3 py-md-4">
+        <img src="../static/img/IMG_0934.PNG" alt="" class="at-hero-bg-img" aria-hidden="true">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-2 mb-md-3">
+                <ol class="breadcrumb mb-0 small">
+                    <li class="breadcrumb-item"><a href="basketball.html" class="text-white-50 text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="basketball-players.html" class="text-white-50 text-decoration-none">Players</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">J. Carter</li>
+                </ol>
+            </nav>
+
+            <div class="row align-items-center g-3 g-md-4">
+                <div class="col-12 col-md-5 text-center text-md-start d-flex flex-column flex-sm-row align-items-center gap-3">
+                    <img src="../static/img/IMG_0934.PNG" alt="J. Carter" class="at-player-avatar-lg">
                     <div>
-                        <div class="x-small text-at-accent fw-bold text-uppercase">#7 &bull; Guard &bull; 2026 Season</div>
-                        <h1 class="font-oswald fs-3 fw-bold mb-1">J. CARTER</h1>
-                        <div class="small text-white-50">
-                            Team: <a href="team-page.html" class="text-white fw-semibold text-decoration-none">Titan Hoops</a> &bull; 6'4" &bull; 24 yrs
+                        <div class="small text-uppercase fw-bold at-accent-text">Titan Hoops &bull; #3</div>
+                        <h1 class="font-oswald fw-bold text-white mb-1">J. Carter</h1>
+                        <div class="small text-white-50 mb-2">Guard (G)</div>
+                        <div class="d-flex justify-content-center justify-content-sm-start gap-2 at-social-links">
+                            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="https://x.com" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+                            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                         </div>
                     </div>
                 </div>
-                <span class="badge bg-warning text-dark fw-bold px-3 py-2">Scoring Leader</span>
-            </div>
-        </section>
 
-        <!-- Season Averages -->
-        <section class="row g-2 mb-3">
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value text-at-accent">22.4</div>
-                    <div class="at-stat-label">PPG</div>
+                <div class="col-12 col-md-7">
+                    <div class="d-flex flex-nowrap justify-content-between justify-content-md-end gap-2 gap-sm-3">
+                        <div class="at-hero-stat text-center">
+                            <div class="at-hero-stat-val">22.8</div>
+                            <div class="at-hero-stat-lbl">PPG</div>
+                        </div>
+                        <div class="at-hero-stat text-center">
+                            <div class="at-hero-stat-val">5.4</div>
+                            <div class="at-hero-stat-lbl">RPG</div>
+                        </div>
+                        <div class="at-hero-stat text-center">
+                            <div class="at-hero-stat-val">6.2</div>
+                            <div class="at-hero-stat-lbl">APG</div>
+                        </div>
+                        <div class="at-hero-stat text-center">
+                            <div class="at-hero-stat-val">12</div>
+                            <div class="at-hero-stat-lbl">GP</div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value">4.8</div>
-                    <div class="at-stat-label">RPG</div>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value">6.1</div>
-                    <div class="at-stat-label">APG</div>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value">1.7</div>
-                    <div class="at-stat-label">SPG</div>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value">46.8%</div>
-                    <div class="at-stat-label">FG%</div>
-                </div>
-            </div>
-            <div class="col-6 col-sm-4 col-md-2">
-                <div class="at-stat-tile">
-                    <div class="at-stat-value">38.2%</div>
-                    <div class="at-stat-label">3P%</div>
-                </div>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Game-by-Game Log -->
-        <section class="at-box">
-            <div class="at-box-header">
-                <h2 class="at-box-title"><i class="bi bi-table text-at-accent me-2"></i>2026 GAME LOG</h2>
+    <!-- Main Tabbed Profile Section -->
+    <section class="py-2 py-md-4">
+        <div class="container">
+            <div class="at-box">
+                <div class="player-nav-wrapper" id="playerTabNav">
+                    <button type="button" class="button-nav" data-nav-prev aria-label="Scroll tabs left">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" href="#tabs-1-1" data-bs-toggle="tab" role="tab" aria-selected="true">Overview</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" href="#tabs-1-2" data-bs-toggle="tab" role="tab" aria-selected="false">Career Stats</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" href="#tabs-1-3" data-bs-toggle="tab" role="tab" aria-selected="false">Game Log</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" href="#tabs-1-4" data-bs-toggle="tab" role="tab" aria-selected="false">Splits</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" href="#tabs-1-5" data-bs-toggle="tab" role="tab" aria-selected="false">Biography</a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" href="#tabs-1-6" data-bs-toggle="tab" role="tab" aria-selected="false">Analytics</a>
+                        </li>
+                    </ul>
+                    <button type="button" class="button-nav" data-nav-next aria-label="Scroll tabs right">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+
+                <div class="tab-content p-md-4">
+                    <!-- Tab 1: Overview -->
+                    <div class="tab-pane fade show active" id="tabs-1-1" role="tabpanel">
+                        <div class="row g-2 g-md-4">
+                            <div class="col-lg-8">
+                                <div class="at-box-header rounded-top mb-2 mb-md-3">
+                                    <h2 class="at-box-title mb-0"><i class="bi bi-activity text-at-accent me-2"></i>RECENT PERFORMANCES</h2>
+                                </div>
+
+                                <!-- Last Game Card -->
+                                <div class="card border shadow-sm mb-3 mb-md-4 overflow-hidden">
+                                    <div class="d-flex justify-content-between align-items-center px-3 py-2 at-accent-bar">
+                                        <span class="fw-bold small text-uppercase">Last Game</span>
+                                        <a href="#tabs-1-4" class="small fw-bold text-white text-decoration-none js-jump-tab">Full Splits</a>
+                                    </div>
+
+                                    <div class="px-2 px-sm-3 py-3 border-bottom bg-white d-flex align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-2 min-w-0 flex-fill">
+                                            <div class="text-end min-w-0 flex-fill">
+                                                <div class="fw-bold text-truncate">Titan Hoops</div>
+                                                <small class="text-muted">9-3</small>
+                                            </div>
+                                            <img src="../static/img/IMG_0934.PNG" alt="Titan Hoops" style="width: 32px; height: 32px; object-fit: cover; border-radius: 6px;">
+                                        </div>
+
+                                        <div class="px-2 text-center flex-shrink-0">
+                                            <span class="font-oswald fs-4 fw-bold mx-1">88</span>
+                                            <span class="text-muted small text-uppercase">Final</span>
+                                            <span class="font-oswald fs-4 fw-bold mx-1">81</span>
+                                        </div>
+
+                                        <div class="d-flex align-items-center gap-2 min-w-0 flex-fill">
+                                            <img src="../static/img/IMG_0934.PNG" alt="Crest BC" style="width: 32px; height: 32px; object-fit: cover; border-radius: 6px;">
+                                            <div class="text-start min-w-0 flex-fill">
+                                                <div class="fw-bold text-truncate">Crest BC</div>
+                                                <small class="text-muted">7-5</small>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-2 bg-white stat-performance-section">
+                                        <div class="row g-2 text-center flex-nowrap">
+                                            <div class="col">
+                                                <div class="stat-box-rectangular border">
+                                                    <div class="at-accent-bar py-1 small fw-bold" style="font-size: 0.7rem;">PTS</div>
+                                                    <div class="py-2 fs-4 fw-bold at-accent-text">26</div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="stat-box-rectangular border">
+                                                    <div class="at-accent-bar py-1 small fw-bold" style="font-size: 0.7rem;">REB</div>
+                                                    <div class="py-2 fs-4 fw-bold at-accent-text">7</div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="stat-box-rectangular border">
+                                                    <div class="at-accent-bar py-1 small fw-bold" style="font-size: 0.7rem;">AST</div>
+                                                    <div class="py-2 fs-4 fw-bold at-accent-text">8</div>
+                                                </div>
+                                            </div>
+                                            <div class="col">
+                                                <div class="stat-box-rectangular border">
+                                                    <div class="at-accent-bar py-1 small fw-bold" style="font-size: 0.7rem;">EFF</div>
+                                                    <div class="py-2 fs-4 fw-bold at-accent-text">31</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="at-scroll-x border-top">
+                                        <table class="table table-sm mb-0 text-center at-table" style="font-size: 0.78rem;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="at-sticky-col text-start ps-3">SPLITS</th>
+                                                    <th>MIN</th>
+                                                    <th>PTS</th>
+                                                    <th>REB</th>
+                                                    <th>AST</th>
+                                                    <th>FG%</th>
+                                                    <th>3P%</th>
+                                                    <th>FT%</th>
+                                                    <th>BLK</th>
+                                                    <th>STL</th>
+                                                    <th>TOV</th>
+                                                    <th>DEF</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-bold">This Game</td>
+                                                    <td>34</td>
+                                                    <td>26</td>
+                                                    <td>7</td>
+                                                    <td>8</td>
+                                                    <td>52.9%</td>
+                                                    <td>42.9%</td>
+                                                    <td>85.7%</td>
+                                                    <td>1</td>
+                                                    <td>2</td>
+                                                    <td>3</td>
+                                                    <td>6</td>
+                                                </tr>
+                                                <tr class="table-light text-muted">
+                                                    <td class="at-sticky-col text-start ps-3">L5 Average</td>
+                                                    <td>32.4</td>
+                                                    <td>23.6</td>
+                                                    <td>5.8</td>
+                                                    <td>6.8</td>
+                                                    <td>48.4%</td>
+                                                    <td>39.1%</td>
+                                                    <td>83.3%</td>
+                                                    <td>0.6</td>
+                                                    <td>1.8</td>
+                                                    <td>2.6</td>
+                                                    <td>5.4</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Last 5 Games Table -->
+                                <div class="card border shadow-sm mb-3 mb-md-4 overflow-hidden">
+                                    <div class="at-scroll-x">
+                                        <table class="table table-hover table-sm mb-0 text-center at-table" style="font-size: 0.78rem;">
+                                            <thead>
+                                                <tr>
+                                                    <th class="at-sticky-col text-start ps-3">Date</th>
+                                                    <th>Hm/Aw</th>
+                                                    <th>Opp</th>
+                                                    <th>W/L</th>
+                                                    <th>Score</th>
+                                                    <th>MIN</th>
+                                                    <th>PTS</th>
+                                                    <th>REB</th>
+                                                    <th>AST</th>
+                                                    <th>FG%</th>
+                                                    <th>3P%</th>
+                                                    <th>FT%</th>
+                                                    <th>STL</th>
+                                                    <th>TOV</th>
+                                                    <th>BLK</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-semibold">Dec 12, 2026</td>
+                                                    <td>H</td>
+                                                    <td>CRC</td>
+                                                    <td><span class="fw-bold text-success">W</span></td>
+                                                    <td>88-81</td>
+                                                    <td>34</td>
+                                                    <td class="fw-bold at-accent-text">26</td>
+                                                    <td>7</td>
+                                                    <td>8</td>
+                                                    <td>52.9%</td>
+                                                    <td>42.9%</td>
+                                                    <td>85.7%</td>
+                                                    <td>2</td>
+                                                    <td>3</td>
+                                                    <td>1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-semibold">Dec 08, 2026</td>
+                                                    <td>A</td>
+                                                    <td>NSF</td>
+                                                    <td><span class="fw-bold text-success">W</span></td>
+                                                    <td>92-85</td>
+                                                    <td>33</td>
+                                                    <td class="fw-bold at-accent-text">24</td>
+                                                    <td>5</td>
+                                                    <td>7</td>
+                                                    <td>50.0%</td>
+                                                    <td>40.0%</td>
+                                                    <td>80.0%</td>
+                                                    <td>2</td>
+                                                    <td>2</td>
+                                                    <td>0</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-semibold">Dec 04, 2026</td>
+                                                    <td>H</td>
+                                                    <td>LGR</td>
+                                                    <td><span class="fw-bold text-danger">L</span></td>
+                                                    <td>76-79</td>
+                                                    <td>35</td>
+                                                    <td class="fw-bold at-accent-text">21</td>
+                                                    <td>6</td>
+                                                    <td>5</td>
+                                                    <td>43.8%</td>
+                                                    <td>33.3%</td>
+                                                    <td>75.0%</td>
+                                                    <td>1</td>
+                                                    <td>4</td>
+                                                    <td>1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-semibold">Nov 29, 2026</td>
+                                                    <td>A</td>
+                                                    <td>EAG</td>
+                                                    <td><span class="fw-bold text-success">W</span></td>
+                                                    <td>84-77</td>
+                                                    <td>30</td>
+                                                    <td class="fw-bold at-accent-text">25</td>
+                                                    <td>4</td>
+                                                    <td>8</td>
+                                                    <td>53.3%</td>
+                                                    <td>50.0%</td>
+                                                    <td>90.0%</td>
+                                                    <td>3</td>
+                                                    <td>2</td>
+                                                    <td>1</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="at-sticky-col text-start ps-3 fw-semibold">Nov 24, 2026</td>
+                                                    <td>H</td>
+                                                    <td>PHX</td>
+                                                    <td><span class="fw-bold text-success">W</span></td>
+                                                    <td>90-78</td>
+                                                    <td>30</td>
+                                                    <td class="fw-bold at-accent-text">23</td>
+                                                    <td>7</td>
+                                                    <td>6</td>
+                                                    <td>42.0%</td>
+                                                    <td>29.6%</td>
+                                                    <td>85.8%</td>
+                                                    <td>1</td>
+                                                    <td>2</td>
+                                                    <td>0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="at-accent-bar text-center">
+                                        <a href="#tabs-1-6" class="text-white fw-bold text-decoration-none d-block py-2 small js-jump-tab">
+                                            View Shot &amp; Trend Charts
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Hardwood Half-Court Shooting Breakdown -->
+                                <div class="card border shadow-sm mb-3 mb-md-4 bg-white">
+                                    <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
+                                        <h6 class="fw-bold text-uppercase small mb-0">Shooting Efficiency Zones</h6>
+                                        <span class="badge at-accent-bar">Season Splits</span>
+                                    </div>
+                                    <div class="p-sm-3 d-flex align-items-center justify-content-center">
+                                        <div class="at-pitch-wrap w-100">
+                                            <svg viewBox="0 0 500 450" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Inter', sans-serif;">
+                                                <defs>
+                                                    <filter id="pillShadow" x="-15%" y="-15%" width="130%" height="135%">
+                                                        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#081420" flood-opacity="0.24" />
+                                                    </filter>
+                                                    <linearGradient id="hardwoodGrad" x1="0" y1="0" x2="1" y2="1">
+                                                        <stop offset="0%" stop-color="#f5e6cc" />
+                                                        <stop offset="50%" stop-color="#edd5ad" />
+                                                        <stop offset="100%" stop-color="#e3c492" />
+                                                    </linearGradient>
+                                                    <linearGradient id="paintGrad" x1="0" y1="0" x2="0" y2="1">
+                                                        <stop offset="0%" stop-color="#e86a17" stop-opacity="0.32" />
+                                                        <stop offset="100%" stop-color="#e86a17" stop-opacity="0.14" />
+                                                    </linearGradient>
+                                                    <pattern id="woodPlanks" width="500" height="18" patternUnits="userSpaceOnUse">
+                                                        <line x1="0" y1="18" x2="500" y2="18" stroke="#c8a46d" stroke-width="0.6" stroke-opacity="0.45" />
+                                                    </pattern>
+                                                </defs>
+
+                                                <rect x="0" y="0" width="500" height="450" rx="4" fill="url(#hardwoodGrad)" />
+                                                <rect x="0" y="0" width="500" height="450" rx="4" fill="url(#woodPlanks)" />
+
+                                                <path d="M 60 20 L 60 120 A 190 190 0 0 0 440 120 L 440 20 L 470 20 L 470 430 L 30 430 L 30 20 Z"
+                                                      fill="#0e2235" fill-opacity="0.045" />
+                                                <rect x="175" y="20" width="150" height="190" fill="url(#paintGrad)" />
+
+                                                <g stroke="#0e2235" stroke-width="2" fill="none">
+                                                    <line x1="30" y1="20" x2="470" y2="20" />
+                                                    <line x1="30" y1="20" x2="30" y2="430" />
+                                                    <line x1="470" y1="20" x2="470" y2="430" />
+
+                                                    <line x1="60" y1="20" x2="60" y2="120" />
+                                                    <line x1="440" y1="20" x2="440" y2="120" />
+                                                    <path d="M 60 120 A 190 190 0 0 0 440 120" stroke-linecap="round" />
+
+                                                    <rect x="175" y="20" width="150" height="190" />
+                                                    <path d="M 175 210 A 75 75 0 0 0 325 210" stroke-dasharray="6 4" />
+                                                    <path d="M 218 63 A 32 32 0 0 0 282 63" stroke="#0e2235" stroke-width="1.4" stroke-dasharray="3 3" />
+
+                                                    <path d="M 237 64 L 241 82 M 245 64 L 247 82 M 255 64 L 253 82 M 263 64 L 259 82" stroke="#64748b" stroke-width="1" />
+                                                    <line x1="208" y1="47" x2="292" y2="47" stroke="#0e2235" stroke-width="4" stroke-linecap="round" />
+                                                    <circle cx="250" cy="63" r="13" stroke="#e86a17" stroke-width="2.5" />
+                                                </g>
+
+                                                <g transform="translate(182, 92)" filter="url(#pillShadow)">
+                                                    <rect width="136" height="30" rx="15" fill="#0e2235" stroke="#34d399" stroke-width="1.5" />
+                                                    <rect x="4" y="4" width="64" height="22" rx="11" fill="#34d399" />
+                                                    <text x="36" y="18" text-anchor="middle" fill="#0e2235" font-size="8.5" font-weight="800" letter-spacing="0.04em">FG% 🏀</text>
+                                                    <text x="103" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">47.8%</text>
+                                                </g>
+
+                                                <g transform="translate(184, 222)" filter="url(#pillShadow)">
+                                                    <rect width="132" height="30" rx="15" fill="#ffffff" stroke="#0e2235" stroke-width="1.5" />
+                                                    <rect x="4" y="4" width="60" height="22" rx="11" fill="#0e2235" />
+                                                    <text x="34" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">FT% 🏀</text>
+                                                    <text x="99" y="20" text-anchor="middle" fill="#0e2235" font-size="13.5" font-weight="900">78.5%</text>
+                                                </g>
+
+                                                <g transform="translate(334, 290)" filter="url(#pillShadow)">
+                                                    <line x1="12" y1="15" x2="-34" y2="-16" stroke="#e86a17" stroke-width="1.8" stroke-dasharray="3 2" />
+                                                    <circle cx="-34" cy="-16" r="4" fill="#e86a17" />
+                                                    <rect width="132" height="30" rx="15" fill="#0e2235" stroke="#e86a17" stroke-width="1.5" />
+                                                    <rect x="4" y="4" width="60" height="22" rx="11" fill="#e86a17" />
+                                                    <text x="34" y="18" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="800" letter-spacing="0.04em">3PT% 🏀</text>
+                                                    <text x="99" y="20" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">36.4%</text>
+                                                </g>
+
+                                                <g transform="translate(30, 396)" filter="url(#pillShadow)">
+                                                    <rect width="440" height="32" rx="5" fill="#0e2235" />
+                                                    <text x="220" y="21" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700" letter-spacing="0.05em">
+                                                        REGULAR SEASON SHOOTING PERFORMANCE
+                                                    </text>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Sidebar: Latest Highlights -->
+                            <div class="col-lg-4">
+                                <div class="at-box-header rounded-top mb-2 mb-md-3">
+                                    <h2 class="at-box-title mb-0"><i class="bi bi-play-btn-fill text-at-accent me-2"></i>LATEST HIGHLIGHTS</h2>
+                                </div>
+                                <div class="sticky-top" style="top: 56px; z-index: 10;">
+                                    <div class="card mb-2 mb-md-3 border shadow-sm overflow-hidden">
+                                        <img src="../static/img/IMG_0934.PNG" alt="Season Top Plays" style="width: 100%; height: 180px; object-fit: cover; object-position: top;">
+                                        <div class="p-2 bg-white">
+                                            <p class="small fw-bold mb-0">26 PTS &amp; 8 AST vs Crest BC</p>
+                                            <span class="x-small text-muted">02:45 &bull; Dec 12, 2026</span>
+                                        </div>
+                                    </div>
+                                    <div class="card mb-2 mb-md-3 border shadow-sm overflow-hidden">
+                                        <img src="../static/img/IMG_0934.PNG" alt="Fourth Quarter Run" style="width: 100%; height: 180px; object-fit: cover; object-position: top;">
+                                        <div class="p-2 bg-white">
+                                            <p class="small fw-bold mb-0">Perimeter Scoring &amp; Pick-and-Roll Reads</p>
+                                            <span class="x-small text-muted">04:12 &bull; Dec 08, 2026</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Career Stats -->
+                    <div class="tab-pane fade" id="tabs-1-2" role="tabpanel">
+                        <div class="stats-wrapper mb-4">
+                            <h3 class="h6 fw-bold text-uppercase mb-2 px-2 px-md-0">J. Carter &mdash; Regular Season Stats</h3>
+                            <div class="player-stats-container">
+                                <table class="table table-hover player-stats-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="at-season-col">SEASON</th>
+                                            <th>TEAM</th>
+                                            <th>LEAGUE</th>
+                                            <th>GP</th>
+                                            <th>MIN</th>
+                                            <th>PTS</th>
+                                            <th>REB</th>
+                                            <th>AST</th>
+                                            <th>FGM</th>
+                                            <th>FGA</th>
+                                            <th>FG%</th>
+                                            <th>3PM</th>
+                                            <th>3PA</th>
+                                            <th>3P%</th>
+                                            <th>FTM</th>
+                                            <th>FTA</th>
+                                            <th>FT%</th>
+                                            <th>OREB</th>
+                                            <th>DREB</th>
+                                            <th>STL</th>
+                                            <th>TOV</th>
+                                            <th>BLK</th>
+                                            <th>PF</th>
+                                            <th>+/-</th>
+                                            <th>EFF</th>
+                                            <th class="at-season-col">DEF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2026</td>
+                                            <td>Titan Hoops</td>
+                                            <td>Premier League</td>
+                                            <td>12</td>
+                                            <td>32.6</td>
+                                            <td class="fw-bold">22.8</td>
+                                            <td>5.4</td>
+                                            <td>6.2</td>
+                                            <td>8.1</td>
+                                            <td>16.7</td>
+                                            <td>48.6%</td>
+                                            <td>2.8</td>
+                                            <td>7.3</td>
+                                            <td>38.4%</td>
+                                            <td>3.8</td>
+                                            <td>4.5</td>
+                                            <td>84.2%</td>
+                                            <td>1.1</td>
+                                            <td>4.3</td>
+                                            <td>1.7</td>
+                                            <td>2.5</td>
+                                            <td>0.6</td>
+                                            <td>2.1</td>
+                                            <td>+6.4</td>
+                                            <td>25.4</td>
+                                            <td>5.2</td>
+                                        </tr>
+                                        <tr>
+                                            <td>2025</td>
+                                            <td>Titan Hoops</td>
+                                            <td>Premier League</td>
+                                            <td>22</td>
+                                            <td>31.2</td>
+                                            <td class="fw-bold">20.1</td>
+                                            <td>4.9</td>
+                                            <td>5.5</td>
+                                            <td>7.2</td>
+                                            <td>15.6</td>
+                                            <td>46.2%</td>
+                                            <td>2.4</td>
+                                            <td>6.8</td>
+                                            <td>35.3%</td>
+                                            <td>3.3</td>
+                                            <td>4.0</td>
+                                            <td>82.5%</td>
+                                            <td>0.9</td>
+                                            <td>4.0</td>
+                                            <td>1.5</td>
+                                            <td>2.7</td>
+                                            <td>0.5</td>
+                                            <td>2.3</td>
+                                            <td>+4.1</td>
+                                            <td>21.8</td>
+                                            <td>4.8</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="stats-wrapper mb-4">
+                            <h3 class="h6 fw-bold text-uppercase mb-2 px-2 px-md-0">J. Carter &mdash; Playoff Stats</h3>
+                            <div class="player-stats-container">
+                                <table class="table table-hover player-stats-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="at-season-col">SEASON</th>
+                                            <th>TEAM</th>
+                                            <th>LEAGUE</th>
+                                            <th>GP</th>
+                                            <th>MIN</th>
+                                            <th>PTS</th>
+                                            <th>REB</th>
+                                            <th>AST</th>
+                                            <th>FGM</th>
+                                            <th>FGA</th>
+                                            <th>FG%</th>
+                                            <th>3PM</th>
+                                            <th>3PA</th>
+                                            <th>3P%</th>
+                                            <th>FTM</th>
+                                            <th>FTA</th>
+                                            <th>FT%</th>
+                                            <th>OREB</th>
+                                            <th>DREB</th>
+                                            <th>STL</th>
+                                            <th>TOV</th>
+                                            <th>BLK</th>
+                                            <th>PF</th>
+                                            <th>+/-</th>
+                                            <th>EFF</th>
+                                            <th class="at-season-col">DEF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2025</td>
+                                            <td>Titan Hoops</td>
+                                            <td>Playoffs</td>
+                                            <td>6</td>
+                                            <td>35.0</td>
+                                            <td class="fw-bold">24.3</td>
+                                            <td>6.0</td>
+                                            <td>6.7</td>
+                                            <td>8.5</td>
+                                            <td>17.5</td>
+                                            <td>48.6%</td>
+                                            <td>3.0</td>
+                                            <td>7.8</td>
+                                            <td>38.5%</td>
+                                            <td>4.3</td>
+                                            <td>5.0</td>
+                                            <td>86.0%</td>
+                                            <td>1.2</td>
+                                            <td>4.8</td>
+                                            <td>1.8</td>
+                                            <td>2.3</td>
+                                            <td>0.7</td>
+                                            <td>2.2</td>
+                                            <td>+5.8</td>
+                                            <td>27.1</td>
+                                            <td>5.5</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="stats-wrapper">
+                            <h3 class="h6 fw-bold text-uppercase mb-2 px-2 px-md-0">J. Carter &mdash; International Stats</h3>
+                            <div class="player-stats-container">
+                                <table class="table table-hover player-stats-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="at-season-col">SEASON</th>
+                                            <th>TEAM</th>
+                                            <th>LEAGUE</th>
+                                            <th>GP</th>
+                                            <th>MIN</th>
+                                            <th>PTS</th>
+                                            <th>REB</th>
+                                            <th>AST</th>
+                                            <th>FGM</th>
+                                            <th>FGA</th>
+                                            <th>FG%</th>
+                                            <th>3PM</th>
+                                            <th>3PA</th>
+                                            <th>3P%</th>
+                                            <th>FTM</th>
+                                            <th>FTA</th>
+                                            <th>FT%</th>
+                                            <th>OREB</th>
+                                            <th>DREB</th>
+                                            <th>STL</th>
+                                            <th>TOV</th>
+                                            <th>BLK</th>
+                                            <th>PF</th>
+                                            <th>+/-</th>
+                                            <th>EFF</th>
+                                            <th class="at-season-col">DEF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>2026</td>
+                                            <td>National Select</td>
+                                            <td>Continental Cup</td>
+                                            <td>5</td>
+                                            <td>28.4</td>
+                                            <td class="fw-bold">18.6</td>
+                                            <td>4.4</td>
+                                            <td>5.2</td>
+                                            <td>6.4</td>
+                                            <td>14.0</td>
+                                            <td>45.7%</td>
+                                            <td>2.2</td>
+                                            <td>6.0</td>
+                                            <td>36.7%</td>
+                                            <td>3.6</td>
+                                            <td>4.2</td>
+                                            <td>85.7%</td>
+                                            <td>0.8</td>
+                                            <td>3.6</td>
+                                            <td>1.4</td>
+                                            <td>2.0</td>
+                                            <td>0.4</td>
+                                            <td>1.8</td>
+                                            <td>+7.2</td>
+                                            <td>20.6</td>
+                                            <td>5.0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Game Log -->
+                    <div class="tab-pane fade" id="tabs-1-3" role="tabpanel">
+                        <div class="at-scroll-x">
+                            <table class="table table-hover table-striped table-sm mb-0 text-center at-table" style="font-size: 0.78rem;">
+                                <thead>
+                                    <tr>
+                                        <th class="at-sticky-col text-start ps-3">DATE</th>
+                                        <th>TIME</th>
+                                        <th class="text-start">GAME</th>
+                                        <th>RESULT</th>
+                                        <th>MIN</th>
+                                        <th>PTS</th>
+                                        <th>REB</th>
+                                        <th>AST</th>
+                                        <th>FGM</th>
+                                        <th>FGA</th>
+                                        <th>FG%</th>
+                                        <th>3PM</th>
+                                        <th>3PA</th>
+                                        <th>3P%</th>
+                                        <th>FTM</th>
+                                        <th>FTA</th>
+                                        <th>FT%</th>
+                                        <th>OREB</th>
+                                        <th>DREB</th>
+                                        <th>STL</th>
+                                        <th>TOV</th>
+                                        <th>BLK</th>
+                                        <th>PF</th>
+                                        <th>+/-</th>
+                                        <th>EFF</th>
+                                        <th>DEF</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="at-sticky-col text-start ps-3 fw-semibold">Dec 12, 2026</td>
+                                        <td>19:00</td>
+                                        <td class="text-start">vs Crest BC</td>
+                                        <td><span class="fw-bold text-success">W</span> 88-81</td>
+                                        <td>34</td>
+                                        <td class="fw-bold at-accent-text">26</td>
+                                        <td>7</td>
+                                        <td>8</td>
+                                        <td>9</td>
+                                        <td>17</td>
+                                        <td>52.9%</td>
+                                        <td>3</td>
+                                        <td>7</td>
+                                        <td>42.9%</td>
+                                        <td>5</td>
+                                        <td>6</td>
+                                        <td>83.3%</td>
+                                        <td>2</td>
+                                        <td>5</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td>+9</td>
+                                        <td>31</td>
+                                        <td>6</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="at-sticky-col text-start ps-3 fw-semibold">Dec 08, 2026</td>
+                                        <td>17:30</td>
+                                        <td class="text-start">@ Northside Falcons</td>
+                                        <td><span class="fw-bold text-success">W</span> 92-85</td>
+                                        <td>33</td>
+                                        <td class="fw-bold at-accent-text">24</td>
+                                        <td>5</td>
+                                        <td>7</td>
+                                        <td>9</td>
+                                        <td>18</td>
+                                        <td>50.0%</td>
+                                        <td>2</td>
+                                        <td>5</td>
+                                        <td>40.0%</td>
+                                        <td>4</td>
+                                        <td>5</td>
+                                        <td>80.0%</td>
+                                        <td>1</td>
+                                        <td>4</td>
+                                        <td>2</td>
+                                        <td>2</td>
+                                        <td>0</td>
+                                        <td>2</td>
+                                        <td>+7</td>
+                                        <td>25</td>
+                                        <td>5</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 4: Splits -->
+                    <div class="tab-pane fade" id="tabs-1-4" role="tabpanel">
+                        <div class="px-2 px-md-0">
+                            <h3 class="h5 fw-bold mb-1">Player Splits</h3>
+                            <p class="text-muted small mb-3">Performance breakdown across contexts and game situations.</p>
+                        </div>
+                        <div class="at-scroll-x">
+                            <table class="table table-striped table-bordered table-sm mb-0 at-table">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th class="at-sticky-col text-start">Split</th>
+                                        <th>PTS</th>
+                                        <th>AST</th>
+                                        <th>REB</th>
+                                        <th>BLK</th>
+                                        <th>STL</th>
+                                        <th>FG%</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-secondary"><td colspan="7" class="text-start fw-bold">Home vs Away</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Home Games</td><td>22.1</td><td>4.2</td><td>6.5</td><td>1.0</td><td>1.3</td><td>48.2%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Away Games</td><td>19.8</td><td>3.8</td><td>5.9</td><td>0.8</td><td>1.1</td><td>44.5%</td></tr>
+
+                                    <tr class="table-secondary"><td colspan="7" class="text-start fw-bold">Monthly Split</td></tr>
+                                    <tr><td class="at-sticky-col text-start">January</td><td>18.4</td><td>3.5</td><td>6.0</td><td>0.9</td><td>1.0</td><td>45.0%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">February</td><td>21.7</td><td>4.0</td><td>6.3</td><td>1.1</td><td>1.2</td><td>47.2%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">March</td><td>24.3</td><td>4.5</td><td>6.8</td><td>1.2</td><td>1.3</td><td>48.5%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">April</td><td>20.9</td><td>3.9</td><td>6.1</td><td>1.0</td><td>1.1</td><td>46.0%</td></tr>
+
+                                    <tr class="table-secondary"><td colspan="7" class="text-start fw-bold">Streaks</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Win Streaks</td><td>25.1</td><td>5.0</td><td>7.2</td><td>1.3</td><td>1.5</td><td>49.5%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Loss Streaks</td><td>18.7</td><td>3.2</td><td>5.4</td><td>0.7</td><td>0.9</td><td>43.8%</td></tr>
+
+                                    <tr class="table-secondary"><td colspan="7" class="text-start fw-bold">Quarter-by-Quarter</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Quarter 1</td><td>5.2</td><td>1.0</td><td>1.5</td><td>0.3</td><td>0.4</td><td>47.0%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Quarter 2</td><td>4.8</td><td>0.9</td><td>1.4</td><td>0.2</td><td>0.3</td><td>45.5%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Quarter 3</td><td>6.1</td><td>1.2</td><td>1.6</td><td>0.4</td><td>0.5</td><td>48.3%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Quarter 4</td><td>5.9</td><td>1.1</td><td>1.7</td><td>0.3</td><td>0.4</td><td>46.8%</td></tr>
+
+                                    <tr class="table-secondary"><td colspan="7" class="text-start fw-bold">Half-by-Half</td></tr>
+                                    <tr><td class="at-sticky-col text-start">First Half</td><td>10.0</td><td>2.0</td><td>3.0</td><td>0.5</td><td>0.6</td><td>46.2%</td></tr>
+                                    <tr><td class="at-sticky-col text-start">Second Half</td><td>12.0</td><td>2.2</td><td>3.5</td><td>0.6</td><td>0.7</td><td>47.5%</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 5: Biography -->
+                    <div class="tab-pane fade" id="tabs-1-5" role="tabpanel">
+                        <div class="row g-2 g-md-4">
+                            <div class="col-lg-4">
+                                <div class="card border h-100">
+                                    <div class="card-header bg-white fw-bold text-uppercase small at-accent-text">Player Profile</div>
+                                    <ul class="list-group list-group-flush small">
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Position</span>
+                                            <span class="fw-bold">Guard (G)</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Height</span>
+                                            <span class="fw-bold">193 cm</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Weight</span>
+                                            <span class="fw-bold">88 kg</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Country</span>
+                                            <span class="fw-bold">Nigeria</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Draft Info</span>
+                                            <span class="fw-bold">2023 Round 1</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between px-3">
+                                            <span class="text-muted">Status</span>
+                                            <span class="fw-bold text-success">Active</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-8">
+                                <div class="card border h-100">
+                                    <div class="card-header bg-white fw-bold text-uppercase small">Biography</div>
+                                    <div class="p-3">
+                                        <p class="mb-2">J. Carter is a high-usage lead guard for Titan Hoops known for pace control, pull-up shooting off ball screens, and secondary playmaking in transition.</p>
+                                        <p class="mb-0 text-muted">Consistent two-way contributor across regular season, playoff, and continental competition.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 6: Analytics -->
+                    <div class="tab-pane fade" id="tabs-1-6" role="tabpanel">
+                        <div class="card border p-3 bg-white">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h3 class="h6 fw-bold text-uppercase mb-0">Points Trend (Last 5 Games)</h3>
+                                <span class="badge at-accent-bar">Game-by-Game</span>
+                            </div>
+                            <div class="d-flex align-items-end gap-3 pt-4 pb-2 px-2 border rounded bg-light" style="height: 200px;">
+                                <div class="flex-fill text-center">
+                                    <div class="fw-bold small mb-1">23</div>
+                                    <div class="mx-auto rounded-top at-accent-bar" style="width: 36px; height: 88px;"></div>
+                                    <div class="x-small text-muted mt-1">Nov 24</div>
+                                </div>
+                                <div class="flex-fill text-center">
+                                    <div class="fw-bold small mb-1">25</div>
+                                    <div class="mx-auto rounded-top at-accent-bar" style="width: 36px; height: 96px;"></div>
+                                    <div class="x-small text-muted mt-1">Nov 29</div>
+                                </div>
+                                <div class="flex-fill text-center">
+                                    <div class="fw-bold small mb-1">21</div>
+                                    <div class="mx-auto rounded-top at-accent-bar" style="width: 36px; height: 80px;"></div>
+                                    <div class="x-small text-muted mt-1">Dec 04</div>
+                                </div>
+                                <div class="flex-fill text-center">
+                                    <div class="fw-bold small mb-1">24</div>
+                                    <div class="mx-auto rounded-top at-accent-bar" style="width: 36px; height: 92px;"></div>
+                                    <div class="x-small text-muted mt-1">Dec 08</div>
+                                </div>
+                                <div class="flex-fill text-center">
+                                    <div class="fw-bold small mb-1">26</div>
+                                    <div class="mx-auto rounded-top at-accent-bar" style="width: 36px; height: 104px;"></div>
+                                    <div class="x-small text-muted mt-1">Dec 12</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Glossary Section -->
+                <div class="pt-3 pb-3 pb-md-4 px-md-4" id="glossary-section">
+                    <h3 class="h6 fw-bold text-uppercase mb-2 px-2 px-md-0">Glossary Terms</h3>
+                    <div class="glossary-card">
+                        <div class="row g-2">
+                            <div class="col-6 col-md-4">
+                                <table class="table glossary-table">
+                                    <tbody>
+                                        <tr><td class="stat-abbr">W/L</td><td>Win/Loss</td></tr>
+                                        <tr><td class="stat-abbr">MIN</td><td>Minutes Played</td></tr>
+                                        <tr><td class="stat-abbr">PTS</td><td>Points</td></tr>
+                                        <tr><td class="stat-abbr">AST</td><td>Assists</td></tr>
+                                        <tr><td class="stat-abbr">REB</td><td>Total Rebounds</td></tr>
+                                        <tr><td class="stat-abbr">OREB</td><td>Offensive Rebounds</td></tr>
+                                        <tr><td class="stat-abbr">DREB</td><td>Defensive Rebounds</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <table class="table glossary-table">
+                                    <tbody>
+                                        <tr><td class="stat-abbr">FGM/A</td><td>FG Made/Attempts</td></tr>
+                                        <tr><td class="stat-abbr">FG%</td><td>Field Goal %</td></tr>
+                                        <tr><td class="stat-abbr">3PM/A</td><td>3PT Made/Attempts</td></tr>
+                                        <tr><td class="stat-abbr">3P%</td><td>3 Point %</td></tr>
+                                        <tr><td class="stat-abbr">FTM/A</td><td>FT Made/Attempts</td></tr>
+                                        <tr><td class="stat-abbr">FT%</td><td>Free Throw %</td></tr>
+                                        <tr><td class="stat-abbr">EFF</td><td>Efficiency</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <table class="table glossary-table">
+                                    <tbody>
+                                        <tr><td class="stat-abbr">STL</td><td>Steals</td></tr>
+                                        <tr><td class="stat-abbr">BLK</td><td>Blocks</td></tr>
+                                        <tr><td class="stat-abbr">TOV</td><td>Turnovers</td></tr>
+                                        <tr><td class="stat-abbr">PF</td><td>Personal Fouls</td></tr>
+                                        <tr><td class="stat-abbr">+/-</td><td>Plus/Minus</td></tr>
+                                        <tr><td class="stat-abbr">DEF</td><td>Defense</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="at-scroll-x">
-                <table class="table table-hover align-middle mb-0 at-table">
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Matchup</th>
-                            <th>Result</th>
-                            <th>MIN</th>
-                            <th>PTS</th>
-                            <th>REB</th>
-                            <th>AST</th>
-                            <th>STL</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- {% for log in game_logs %} -->
-                        <tr>
-                            <td>Dec 03</td>
-                            <td><a href="game-details-page.html" class="fw-bold text-decoration-none text-dark">vs Crest BC</a></td>
-                            <td><span class="badge bg-success">W 84–79</span></td>
-                            <td>34</td>
-                            <td class="fw-bold text-at-accent">26</td>
-                            <td>5</td>
-                            <td>7</td>
-                            <td>2</td>
-                        </tr>
-                        <tr>
-                            <td>Nov 29</td>
-                            <td><a href="game-details-page.html" class="fw-bold text-decoration-none text-dark">@ Metro Hawks</a></td>
-                            <td><span class="badge bg-success">W 91–85</span></td>
-                            <td>36</td>
-                            <td class="fw-bold text-at-accent">21</td>
-                            <td>6</td>
-                            <td>5</td>
-                            <td>1</td>
-                        </tr>
-                        <!-- {% endfor %} -->
-                    </tbody>
-                </table>
+        </div>
+    </section>
+
+    
+
+    <!-- Other Players -->
+    <section id="other-players-section" class="py-2 py-md-4">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-2 mb-md-3 px-2 px-md-0">
+                <h2 class="h5 fw-bold text-uppercase mb-0">Other Players</h2>
+                <div class="d-flex gap-2">
+                    <button type="button" class="at-nav-btn" onclick="scrollPlayers(-320)" aria-label="Previous players">&#10094;</button>
+                    <button type="button" class="at-nav-btn" onclick="scrollPlayers(320)" aria-label="Next players">&#10095;</button>
+                </div>
             </div>
-        </section>
-    </main>
+
+            <div class="player-slider-wrapper" id="playersSlider">
+                <div class="player-scroll-grid">
+                    <div class="player-card-col">
+                        <div class="player-card-content">
+                            <span class="jersey-badge">#1</span>
+                            <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="player-img-fixed mb-2">
+                            <div class="fw-bold small text-truncate">D. Vance</div>
+                            <div class="stat-badges">
+                                <span class="badge-ppg">PPG 20.4</span>
+                                <span class="badge-rpg">RPG 4.6</span>
+                                <span class="badge-apg">APG 7.9</span>
+                            </div>
+                            <div class="small text-muted">Guard</div>
+                        </div>
+                    </div>
+                    <div class="player-card-col">
+                        <div class="player-card-content">
+                            <span class="jersey-badge">#14</span>
+                            <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="player-img-fixed mb-2">
+                            <div class="fw-bold small text-truncate">K. Brooks</div>
+                            <div class="stat-badges">
+                                <span class="badge-ppg">PPG 17.2</span>
+                                <span class="badge-rpg">RPG 11.4</span>
+                                <span class="badge-apg">APG 2.8</span>
+                            </div>
+                            <div class="small text-muted">Forward</div>
+                        </div>
+                    </div>
+                    <div class="player-card-col">
+                        <div class="player-card-content">
+                            <span class="jersey-badge">#32</span>
+                            <img src="../static/img/IMG_0934.PNG" alt="A. Mercer" class="player-img-fixed mb-2">
+                            <div class="fw-bold small text-truncate">A. Mercer</div>
+                            <div class="stat-badges">
+                                <span class="badge-ppg">PPG 14.6</span>
+                                <span class="badge-rpg">RPG 10.6</span>
+                                <span class="badge-apg">APG 1.9</span>
+                            </div>
+                            <div class="small text-muted">Center</div>
+                        </div>
+                    </div>
+                    <div class="player-card-col">
+                        <div class="player-card-content">
+                            <span class="jersey-badge">#21</span>
+                            <img src="../static/img/IMG_0934.PNG" alt="R. Sterling" class="player-img-fixed mb-2">
+                            <div class="fw-bold small text-truncate">R. Sterling</div>
+                            <div class="stat-badges">
+                                <span class="badge-ppg">PPG 18.1</span>
+                                <span class="badge-rpg">RPG 7.3</span>
+                                <span class="badge-apg">APG 3.4</span>
+                            </div>
+                            <div class="small text-muted">Forward</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Career Highlights & Records -->
+    <section id="careerRecordSection" class="py-2 py-md-4 mb-4">
+        <div class="container">
+            <div class="card bg-dark text-white border-0 p-md-4 rounded-3">
+                <h2 class="h5 fw-bold text-uppercase text-center mb-3 mb-md-4 pt-3 pt-md-0 at-accent-text">
+                    <i class="bi bi-trophy-fill me-2"></i>Career Highlights &amp; Records
+                </h2>
+
+                <div class="career-records px-2 px-md-0">
+                    <div class="record-card">
+                        <div class="record-title">J. Carter &mdash; Career Points High (41 PTS)</div>
+                        <div class="record-details">Recorded 41 points on 15-of-26 shooting with six three-pointers in a road win.</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-title">J. Carter &mdash; Career Rebounds High (12 REB)</div>
+                        <div class="record-details">Pulled down 12 rebounds including 3 offensive boards to secure a triple-double.</div>
+                    </div>
+                    <div class="record-card">
+                        <div class="record-title">J. Carter &mdash; Career Assists High (14 AST)</div>
+                        <div class="record-details">Dished out 14 assists with only 2 turnovers in a high-tempo home victory.</div>
+                    </div>
+                    <div class="record-card d-none js-extra-record">
+                        <div class="record-title">J. Carter &mdash; Career Steals High (5 STL)</div>
+                        <div class="record-details">Swiped 5 steals in passing lanes and triggered 10 transition points.</div>
+                    </div>
+                    <div class="record-card d-none js-extra-record">
+                        <div class="record-title">J. Carter &mdash; Career Blocks High (3 BLK)</div>
+                        <div class="record-details">Blocked 3 shots on closeouts and drives to the rim.</div>
+                    </div>
+                    <div class="record-card d-none js-extra-record">
+                        <div class="record-title">J. Carter &mdash; Career Efficiency High (46 EFF)</div>
+                        <div class="record-details">Posted a single-game efficiency rating of 46 across points, rebounds, assists, and steals.</div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 pb-3 pb-md-0">
+                    <button type="button" id="viewMoreBtn" class="at-nav-btn px-3 py-2">View more</button>
+                    <button type="button" id="viewLessBtn" class="btn btn-sm btn-outline-light d-none px-3 py-2">View less</button>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function scrollMerch(distance) {
+            const el = document.getElementById("merchSlider");
+            if (el) el.scrollBy({ left: distance, behavior: "smooth" });
+        }
+
+        function scrollPlayers(distance) {
+            const el = document.getElementById("playersSlider");
+            if (el) el.scrollBy({ left: distance, behavior: "smooth" });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const navWrapper = document.getElementById("playerTabNav");
+            if (navWrapper) {
+                const navTabs = navWrapper.querySelector(".nav-tabs");
+                const btnNext = navWrapper.querySelector("[data-nav-next]");
+                const btnPrev = navWrapper.querySelector("[data-nav-prev]");
+                if (btnNext && navTabs) {
+                    btnNext.addEventListener("click", () => navTabs.scrollBy({ left: 160, behavior: "smooth" }));
+                }
+                if (btnPrev && navTabs) {
+                    btnPrev.addEventListener("click", () => navTabs.scrollBy({ left: -160, behavior: "smooth" }));
+                }
+            }
+
+            document.querySelectorAll(".js-jump-tab").forEach(link => {
+                link.addEventListener("click", function (e) {
+                    const targetSelector = this.getAttribute("href");
+                    const trigger = document.querySelector(`.nav-tabs a[href="${targetSelector}"]`);
+                    if (trigger) {
+                        e.preventDefault();
+                        bootstrap.Tab.getOrCreateInstance(trigger).show();
+                        trigger.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+                    }
+                });
+            });
+
+            const extraCards = document.querySelectorAll(".js-extra-record");
+            const viewMoreBtn = document.getElementById("viewMoreBtn");
+            const viewLessBtn = document.getElementById("viewLessBtn");
+            const section = document.getElementById("careerRecordSection");
+
+            if (viewMoreBtn && viewLessBtn) {
+                viewMoreBtn.addEventListener("click", () => {
+                    extraCards.forEach(c => c.classList.remove("d-none"));
+                    viewMoreBtn.classList.add("d-none");
+                    viewLessBtn.classList.remove("d-none");
+                });
+
+                viewLessBtn.addEventListener("click", () => {
+                    extraCards.forEach(c => c.classList.add("d-none"));
+                    viewLessBtn.classList.add("d-none");
+                    viewMoreBtn.classList.remove("d-none");
+                    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+                });
+            }
+        });
+    </script>
 </body>
 </html>
