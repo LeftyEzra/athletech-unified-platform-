@@ -831,7 +831,7 @@
                                                 <td>
                                                     <span class="team-line">
                                                         <span class="team-code-badge">AA</span>
-                                                        <a href="#team-apex-athletic-fc" class="fw-bold text-decoration-none text-dark">Apex Athletic FC</a>
+                                                        <a href="football-team-page.html" class="fw-bold text-decoration-none text-dark">Apex Athletic FC</a>
                                                     </span>
                                                 </td>
                                                 <td><span class="badge bg-light text-dark border">East</span></td>
@@ -840,7 +840,7 @@
                                             </tr>
                                             <tr>
                                                 <td class="rank-col z-top">2</td>
-                                                <td><span class="team-line"><span class="team-code-badge">HR</span><a href="#team-apex-athletic-fc" class="fw-bold text-decoration-none text-dark">Harbor Rovers FC</a></span></td>
+                                                <td><span class="team-line"><span class="team-code-badge">HR</span><a href="football-team-page.html" class="fw-bold text-decoration-none text-dark">Harbor Rovers FC</a></span></td>
                                                 <td><span class="badge bg-light text-dark border">East</span></td>
                                                 <td class="text-center">16</td><td class="text-center fw-bold">10</td><td class="text-center">2</td>
                                                 <td class="text-center fw-bold text-at-accent">34</td><td class="text-center fw-bold text-at-green">+14</td>
@@ -1002,46 +1002,161 @@
 
             <!-- RIGHT 4 COLUMNS: LEADERS + AD -->
             <div class="col-xl-4">
-                
                 <section id="leadersSection" class="mb-4">
                     <div class="at-box">
                         <div class="at-box-header flex-column align-items-stretch">
                             <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
                                 <h5 class="at-box-title"><i class="bi bi-bar-chart-fill text-at-accent me-2"></i>TOP 5 LEADERS</h5>
-                                <button type="button" class="btn btn-sm btn-light fw-bold py-0" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#viewAllLeadersModal">All</button>
-                                <a href="football-stat-leaders.html" class="btn btn-sm fw-bold text-white flex-shrink-0" style="background: var(--at-accent);">All</a> 
+                                <a href="football-stat-leaders.html" class="btn btn-sm fw-bold text-white flex-shrink-0" style="background: var(--at-accent);">All</a>
                             </div>
-
+                
                             <ul class="nav leader-cat-tabs gap-1" id="fballTabs">
                                 <li class="nav-item"><button type="button" class="nav-link active" data-stat-tab="gls">GOALS</button></li>
                                 <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="fast">ASSISTS</button></li>
                                 <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="cs">CLEAN SHEETS</button></li>
                             </ul>
                         </div>
-
+                
                         <div id="leadersPaneContainer">
+                            <!-- GOALS -->
                             <div data-stat-pane="gls">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">M. Silva</div><div class="x-small text-muted">Apex Athletic FC</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <div>
+                                            <a href="#player-m-silva" class="fw-bold small text-decoration-none text-dark d-block">M. Silva</a>
+                                            <div class="x-small text-muted">Apex Athletic FC</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">12 GLS</span>
                                 </div>
                                 <div class="top5-row">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">2</span><div><div class="fw-bold small">L. Torres</div><div class="x-small text-muted">Vanguard City</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">L. Torres</a>
+                                            <div class="x-small text-muted">Vanguard City</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5">10 GLS</span>
                                 </div>
-                            </div>
-
-                            <div class="d-none" data-stat-pane="fast">
-                                <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">R. Costa</div><div class="x-small text-muted">Vanguard City</div></div></div>
-                                    <span class="font-oswald fw-bold fs-5 text-at-accent">8 AST</span>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">K. Mensah</a>
+                                            <div class="x-small text-muted">Marina Strikers</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">9 GLS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">4</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">D. Okafor</a>
+                                            <div class="x-small text-muted">Harbor Rovers FC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">8 GLS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">5</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">J. Alvarez</a>
+                                            <div class="x-small text-muted">Bridge Albion</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">7 GLS</span>
                                 </div>
                             </div>
-
+                
+                            <!-- ASSISTS -->
+                            <div class="d-none" data-stat-pane="fast">
+                                <div class="top5-row rank-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">R. Costa</a>
+                                            <div class="x-small text-muted">Vanguard City</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5 text-at-accent">8 AST</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">T. Adebayo</a>
+                                            <div class="x-small text-muted">Apex Athletic FC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">7 AST</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">N. Bello</a>
+                                            <div class="x-small text-muted">Marina Strikers</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">6 AST</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">4</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">S. Diallo</a>
+                                            <div class="x-small text-muted">Harbor Rovers FC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">5 AST</span>
+                                </div>
+                            </div>
+                
+                            <!-- CLEAN SHEETS -->
                             <div class="d-none" data-stat-pane="cs">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">O. Ojo</div><div class="x-small text-muted">Harbor Rovers FC</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">O. Ojo</a>
+                                            <div class="x-small text-muted">Harbor Rovers FC</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">9 CS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">C. Nwosu</a>
+                                            <div class="x-small text-muted">Apex Athletic FC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">8 CS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">M. Fofana</a>
+                                            <div class="x-small text-muted">Marina Strikers</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">7 CS</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">4</span>
+                                        <div>
+                                            <a href="football-player-page.html" class="fw-bold small text-decoration-none text-dark d-block">E. Garcia</a>
+                                            <div class="x-small text-muted">Vanguard City</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">6 CS</span>
                                 </div>
                             </div>
                         </div>
@@ -1061,7 +1176,7 @@
 
                         <div>
                             <!-- Django loop ready: {% for item in news_list %} -->
-                            <a href="#" class="news-item">
+                            <a href="football-news.html" class="news-item">
                                 <img src="https://placehold.co/160x120/0e2235/ffffff?text=RECAP" alt="Match recap" class="news-thumb">
                                 <div>
                                     <div class="d-flex align-items-center gap-2">
@@ -1073,7 +1188,7 @@
                                 </div>
                             </a>
 
-                            <a href="#" class="news-item">
+                            <a href="football-news.html" class="news-item">
                                 <img src="https://placehold.co/160x120/162e45/ffffff?text=ROSTER" alt="Roster update" class="news-thumb">
                                 <div>
                                     <div class="d-flex align-items-center gap-2">
