@@ -36,6 +36,25 @@
             letter-spacing: 0.04em;
             font-size: 0.72rem;
         }
+
+        /* Sticky first column (Player image + name) during horizontal table scroll */
+        .at-table th.at-sticky-player,
+        .at-table td.at-sticky-player {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background-color: #ffffff;
+            box-shadow: 2px 0 6px rgba(14, 34, 53, 0.08);
+        }
+
+        .at-table thead th.at-sticky-player {
+            z-index: 3;
+            background-color: #e9eff5;
+        }
+
+        .at-table tbody tr:hover td.at-sticky-player {
+            background-color: #f8fafc;
+        }
     </style>
 </head>
 <body class="theme-basketball">
@@ -108,7 +127,7 @@
                 <table class="table table-hover align-middle mb-0 at-table">
                     <thead>
                         <tr>
-                            <th>Player</th>
+                            <th class="at-sticky-player">Player</th>
                             <th>Team</th>
                             <th class="text-center">Pos</th>
                             <th class="text-center">GP</th>
@@ -122,7 +141,7 @@
                     <tbody>
                         <!-- {% for p in players %} -->
                         <tr class="js-player-row" data-pos="G" data-year="2026" data-search="j. carter titan hoops g">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="J. Carter" class="at-player-avatar">
                                     <div class="lh-sm">
@@ -146,7 +165,7 @@
                             <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="G" data-year="2026" data-search="d. vance crest bc g">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="at-player-avatar">
                                     <div class="lh-sm">
@@ -170,7 +189,7 @@
                             <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="F" data-year="2026" data-search="k. brooks northside falcons f">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="at-player-avatar">
                                     <div class="lh-sm">
@@ -194,7 +213,7 @@
                             <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="C" data-year="2026" data-search="a. mercer titan hoops c">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="A. Mercer" class="at-player-avatar">
                                     <div class="lh-sm">
@@ -218,7 +237,7 @@
                             <td class="text-end"><a href="player-page.html" class="btn btn-sm btn-outline-dark py-0 px-2" style="font-size: 0.72rem;">Profile</a></td>
                         </tr>
                         <tr class="js-player-row" data-pos="F" data-year="2025" data-search="r. sterling lagos royals f">
-                            <td>
+                            <td class="at-sticky-player">
                                 <div class="d-flex align-items-center gap-2">
                                     <img src="../static/img/IMG_0934.PNG" alt="R. Sterling" class="at-player-avatar">
                                     <div class="lh-sm">
