@@ -817,7 +817,7 @@
 
                 <!-- MODE 1: LEAGUE -->
                 <div class="mode-view" data-mode="league">
-                    <section id="competitionSection" class="mb-4" >
+                       <section id="competitionSection" class="mb-4">
                         <div class="at-box" style="border-radius: 0px;">
                             <div class="at-box-header">
                                 <div>
@@ -828,20 +828,19 @@
                                     <div class="btn-group btn-group-sm" role="group">
                                         <input type="radio" class="btn-check" name="standingsScope" id="scopeLeague" value="league" checked>
                                         <label class="btn btn-outline-light fw-bold" for="scopeLeague">League</label>
-
+                    
                                         <input type="radio" class="btn-check" name="standingsScope" id="scopeConf" value="conference">
                                         <label class="btn btn-outline-light fw-bold" for="scopeConf">Conference</label>
                                     </div>
-
+                    
                                     <ul class="nav nav-pills nav-pills-sm gap-1 d-none" id="confTabs">
                                         <li class="nav-item"><button type="button" class="nav-link active py-1 px-2 small fw-bold" data-conf-target="east">East</button></li>
                                         <li class="nav-item"><button type="button" class="nav-link py-1 px-2 small fw-bold text-white" data-conf-target="west">West</button></li>
                                     </ul>
-
-                                    <button type="button" class="btn btn-sm btn-light fw-bold" data-bs-toggle="modal" data-bs-target="#viewAllModal">View All</button>
+                                    <a href="standings.html" class="btn btn-sm btn-light fw-bold">View All</a>
                                 </div>
                             </div>
-
+                    
                             <div id="leagueStandingsPane">
                                 <!-- Overall Table -->
                                 <div class="at-scroll-x" data-standings-pane="overall">
@@ -857,7 +856,12 @@
                                             <!-- {% for r in overall_standings %} -->
                                             <tr>
                                                 <td class="rank-col z-top">1</td>
-                                                <td><span class="team-line"><span class="team-code-badge">TH</span><span class="fw-bold">Titan Hoops</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Titan Hoops" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Titan Hoops</a>
+                                                    </span>
+                                                </td>
                                                 <td><span class="badge bg-light text-dark border">East</span></td>
                                                 <td class="text-center">12</td>
                                                 <td class="text-center fw-bold">11</td>
@@ -867,7 +871,12 @@
                                             </tr>
                                             <tr>
                                                 <td class="rank-col z-top">2</td>
-                                                <td><span class="team-line"><span class="team-code-badge">SG</span><span class="fw-bold">Summit Guardians</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Summit Guardians" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Summit Guardians</a>
+                                                    </span>
+                                                </td>
                                                 <td><span class="badge bg-light text-dark border">West</span></td>
                                                 <td class="text-center">12</td>
                                                 <td class="text-center fw-bold">10</td>
@@ -879,7 +888,7 @@
                                         </tbody>
                                     </table>
                                 </div>
-
+                    
                                 <!-- East Conference Table -->
                                 <div class="at-scroll-x d-none" data-standings-pane="east">
                                     <table class="table table-hover align-middle mb-0 at-table">
@@ -893,20 +902,30 @@
                                         <tbody>
                                             <tr>
                                                 <td class="rank-col z-top">1</td>
-                                                <td><span class="team-line"><span class="team-code-badge">TH</span><span class="fw-bold">Titan Hoops</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Titan Hoops" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Titan Hoops</a>
+                                                    </span>
+                                                </td>
                                                 <td class="text-center">12</td><td class="text-center fw-bold">11</td><td class="text-center">1</td>
                                                 <td class="text-center fw-bold text-at-accent">.917</td><td class="text-center fw-bold text-at-green">+168</td>
                                             </tr>
                                             <tr>
                                                 <td class="rank-col z-top">2</td>
-                                                <td><span class="team-line"><span class="team-code-badge">CB</span><span class="fw-bold">Crest BC</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Crest BC" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Crest BC</a>
+                                                    </span>
+                                                </td>
                                                 <td class="text-center">12</td><td class="text-center fw-bold">9</td><td class="text-center">3</td>
                                                 <td class="text-center fw-bold text-at-accent">.750</td><td class="text-center fw-bold text-at-green">+91</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
-
+                    
                                 <!-- West Conference Table -->
                                 <div class="at-scroll-x d-none" data-standings-pane="west">
                                     <table class="table table-hover align-middle mb-0 at-table">
@@ -920,13 +939,23 @@
                                         <tbody>
                                             <tr>
                                                 <td class="rank-col z-top">1</td>
-                                                <td><span class="team-line"><span class="team-code-badge">SG</span><span class="fw-bold">Summit Guardians</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Summit Guardians" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Summit Guardians</a>
+                                                    </span>
+                                                </td>
                                                 <td class="text-center">12</td><td class="text-center fw-bold">10</td><td class="text-center">2</td>
                                                 <td class="text-center fw-bold text-at-accent">.833</td><td class="text-center fw-bold text-at-green">+130</td>
                                             </tr>
                                             <tr>
                                                 <td class="rank-col z-mid">2</td>
-                                                <td><span class="team-line"><span class="team-code-badge">WR</span><span class="fw-bold">Westcoast Royals</span></span></td>
+                                                <td>
+                                                    <span class="team-line">
+                                                        <img src="../static/img/IMG_0934.PNG" alt="Westcoast Royals" class="rounded border" style="width: 26px; height: 26px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                                        <a href="team-page.html" class="fw-bold text-decoration-none text-dark">Westcoast Royals</a>
+                                                    </span>
+                                                </td>
                                                 <td class="text-center">12</td><td class="text-center fw-bold">8</td><td class="text-center">4</td>
                                                 <td class="text-center fw-bold text-at-accent">.667</td><td class="text-center fw-bold text-at-green">+43</td>
                                             </tr>
@@ -936,7 +965,6 @@
                             </div>
                         </div>
                     </section>
-
                     <!-- PLAYOFFS -->
                     <section id="playoffsSection" class="mb-4">
                         <div class="at-box">
@@ -1082,14 +1110,14 @@
 
             <!-- RIGHT 4 COLUMNS: LEADERS + AD -->
             <div class="col-xl-4">
-                <section id="leadersSection" class="mb-4">
-                    <div class="at-box" >
+            <section id="leadersSection" class="mb-4">
+                    <div class="at-box">
                         <div class="at-box-header flex-column align-items-stretch">
                             <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
                                 <h5 class="at-box-title"><i class="bi bi-bar-chart-fill text-at-accent me-2"></i>TOP 5 LEADERS</h5>
-                                <button type="button" class="btn btn-sm btn-light fw-bold py-0" style="font-size: 0.72rem;" data-bs-toggle="modal" data-bs-target="#viewAllLeadersModal">All</button>
+                                <a href="stats-leaders.html" class="btn btn-sm fw-bold text-white py-0 px-2 flex-shrink-0" style="background: var(--at-accent); font-size: 0.72rem;">All</a>
                             </div>
-
+                
                             <ul class="nav leader-cat-tabs gap-1" id="bballTabs">
                                 <li class="nav-item"><button type="button" class="nav-link active" data-stat-tab="pts">PTS</button></li>
                                 <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="reb">REB</button></li>
@@ -1098,54 +1126,228 @@
                                 <li class="nav-item"><button type="button" class="nav-link" data-stat-tab="blk">BLK</button></li>
                             </ul>
                         </div>
-
+                
                         <div id="leadersPaneContainer">
+                            <!-- PTS -->
                             <div data-stat-pane="pts">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">J. Carter</div><div class="x-small text-muted">Titan Hoops • East</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="J. Carter" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">J. Carter</a>
+                                            <div class="x-small text-muted">Titan Hoops • East</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">22.8 PPG</span>
                                 </div>
                                 <div class="top5-row">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">2</span><div><div class="fw-bold small">D. Vance</div><div class="x-small text-muted">Crest BC • East</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">D. Vance</a>
+                                            <div class="x-small text-muted">Crest BC • East</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5">20.4 PPG</span>
                                 </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="M. Cole" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">M. Cole</a>
+                                            <div class="x-small text-muted">Northside Falcons • West</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">19.7 PPG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">4</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="T. Adeyemi" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">T. Adeyemi</a>
+                                            <div class="x-small text-muted">Harbor Hoops • East</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">18.9 PPG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">5</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="R. Sterling" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">R. Sterling</a>
+                                            <div class="x-small text-muted">Lagos Royals • West</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">18.1 PPG</span>
+                                </div>
                             </div>
-
+                
+                            <!-- REB -->
                             <div class="d-none" data-stat-pane="reb">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">K. Brooks</div><div class="x-small text-muted">Northside Falcons</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">K. Brooks</a>
+                                            <div class="x-small text-muted">Northside Falcons</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">11.4 RPG</span>
                                 </div>
                                 <div class="top5-row">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">2</span><div><div class="fw-bold small">A. Mercer</div><div class="x-small text-muted">Titan Hoops</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A. Mercer" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">A. Mercer</a>
+                                            <div class="x-small text-muted">Titan Hoops</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5">10.6 RPG</span>
                                 </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="S. Okafor" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">S. Okafor</a>
+                                            <div class="x-small text-muted">Lagos Royals</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">9.8 RPG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">4</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="B. Grant" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">B. Grant</a>
+                                            <div class="x-small text-muted">Crest BC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">9.2 RPG</span>
+                                </div>
                             </div>
-
+                
+                            <!-- AST -->
                             <div class="d-none" data-stat-pane="ast">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">D. Vance</div><div class="x-small text-muted">Crest BC</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">D. Vance</a>
+                                            <div class="x-small text-muted">Crest BC</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">7.9 APG</span>
                                 </div>
-                            </div>
-
-                            <div class="d-none" data-stat-pane="eff">
-                                <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">J. Carter</div><div class="x-small text-muted">Titan Hoops</div></div></div>
-                                    <span class="font-oswald fw-bold fs-5 text-at-accent">25.4 EFF</span>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="C. Eze" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">C. Eze</a>
+                                            <div class="x-small text-muted">Harbor Hoops</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">6.8 APG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="L. Hayes" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">L. Hayes</a>
+                                            <div class="x-small text-muted">Titan Hoops</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">6.1 APG</span>
                                 </div>
                             </div>
-
+                
+                            <!-- EFF -->
+                            <div class="d-none" data-stat-pane="eff">
+                                <div class="top5-row rank-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="J. Carter" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">J. Carter</a>
+                                            <div class="x-small text-muted">Titan Hoops</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5 text-at-accent">25.4 EFF</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">K. Brooks</a>
+                                            <div class="x-small text-muted">Northside Falcons</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">23.1 EFF</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="D. Vance" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">D. Vance</a>
+                                            <div class="x-small text-muted">Crest BC</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">21.9 EFF</span>
+                                </div>
+                            </div>
+                
+                            <!-- BLK -->
                             <div class="d-none" data-stat-pane="blk">
                                 <div class="top5-row rank-1">
-                                    <div class="d-flex align-items-center gap-2"><span class="top5-rank">1</span><div><div class="fw-bold small">A. Mercer</div><div class="x-small text-muted">Titan Hoops</div></div></div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">1</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="A. Mercer" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; border-color: var(--at-accent) !important; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">A. Mercer</a>
+                                            <div class="x-small text-muted">Titan Hoops</div>
+                                        </div>
+                                    </div>
                                     <span class="font-oswald fw-bold fs-5 text-at-accent">2.6 BPG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">2</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="S. Okafor" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">S. Okafor</a>
+                                            <div class="x-small text-muted">Lagos Royals</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">2.1 BPG</span>
+                                </div>
+                                <div class="top5-row">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="top5-rank">3</span>
+                                        <img src="../static/img/IMG_0934.PNG" alt="K. Brooks" class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover; flex-shrink: 0;">
+                                        <div>
+                                            <a href="player-page.html" class="fw-bold small text-decoration-none text-dark d-block">K. Brooks</a>
+                                            <div class="x-small text-muted">Northside Falcons</div>
+                                        </div>
+                                    </div>
+                                    <span class="font-oswald fw-bold fs-5">1.8 BPG</span>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
-
                 <!-- LEAGUE NEWS SECTION -->
                 <section id="newsSection" class="mb-4">
                     <div class="at-box">
