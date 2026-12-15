@@ -3,203 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Match Schedule | Athletech Football</title>
+    <title>Match Schedule | Athletech</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --fb-pitch-dark: #071711;
-            --fb-pitch-mid: #0d2b20;
-            --fb-pitch-light: #143d2e;
-            --fb-accent: #10b981;
-            --fb-accent-bright: #34d399;
-            --fb-lime: #a3e635;
-            --fb-winner: #34d399;
-            --fb-surface:
-                repeating-linear-gradient(
-                    90deg,
-                    rgba(16, 185, 129, 0.025) 0px,
-                    rgba(16, 185, 129, 0.025) 64px,
-                    rgba(255, 255, 255, 0.015) 64px,
-                    rgba(255, 255, 255, 0.015) 128px
-                ),
-                radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16), transparent 45%),
-                linear-gradient(155deg, #05110d 0%, var(--fb-pitch-dark) 55%, var(--fb-pitch-mid) 100%);
-            --fb-card-bg: linear-gradient(165deg, rgba(20, 61, 46, 0.78) 0%, rgba(13, 43, 32, 0.94) 60%, rgba(7, 23, 17, 0.98) 100%);
-            --fb-border: rgba(52, 211, 153, 0.22);
-            --fb-border-soft: rgba(255, 255, 255, 0.09);
+            --at-navy: #0e2235;
+            --at-navy-dark: #081420;
+            --at-navy-mid: #162e45;
+            --at-orange: #e86a17;
+            --at-green: #177e46;
+            --at-bg: #eef2f6;
+            --at-card: #ffffff;
+            --at-border: #d8e0ea;
+            --at-accent: #177e46;
+            --at-accent-soft: rgba(23, 126, 70, 0.12);
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--fb-surface);
-            background-attachment: fixed;
-            color: #f3fdf8;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--at-bg);
+            color: var(--at-navy);
             min-height: 100vh;
         }
 
-        .font-condensed {
-            font-family: 'Barlow Condensed', sans-serif;
-            letter-spacing: 0.02em;
+        .container-fluid,
+        .row > [class*="col-"],
+        .d-flex > div {
+            min-width: 0;
         }
 
-        .font-mono {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-        }
-
-        .text-fb-accent {
-            color: var(--fb-accent-bright) !important;
-        }
-
-        .x-small {
-            font-size: 0.72rem;
-        }
+        section[id] { scroll-margin-top: 82px; }
+        .font-oswald { font-family: 'Oswald', sans-serif; letter-spacing: 0.03em; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .text-at-accent { color: var(--at-accent) !important; }
+        .text-at-green { color: var(--at-green) !important; }
+        .text-at-orange { color: var(--at-orange) !important; }
+        .x-small { font-size: 0.7rem; }
 
         /* Navbar */
-        .fb-navbar {
-            background: rgba(5, 17, 13, 0.95);
-            border-bottom: 2px solid rgba(16, 185, 129, 0.35);
+        .at-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background: linear-gradient(90deg, var(--at-navy) 0%, var(--at-navy-mid) 100%);
+            box-shadow: 0 4px 18px rgba(8, 20, 32, 0.28);
+            width: 100%;
         }
 
-        .fb-logo-emblem {
-            width: 38px;
-            height: 38px;
+        .at-logo-emblem {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
             object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid var(--fb-border);
+            border: 2px solid var(--at-orange);
+            box-shadow: inset 0 0 0 2px rgba(23, 126, 70, 0.35);
+            flex-shrink: 0;
         }
 
-        .fb-pill-switch {
-            display: inline-flex;
-            background: rgba(255, 255, 255, 0.07);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
+        .at-pill-switch {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             padding: 2px;
+            border-radius: 999px;
+            display: inline-flex;
+            gap: 2px;
         }
 
-        .fb-pill-btn {
-            border: 0;
+        .at-pill-btn {
+            border: none;
             background: transparent;
-            color: rgba(243, 253, 248, 0.75);
-            font-size: 0.78rem;
-            font-weight: 600;
-            padding: 0.25rem 0.7rem;
-            border-radius: 6px;
-            text-decoration: none;
-            transition: all 0.15s ease;
-        }
-
-        .fb-pill-btn.active,
-        .fb-pill-btn:hover {
-            background: var(--fb-accent);
-            color: #04130d;
+            color: #cbd5e1;
+            font-size: 0.72rem;
             font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: all 0.2s ease;
         }
 
-        .fb-control-select {
-            background-color: var(--fb-pitch-light);
-            color: #f3fdf8;
-            border-color: var(--fb-border);
-        }
+        .at-pill-btn:hover { color: #fff; }
+        .at-pill-btn.active { background: var(--at-accent); color: #fff; }
 
-        .fb-control-select:focus {
-            background-color: var(--fb-pitch-light);
-            color: #ffffff;
-            border-color: var(--fb-accent-bright);
-            box-shadow: none;
-        }
-
-        .fb-control-select::placeholder {
-            color: rgba(243, 253, 248, 0.52);
-        }
-
-        .btn-fb-gender {
-            background-color: var(--fb-pitch-light);
-            color: rgba(243, 253, 248, 0.78);
-            border-color: var(--fb-border);
+        .btn-at-gender {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #e2e8f0;
+            background: rgba(8, 20, 32, 0.55);
             font-weight: 700;
             font-size: 0.72rem;
         }
 
-        .btn-check:checked + .btn-fb-gender {
-            background-color: var(--fb-accent);
-            color: #04130d;
-            border-color: var(--fb-accent);
+        .btn-check:checked + .btn-at-gender {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #fff;
         }
 
         /* Compact Match Schedule Label Bar */
-        .fb-label-bar {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(13, 43, 32, 0.92) 55%, rgba(7, 23, 17, 0.96) 100%);
-            border-bottom: 2px solid var(--fb-accent);
-            padding: 0.65rem 0;
+        .at-schedule-label-bar {
+            background: var(--at-card);
+            border-bottom: 3px solid var(--at-accent);
+            padding: 0.7rem 0;
+            box-shadow: 0 2px 6px rgba(14, 34, 53, 0.05);
         }
 
-        /* Filter Box */
-        .fb-filter-box {
-            background: var(--fb-card-bg);
-            border: 1px solid var(--fb-border);
-            border-left: 4px solid var(--fb-accent);
-            border-radius: 10px;
-            padding: 0.9rem 1rem;
-            margin-bottom: 0.85rem;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+        /* Light Card Surfaces */
+        .at-box {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            border-radius: 0;
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
         }
 
-        .fb-field-label {
+        .at-box-header {
+            background: var(--at-navy);
+            color: #fff;
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .at-box-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.04em;
+        }
+
+        .at-field-label {
             font-size: 0.68rem;
             font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: rgba(243, 253, 248, 0.72);
+            color: #475569;
             margin-bottom: 0.25rem;
         }
 
-        .fb-dark-select {
-            background-color: var(--fb-pitch-dark);
-            color: #ffffff;
-            border-color: var(--fb-border);
-        }
-
-        .fb-dark-select:focus {
-            background-color: var(--fb-pitch-dark);
-            color: #ffffff;
-            border-color: var(--fb-accent-bright);
-            box-shadow: 0 0 0 0.15rem rgba(16, 185, 129, 0.25);
-        }
-
-        /* Date Bar + Calendar Popover */
-        .fb-date-wrap {
+        /* Date Strip + Monthly Calendar Popover */
+        .at-date-picker-wrap {
             position: relative;
-            background: var(--fb-card-bg);
-            border: 1px solid var(--fb-border);
-            border-radius: 10px;
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
             padding: 0.65rem 0.85rem;
             margin-bottom: 1rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
         }
 
-        .fb-month-btn {
+        .at-month-trigger {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--fb-pitch-dark);
-            border: 1.5px solid var(--fb-accent);
-            border-radius: 7px;
+            background: #f8fafc;
+            border: 1.5px solid var(--at-accent);
+            border-radius: 6px;
             padding: 0.35rem 0.75rem;
             font-weight: 700;
             font-size: 0.85rem;
-            color: #ffffff;
+            color: var(--at-navy);
             cursor: pointer;
         }
 
-        .fb-month-btn:hover {
-            background: rgba(16, 185, 129, 0.16);
+        .at-month-trigger:hover {
+            background: var(--at-accent-soft);
         }
 
-        .fb-week-strip {
+        .at-week-strip {
             display: flex;
             flex-wrap: nowrap;
             align-items: center;
@@ -208,7 +190,7 @@
             -webkit-overflow-scrolling: touch;
         }
 
-        .fb-day-btn {
+        .at-day-btn {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -217,158 +199,157 @@
             padding: 0.25rem 0.45rem;
             border: 0;
             border-bottom: 3px solid transparent;
-            border-radius: 5px 5px 0 0;
+            border-radius: 4px 4px 0 0;
             background: transparent;
-            color: rgba(243, 253, 248, 0.78);
+            color: #475569;
             cursor: pointer;
             line-height: 1.15;
         }
 
-        .fb-day-btn:hover {
-            background: rgba(255, 255, 255, 0.06);
-            color: #ffffff;
+        .at-day-btn:hover {
+            background: #f1f5f9;
+            color: var(--at-navy);
         }
 
-        .fb-day-btn .day-name {
+        .at-day-btn .day-name {
             font-size: 0.68rem;
             font-weight: 600;
-            color: rgba(243, 253, 248, 0.55);
+            color: #64748b;
         }
 
-        .fb-day-btn .day-num {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.1rem;
+        .at-day-btn .day-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.05rem;
             font-weight: 700;
         }
 
-        .fb-day-btn.active {
-            border-bottom-color: var(--fb-accent-bright);
-            color: #ffffff;
-            background: rgba(16, 185, 129, 0.16);
+        .at-day-btn.active {
+            border-bottom-color: var(--at-accent);
+            color: var(--at-navy);
+            background: var(--at-accent-soft);
         }
 
-        .fb-day-btn.active .day-name {
-            color: var(--fb-accent-bright);
+        .at-day-btn.active .day-name {
+            color: var(--at-accent);
         }
 
-        .fb-calendar-popover {
+        .at-calendar-popover {
             position: absolute;
             top: calc(100% + 6px);
             left: 0.75rem;
             z-index: 1050;
             width: 320px;
             max-width: calc(100vw - 2rem);
-            background: var(--fb-pitch-dark);
-            border: 1px solid var(--fb-border);
-            border-top: 3px solid var(--fb-accent);
-            border-radius: 10px;
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            border-top: 3px solid var(--at-accent);
+            box-shadow: 0 12px 28px rgba(8, 20, 32, 0.2);
             padding: 0.85rem;
-            color: #ffffff;
+            color: var(--at-navy);
         }
 
-        .fb-cal-grid {
+        .at-cal-grid {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 0.2rem;
             text-align: center;
         }
 
-        .fb-cal-dow {
+        .at-cal-dow {
             font-size: 0.68rem;
-            font-weight: 600;
-            color: rgba(243, 253, 248, 0.55);
+            font-weight: 700;
+            color: #64748b;
             padding-bottom: 0.35rem;
         }
 
-        .fb-cal-cell {
-            border: 0;
-            background: rgba(255, 255, 255, 0.03);
+        .at-cal-cell {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
             border-radius: 6px;
             padding: 0.3rem 0.1rem;
             cursor: pointer;
             line-height: 1.1;
         }
 
-        .fb-cal-cell:hover {
-            background: rgba(16, 185, 129, 0.18);
+        .at-cal-cell:hover {
+            background: #e2e8f0;
         }
 
-        .fb-cal-cell .cal-d {
+        .at-cal-cell .cal-d {
             display: block;
             font-size: 0.82rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--at-navy);
         }
 
-        .fb-cal-cell .cal-c {
+        .at-cal-cell .cal-c {
             display: block;
             font-size: 0.56rem;
             font-weight: 700;
-            color: rgba(243, 253, 248, 0.58);
+            color: #64748b;
             text-transform: uppercase;
         }
 
-        .fb-cal-cell.is-selected {
-            background: var(--fb-accent);
+        .at-cal-cell.is-selected {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
         }
 
-        .fb-cal-cell.is-selected .cal-d,
-        .fb-cal-cell.is-selected .cal-c {
-            color: #04130d;
+        .at-cal-cell.is-selected .cal-d,
+        .at-cal-cell.is-selected .cal-c {
+            color: #ffffff;
         }
 
-        /* Football Match Card */
-        .fb-matchcard {
-            background: var(--fb-card-bg);
-            border: 1px solid var(--fb-border);
-            border-radius: 10px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+        /* Light Match Card */
+        .at-matchcard {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
             margin-bottom: 0.9rem;
             overflow: hidden;
         }
 
-        .fb-matchcard-grid {
+        .at-matchcard-grid {
             display: grid;
             grid-template-columns: 1fr;
         }
 
         @media (min-width: 768px) and (max-width: 991.98px) {
-            .fb-matchcard-grid {
+            .at-matchcard-grid {
                 grid-template-columns: 1fr 220px;
             }
 
-            .fb-matchcard-matchup {
+            .at-matchcard-matchup {
                 grid-column: 1 / -1;
             }
         }
 
         @media (min-width: 992px) {
-            .fb-matchcard-grid {
+            .at-matchcard-grid {
                 grid-template-columns: 325px minmax(0, 1fr) 240px;
             }
         }
 
-        .fb-matchcard-matchup {
+        .at-matchcard-matchup {
             padding: 1rem;
-            border-bottom: 1px solid var(--fb-border-soft);
+            border-bottom: 1px solid var(--at-border);
         }
 
         @media (min-width: 992px) {
-            .fb-matchcard-matchup {
+            .at-matchcard-matchup {
                 border-bottom: 0;
-                border-right: 1px solid var(--fb-border-soft);
+                border-right: 1px solid var(--at-border);
             }
         }
 
-        .fb-teams-row {
+        .at-teams-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.65rem;
         }
 
-        .fb-team-col {
+        .at-team-col {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -376,78 +357,72 @@
             width: 92px;
         }
 
-        .fb-crest {
+        .at-crest {
             width: 42px;
             height: 42px;
             object-fit: cover;
-            background: #ffffff;
-            border-radius: 8px;
-            border: 1px solid var(--fb-border);
+            border-radius: 6px;
+            border: 1px solid var(--at-border);
             margin-bottom: 0.25rem;
         }
 
-        .fb-team-col.is-winner .fb-crest {
-            box-shadow: 0 0 0 2px var(--fb-winner);
+        .at-team-col.is-winner .at-crest {
+            box-shadow: 0 0 0 2px var(--at-green);
         }
 
-        .fb-winner-tag {
+        .at-winner-tag {
             display: none;
             margin-top: 0.2rem;
             font-size: 0.58rem;
             font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: var(--fb-winner);
+            color: var(--at-green);
         }
 
-        .fb-team-col.is-winner .fb-winner-tag {
+        .at-team-col.is-winner .at-winner-tag {
             display: inline-block;
         }
 
-        .fb-score-center {
+        .at-score-center {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 0.2rem;
         }
 
-        .fb-score-line {
+        .at-score-line {
             display: flex;
             align-items: center;
             gap: 0.55rem;
         }
 
-        .fb-score {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.85rem;
-            font-weight: 800;
+        .at-score {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
             line-height: 1;
-            color: rgba(243, 253, 248, 0.72);
+            color: #475569;
         }
 
-        .fb-score.is-winner {
-            color: var(--fb-winner);
+        .at-score.is-winner {
+            color: var(--at-green);
         }
 
-        .fb-status {
+        .at-status {
             font-size: 0.68rem;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: rgba(243, 253, 248, 0.68);
+            color: #64748b;
             white-space: nowrap;
         }
 
-        .fb-status.is-live {
-            color: var(--fb-lime);
+        .at-status.is-upcoming {
+            color: var(--at-orange);
         }
 
-        .fb-status.is-upcoming {
-            color: var(--fb-accent-bright);
-        }
-
-        /* Equal-width action buttons */
-        .fb-actions {
+        .at-actions {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.4rem;
@@ -455,96 +430,95 @@
             width: 100%;
         }
 
-        .fb-pill-action {
+        .at-pill-action {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 100%;
             min-width: 0;
             white-space: nowrap;
-            background: rgba(16, 185, 129, 0.09);
-            color: #e8fbf2;
-            border: 1px solid var(--fb-border);
+            background: #f8fafc;
+            color: var(--at-navy);
+            border: 1px solid #cbd5e1;
         }
 
-        .fb-pill-action:hover {
-            background: var(--fb-accent);
-            border-color: var(--fb-accent);
-            color: #04130d;
-            font-weight: 700;
+        .at-pill-action:hover {
+            background: var(--at-accent);
+            border-color: var(--at-accent);
+            color: #ffffff;
         }
 
-        /* Key Performers (Player | GLS | AST | SH) */
-        .fb-matchcard-leaders {
+        /* Performers Grid */
+        .at-matchcard-leaders {
             padding: 0.85rem 1rem;
         }
 
         @media (min-width: 992px) {
-            .fb-matchcard-leaders {
-                border-right: 1px solid var(--fb-border-soft);
+            .at-matchcard-leaders {
+                border-right: 1px solid var(--at-border);
             }
         }
 
-        .fb-leaders-header,
-        .fb-leader-row {
+        .at-leaders-header,
+        .at-leader-row {
             display: grid;
             grid-template-columns: minmax(0, 1fr) repeat(3, 38px);
             align-items: center;
             column-gap: 0.35rem;
         }
 
-        .fb-leaders-header {
+        .at-leaders-header {
             padding-bottom: 0.3rem;
-            border-bottom: 1px solid var(--fb-border-soft);
+            border-bottom: 1px solid var(--at-border);
         }
 
-        .fb-leader-hdr {
+        .at-leader-hdr {
             text-align: center;
             font-size: 0.7rem;
             font-weight: 700;
-            color: rgba(243, 253, 248, 0.6);
+            color: #64748b;
         }
 
-        .fb-leader-row {
+        .at-leader-row {
             padding: 0.4rem 0;
-            border-bottom: 1px solid var(--fb-border-soft);
+            border-bottom: 1px solid #eef2f6;
         }
 
-        .fb-leader-row:last-child {
+        .at-leader-row:last-child {
             border-bottom: 0;
         }
 
-        .fb-leader-player {
+        .at-leader-player {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             min-width: 0;
         }
 
-        .fb-leader-val {
+        .at-leader-val {
             text-align: center;
             font-size: 0.82rem;
             font-weight: 700;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: #ffffff;
+            color: var(--at-navy);
         }
 
-        .fb-leader-avatar {
+        .at-leader-avatar {
             width: 34px;
             height: 34px;
-            border-radius: 6px;
+            border-radius: 50%;
             object-fit: cover;
-            border: 1px solid var(--fb-border);
+            border: 1px solid var(--at-border);
             flex: 0 0 34px;
         }
 
         /* Hide Match Report on mobile (<768px) */
-        .fb-matchcard-report {
+        .at-matchcard-report {
             display: none;
         }
 
         @media (min-width: 768px) {
-            .fb-matchcard-report {
+            .at-matchcard-report {
                 padding: 0.85rem 1rem;
                 display: flex;
                 flex-direction: column;
@@ -552,157 +526,124 @@
             }
         }
 
-        .fb-report-box {
-            background:
-                radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.22), transparent 55%),
-                var(--fb-pitch-dark);
-            border: 1px solid var(--fb-border);
-            color: #ffffff;
-            border-radius: 8px;
-            padding: 0.85rem;
+        .at-report-box {
+            background: #f8fafc;
+            border: 1px solid var(--at-border);
+            border-left: 3px solid var(--at-accent);
+            color: var(--at-navy);
+            padding: 0.8rem;
             min-height: 112px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        /* Sidebar Panel & Standings Table */
-        .fb-side-panel {
-            background: var(--fb-card-bg);
-            border: 1px solid var(--fb-border);
-            border-top: 3px solid var(--fb-accent);
-            border-radius: 10px;
-            padding: 1rem;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-        }
-
-        .fb-mini-table {
+        /* Sidebar Basic Standings Table */
+        .at-table {
             width: 100%;
-            border-collapse: collapse;
-            font-size: 0.78rem;
+            margin-bottom: 0;
         }
 
-        .fb-mini-table th {
-            font-size: 0.66rem;
+        .at-table thead th {
+            background: #e9eff5;
+            color: var(--at-navy);
+            font-size: 0.7rem;
             font-weight: 800;
-            letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: rgba(243, 253, 248, 0.62);
-            padding: 0.4rem 0.25rem;
-            border-bottom: 1px solid var(--fb-border);
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0.45rem 0.35rem;
         }
 
-        .fb-mini-table td {
-            padding: 0.48rem 0.25rem;
-            border-bottom: 1px solid var(--fb-border-soft);
-            color: #ffffff;
+        .at-table td {
+            padding: 0.5rem 0.35rem;
+            border-bottom: 1px solid #eef2f6;
             vertical-align: middle;
+            font-size: 0.8rem;
         }
 
-        .fb-mini-table tbody tr:last-child td {
+        .at-table tbody tr:last-child td {
             border-bottom: 0;
         }
 
-        .fb-mini-table tbody tr:hover {
-            background: rgba(16, 185, 129, 0.07);
-        }
-
-        .fb-mini-crest {
-            width: 20px;
-            height: 20px;
+        .at-mini-crest {
+            width: 22px;
+            height: 22px;
             object-fit: cover;
             border-radius: 4px;
-            flex: 0 0 20px;
+            border: 1px solid var(--at-border);
+            flex-shrink: 0;
         }
 
-        .fb-mini-club-link {
-            color: #ffffff;
+        .at-club-link {
+            color: var(--at-navy);
             font-weight: 700;
             text-decoration: none;
         }
 
-        .fb-mini-club-link:hover {
-            color: var(--fb-accent-bright);
+        .at-club-link:hover {
+            color: var(--at-accent);
             text-decoration: underline;
         }
 
         /* Bottom Grid Card News */
-        .fb-news-section {
-            margin-top: 1.5rem;
-            padding-top: 1.25rem;
-            border-top: 1px solid var(--fb-border);
-        }
-
-        .fb-news-card {
-            background: var(--fb-card-bg);
-            border: 1px solid var(--fb-border);
-            border-radius: 10px;
-            overflow: hidden;
+        .at-news-grid-card {
+            background: var(--at-card);
+            border: 1px solid var(--at-border);
+            box-shadow: 0 2px 8px rgba(14, 34, 53, 0.05);
             height: 100%;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
-            transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
-        .fb-news-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--fb-accent-bright);
-        }
-
-        .fb-news-photo {
+        .at-news-photo {
             width: 100%;
             aspect-ratio: 16 / 10;
             object-fit: cover;
-            background: var(--fb-pitch-dark);
             display: block;
+            background: var(--at-navy);
         }
 
-        .fb-news-body {
+        .at-news-body {
             padding: 0.9rem 1rem 1rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
         }
 
-        .fb-news-title {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            line-height: 1.2;
-            color: #ffffff;
-            margin: 0.45rem 0 0.4rem;
+        .at-news-tag {
+            font-size: 0.65rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--at-accent);
         }
 
-        .fb-news-excerpt {
-            font-size: 0.82rem;
-            color: rgba(243, 253, 248, 0.72);
+        .at-news-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--at-navy);
+            margin: 0.3rem 0 0.4rem;
+        }
+
+        .at-news-excerpt {
+            font-size: 0.8rem;
+            color: #475569;
             margin-bottom: 0.75rem;
             flex-grow: 1;
-        }
-
-        .fb-news-link {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--fb-accent-bright);
-            text-decoration: none;
-        }
-
-        .fb-news-link:hover {
-            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
     <!-- 1. NAVBAR -->
-    <header class="navbar navbar-expand-lg navbar-dark fb-navbar py-2">
+    <header class="navbar navbar-expand-lg navbar-dark at-navbar py-2">
         <div class="container-fluid px-3 px-lg-4">
             <a class="navbar-brand d-flex align-items-center gap-2 py-0" href="football.html">
-                <img src="../static/img/IMG_0934.PNG" alt="AT" class="fb-logo-emblem">
+                <img src="../static/img/IMG_0934.PNG" alt="AT" class="at-logo-emblem">
                 <div class="lh-1">
-                    <div class="font-condensed fs-4 fw-bold text-white">ATHLETECH <span class="text-fb-accent">FOOTBALL</span></div>
-                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block" style="letter-spacing: 0.08em;">MATCHDAY FIXTURES, STATS &amp; REPORTS</div>
+                    <div class="font-oswald fs-5 fw-bold text-white">ATHLETECH <span class="text-at-accent">PITCH</span></div>
+                    <div class="x-small text-white-50 fw-semibold d-none d-sm-block" style="letter-spacing: 0.08em;">FOOTBALL LEAGUES &amp; TOURNAMENTS</div>
                 </div>
             </a>
 
@@ -712,60 +653,60 @@
 
             <div class="collapse navbar-collapse" id="fbNav">
                 <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-4 mt-3 mt-lg-0">
-                    <div class="fb-pill-switch" role="group" aria-label="Sport switch">
-                        <a href="../basketball/basketball-schedule.html" class="fb-pill-btn">
+                    <div class="at-pill-switch" role="group" aria-label="Sport switch">
+                        <a href="../basketball/basketball-schedule.html" class="at-pill-btn">
                             <i class="bi bi-basketball me-1"></i>Basketball
                         </a>
-                        <a href="football-schedule.html" class="fb-pill-btn active">
+                        <a href="football.html" class="at-pill-btn active">
                             <i class="bi bi-dribbble me-1"></i>Football
                         </a>
                     </div>
 
-                    <div class="fb-pill-switch" role="group" aria-label="Competition mode">
-                        <button type="button" class="fb-pill-btn active" data-mode-btn="league">League</button>
-                        <button type="button" class="fb-pill-btn" data-mode-btn="tournament">Cup</button>
+                    <div class="at-pill-switch" role="group" aria-label="Mode switch">
+                        <button type="button" class="at-pill-btn active" data-mode-btn="league">League</button>
+                        <button type="button" class="at-pill-btn" data-mode-btn="tournament">Tournament</button>
                     </div>
                 </div>
 
                 <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto mt-3 mt-lg-0">
                     <div id="fbLeagueWrap">
-                        <select id="fbLeagueSelect" class="form-select form-select-sm fb-control-select" aria-label="Select League">
-                            <option value="premier_division" selected>Premier Division</option>
+                        <select id="fbLeagueSelect" class="form-select form-select-sm bg-dark text-white border-secondary" aria-label="Select League">
+                            <option value="pro_football_league" selected>Pro Football League</option>
                             <option value="championship">Championship</option>
                             <option value="regional_tier">Regional Tier</option>
                         </select>
                     </div>
 
                     <div id="fbCupWrap" class="d-none">
-                        <select id="fbCupSelect" class="form-select form-select-sm fb-control-select" aria-label="Select Cup">
+                        <select id="fbCupSelect" class="form-select form-select-sm bg-dark text-white border-secondary" aria-label="Select Tournament">
                             <option value="fa_shield" selected>FA Shield Cup</option>
                             <option value="continental_club">Continental Club Cup</option>
                         </select>
                     </div>
 
-                    <select id="fbYearOpt" class="form-select form-select-sm fb-control-select w-auto" aria-label="Select Season Year">
+                    <select id="fbYearOpt" class="form-select form-select-sm bg-dark text-white border-secondary w-auto" aria-label="Select Season Year">
                         <option value="2026" selected>2026</option>
                         <option value="2025">2025</option>
                     </select>
 
-                    <select id="fbDivisionOpt" class="form-select form-select-sm fb-control-select w-auto" aria-label="Select Division">
-                        <option value="Senior" selected>Senior</option>
-                        <option value="U-21">U-21</option>
+                    <select id="fbDivisionOpt" class="form-select form-select-sm bg-dark text-white border-secondary w-auto" aria-label="Select Division">
+                        <option value="Premier" selected>Premier</option>
+                        <option value="Division 1">Division 1</option>
                     </select>
 
                     <div class="btn-group" role="group" aria-label="Category">
                         <input type="radio" class="btn-check" name="fbGenderOpt" id="fbMen" value="Men's" checked>
-                        <label class="btn btn-sm btn-fb-gender" for="fbMen">MEN'S</label>
+                        <label class="btn btn-sm btn-at-gender" for="fbMen">MEN'S</label>
 
                         <input type="radio" class="btn-check" name="fbGenderOpt" id="fbWomen" value="Women's">
-                        <label class="btn btn-sm btn-fb-gender" for="fbWomen">WOMEN'S</label>
+                        <label class="btn btn-sm btn-at-gender" for="fbWomen">WOMEN'S</label>
                     </div>
 
                     <div class="input-group input-group-sm" style="width: 215px;">
-                        <span class="input-group-text fb-control-select border-end-0">
+                        <span class="input-group-text bg-dark text-white-50 border-secondary border-end-0">
                             <i class="bi bi-search"></i>
                         </span>
-                        <input type="search" id="fbSearchInput" class="form-control form-control-sm fb-control-select border-start-0" placeholder="Search club or player...">
+                        <input type="search" id="fbSearchInput" class="form-control form-control-sm bg-dark text-white border-secondary border-start-0" placeholder="Search club or player...">
                     </div>
                 </div>
             </div>
@@ -773,16 +714,16 @@
     </header>
 
     <!-- 2. COMPACT MATCH SCHEDULE LABEL BAR -->
-    <div class="fb-label-bar" id="matchScheduleLabelBar">
+    <div class="at-schedule-label-bar" id="matchScheduleLabelBar">
         <div class="container-fluid px-2 px-sm-3 px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
             <div class="d-flex align-items-center gap-2">
-                <span class="font-condensed fw-bold fs-3 text-uppercase text-white" id="matchScheduleLabel">Match schedule</span>
-                <span class="badge fw-bold x-small text-dark" style="background: var(--fb-accent-bright);" id="fbCompBadge">PREMIER DIVISION • 2026</span>
+                <span class="font-oswald fw-bold fs-4 text-uppercase" style="color: var(--at-navy);" id="matchScheduleLabel">Match schedule</span>
+                <span class="badge fw-bold x-small text-white" style="background: var(--at-accent);" id="fbCompBadge">PRO FOOTBALL LEAGUE • 2026 • PREMIER</span>
             </div>
-            <div class="d-flex align-items-center gap-3 x-small fw-semibold">
-                <a href="football-standings.html" class="text-white-50 text-decoration-none">Standings</a>
-                <a href="football-leaders.html" class="text-white-50 text-decoration-none">Scorers</a>
-                <a href="football-clubs.html" class="text-white-50 text-decoration-none">Clubs</a>
+            <div class="d-flex align-items-center gap-3 x-small fw-bold">
+                <a href="football.html#standings" class="text-decoration-none" style="color: var(--at-navy);">Standings</a>
+                <a href="football.html#leaders" class="text-decoration-none" style="color: var(--at-navy);">Leaders</a>
+                <a href="football.html#playoffs" class="text-decoration-none" style="color: var(--at-navy);">Playoffs</a>
             </div>
         </div>
     </div>
@@ -793,21 +734,21 @@
             <div class="col-lg-9">
 
                 <!-- Filter Controls -->
-                <div class="fb-filter-box" id="fbFilterControls">
+                <div class="at-box p-3 mb-3" id="fbFilterControls">
                     <div class="row g-2 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4">
-                            <label for="fbStageOpt" class="fb-field-label">Matches / Stage</label>
-                            <select id="fbStageOpt" class="form-select form-select-sm fw-semibold fb-dark-select">
+                            <label for="fbStageOpt" class="at-field-label">Matches / Stage</label>
+                            <select id="fbStageOpt" class="form-select form-select-sm fw-semibold">
                                 <option value="ALL" selected>All Matches</option>
                                 <option value="LEAGUE">League Fixtures</option>
                                 <option value="CUP">Cup Ties</option>
-                                <option value="KNOCKOUT">Knockout</option>
+                                <option value="PLAYOFFS">Playoffs</option>
                             </select>
                         </div>
 
                         <div class="col-12 col-sm-6 col-md-4">
-                            <label for="fbMonthOpt" class="fb-field-label">Month Calendar</label>
-                            <select id="fbMonthOpt" class="form-select form-select-sm fw-semibold fb-dark-select">
+                            <label for="fbMonthOpt" class="at-field-label">Month Calendar</label>
+                            <select id="fbMonthOpt" class="form-select form-select-sm fw-semibold">
                                 <option value="ALL">All Months</option>
                                 <option value="2026-11">November 2026</option>
                                 <option value="2026-12" selected>December 2026</option>
@@ -816,45 +757,45 @@
                         </div>
 
                         <div class="col-12 col-md-4">
-                            <label for="fbClubOpt" class="fb-field-label">Clubs</label>
-                            <select id="fbClubOpt" class="form-select form-select-sm fw-semibold fb-dark-select">
+                            <label for="fbClubOpt" class="at-field-label">Clubs</label>
+                            <select id="fbClubOpt" class="form-select form-select-sm fw-semibold">
                                 <option value="ALL" selected>All Clubs</option>
-                                <option value="rivers-united">Rivers United FC</option>
-                                <option value="enyimba">Enyimba FC</option>
-                                <option value="remo-stars">Remo Stars FC</option>
-                                <option value="rangers">Enugu Rangers</option>
+                                <option value="apex-athletic">Apex Athletic FC</option>
+                                <option value="harbor-rovers">Harbor Rovers FC</option>
+                                <option value="vanguard-city">Vanguard City</option>
+                                <option value="metro-united">Metro United</option>
                             </select>
                         </div>
                     </div>
                 </div>
 
                 <!-- Date Strip + Monthly Calendar Popover -->
-                <div class="fb-date-wrap" id="fbDatePickerWrap">
+                <div class="at-date-picker-wrap" id="fbDatePickerWrap">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <button type="button" class="fb-month-btn" id="fbCalBtn" aria-expanded="false" aria-controls="fbCalPopover">
+                        <button type="button" class="at-month-trigger" id="fbCalBtn" aria-expanded="false" aria-controls="fbCalPopover">
                             <span id="fbSelectedMonthLabel">December 2026</span>
-                            <i class="bi bi-calendar3 text-fb-accent"></i>
+                            <i class="bi bi-calendar3 text-at-accent"></i>
                             <i class="bi bi-caret-down-fill x-small"></i>
                         </button>
 
-                        <div class="fb-week-strip" id="fbWeekStrip" role="group" aria-label="Match days">
-                            <button type="button" class="fb-day-btn" data-date="ALL">
+                        <div class="at-week-strip" id="fbWeekStrip" role="group" aria-label="Match days">
+                            <button type="button" class="at-day-btn" data-date="ALL">
                                 <span class="day-name">All</span>
                                 <span class="day-num">Days</span>
                             </button>
-                            <button type="button" class="fb-day-btn" data-date="2026-12-13">
+                            <button type="button" class="at-day-btn" data-date="2026-12-13">
                                 <span class="day-name">Sun</span>
                                 <span class="day-num">13</span>
                             </button>
-                            <button type="button" class="fb-day-btn active" data-date="2026-12-14">
+                            <button type="button" class="at-day-btn active" data-date="2026-12-14">
                                 <span class="day-name">Mon</span>
                                 <span class="day-num">14</span>
                             </button>
-                            <button type="button" class="fb-day-btn" data-date="2026-12-15">
+                            <button type="button" class="at-day-btn" data-date="2026-12-15">
                                 <span class="day-name">Tue</span>
                                 <span class="day-num">15</span>
                             </button>
-                            <button type="button" class="fb-day-btn" data-date="2026-12-16">
+                            <button type="button" class="at-day-btn" data-date="2026-12-16">
                                 <span class="day-name">Wed</span>
                                 <span class="day-num">16</span>
                             </button>
@@ -862,234 +803,234 @@
 
                         <div class="form-check form-switch mb-0">
                             <input class="form-check-input" type="checkbox" role="switch" id="fbHidePrevSwitch">
-                            <label class="form-check-label x-small fw-bold text-uppercase text-white-50" for="fbHidePrevSwitch">Hide Previous Dates</label>
+                            <label class="form-check-label x-small fw-bold text-uppercase text-secondary" for="fbHidePrevSwitch">Hide Previous Dates</label>
                         </div>
                     </div>
 
-                    <div class="fb-calendar-popover d-none" id="fbCalPopover" role="dialog" aria-label="December 2026 Match Calendar">
+                    <div class="at-calendar-popover d-none" id="fbCalPopover" role="dialog" aria-label="December 2026 Match Calendar">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <span class="fw-bold small">December 2026</span>
-                            <button type="button" class="btn btn-sm fw-bold text-dark py-0 px-2 x-small" style="background: var(--fb-accent-bright);" id="fbJumpTodayBtn">TODAY</button>
+                            <button type="button" class="btn btn-sm fw-bold text-white py-0 px-2 x-small" style="background: var(--at-accent);" id="fbJumpTodayBtn">TODAY</button>
                         </div>
 
-                        <div class="fb-cal-grid mb-1">
-                            <div class="fb-cal-dow">Sun</div>
-                            <div class="fb-cal-dow">Mon</div>
-                            <div class="fb-cal-dow">Tue</div>
-                            <div class="fb-cal-dow">Wed</div>
-                            <div class="fb-cal-dow">Thu</div>
-                            <div class="fb-cal-dow">Fri</div>
-                            <div class="fb-cal-dow">Sat</div>
+                        <div class="at-cal-grid mb-1">
+                            <div class="at-cal-dow">Sun</div>
+                            <div class="at-cal-dow">Mon</div>
+                            <div class="at-cal-dow">Tue</div>
+                            <div class="at-cal-dow">Wed</div>
+                            <div class="at-cal-dow">Thu</div>
+                            <div class="at-cal-dow">Fri</div>
+                            <div class="at-cal-dow">Sat</div>
                         </div>
 
-                        <div class="fb-cal-grid" id="fbCalGrid">
+                        <div class="at-cal-grid" id="fbCalGrid">
                             <span class="p-1"></span>
                             <span class="p-1"></span>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-01"><span class="cal-d">1</span><span class="cal-c">4 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-02"><span class="cal-d">2</span><span class="cal-c">6 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-03"><span class="cal-d">3</span><span class="cal-c">2 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-04"><span class="cal-d">4</span><span class="cal-c">3 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-05"><span class="cal-d">5</span><span class="cal-c">5 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-01"><span class="cal-d">1</span><span class="cal-c">4 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-02"><span class="cal-d">2</span><span class="cal-c">6 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-03"><span class="cal-d">3</span><span class="cal-c">2 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-04"><span class="cal-d">4</span><span class="cal-c">3 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-05"><span class="cal-d">5</span><span class="cal-c">5 Ties</span></button>
 
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-06"><span class="cal-d">6</span><span class="cal-c">6 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-07"><span class="cal-d">7</span><span class="cal-c">3 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-08"><span class="cal-d">8</span><span class="cal-c">2 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-06"><span class="cal-d">6</span><span class="cal-c">6 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-07"><span class="cal-d">7</span><span class="cal-c">3 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-08"><span class="cal-d">8</span><span class="cal-c">2 Ties</span></button>
                             <span class="p-1"></span>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-10"><span class="cal-d">10</span><span class="cal-c">5 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-11"><span class="cal-d">11</span><span class="cal-c">2 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-12"><span class="cal-d">12</span><span class="cal-c">4 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-10"><span class="cal-d">10</span><span class="cal-c">5 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-11"><span class="cal-d">11</span><span class="cal-c">2 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-12"><span class="cal-d">12</span><span class="cal-c">4 Ties</span></button>
 
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-13"><span class="cal-d">13</span><span class="cal-c">3 Ties</span></button>
-                            <button type="button" class="fb-cal-cell is-selected" data-cal-date="2026-12-14"><span class="cal-d">14</span><span class="cal-c">TODAY</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-15"><span class="cal-d">15</span><span class="cal-c">2 Ties</span></button>
-                            <button type="button" class="fb-cal-cell" data-cal-date="2026-12-16"><span class="cal-d">16</span><span class="cal-c">6 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-13"><span class="cal-d">13</span><span class="cal-c">3 Ties</span></button>
+                            <button type="button" class="at-cal-cell is-selected" data-cal-date="2026-12-14"><span class="cal-d">14</span><span class="cal-c">TODAY</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-15"><span class="cal-d">15</span><span class="cal-c">2 Ties</span></button>
+                            <button type="button" class="at-cal-cell" data-cal-date="2026-12-16"><span class="cal-d">16</span><span class="cal-c">6 Ties</span></button>
                         </div>
                     </div>
                 </div>
 
                 <!-- MATCH CARD 1 (FULL TIME - HOME WINNER) -->
-                <article class="fb-matchcard js-match-card"
-                         data-pk="premier_division"
+                <article class="at-matchcard js-match-card"
+                         data-pk="pro_football_league"
                          data-year="2026"
                          data-gender="Men's"
-                         data-division="Senior"
+                         data-division="Premier"
                          data-stage="LEAGUE"
                          data-month="2026-12"
                          data-date="2026-12-14"
                          data-status="final"
                          data-winner="home"
-                         data-clubs="rivers-united enyimba"
-                         data-search="rivers united enyimba ft full time goals assists">
-                    <div class="fb-matchcard-grid">
-                        <div class="fb-matchcard-matchup">
-                            <div class="fb-teams-row">
-                                <div class="fb-team-col" data-team-side="away">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Enyimba FC" class="fb-crest">
-                                    <div class="fw-bold small text-white">Enyimba FC</div>
-                                    <div class="x-small text-white-50 font-mono">7W-3D-4L</div>
-                                    <span class="fb-winner-tag">WIN</span>
+                         data-clubs="harbor-rovers apex-athletic"
+                         data-search="apex athletic fc harbor rovers fc m silva ft full time">
+                    <div class="at-matchcard-grid">
+                        <div class="at-matchcard-matchup">
+                            <div class="at-teams-row">
+                                <div class="at-team-col" data-team-side="away">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Harbor Rovers FC" class="at-crest">
+                                    <div class="fw-bold small">Harbor Rovers</div>
+                                    <div class="x-small text-muted font-mono">10W-3D-3L</div>
+                                    
                                 </div>
 
-                                <div class="fb-score-center">
-                                    <span class="fb-status">FT</span>
-                                    <div class="fb-score-line">
-                                        <span class="fb-score" data-score-side="away">1</span>
-                                        <span class="text-white-50 font-mono">-</span>
-                                        <span class="fb-score" data-score-side="home">2</span>
+                                <div class="at-score-center">
+                                    <span class="at-status">FT</span>
+                                    <div class="at-score-line">
+                                        <span class="at-score" data-score-side="away">1</span>
+                                        <span class="text-muted font-mono">-</span>
+                                        <span class="at-score" data-score-side="home">2</span>
                                     </div>
-                                    <span class="x-small text-white-50">Port Harcourt</span>
+                                    <span class="x-small text-muted">East Division</span>
                                 </div>
 
-                                <div class="fb-team-col" data-team-side="home">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Rivers United FC" class="fb-crest">
-                                    <div class="fw-bold small text-white">Rivers Utd</div>
-                                    <div class="x-small text-white-50 font-mono">9W-3D-2L</div>
-                                    <span class="fb-winner-tag">WIN</span>
+                                <div class="at-team-col" data-team-side="home">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Apex Athletic FC" class="at-crest">
+                                    <div class="fw-bold small">Apex Athletic</div>
+                                    <div class="x-small text-muted font-mono">11W-3D-2L</div>
+                                    
                                 </div>
                             </div>
 
-                            <div class="fb-actions">
-                                <a href="match-details.html?tab=video" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">&#9654; Highlights</a>
-                                <a href="match-details.html?tab=report" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">Match Report</a>
-                                <a href="match-details.html?tab=stats" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">Match Stats</a>
+                            <div class="at-actions">
+                                <a href="match-details.html?tab=video" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">&#9654; Highlights</a>
+                                <a href="match-details.html?tab=report" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">Match Report</a>
+                                <a href="match-details.html?tab=stats" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">Match Stats</a>
                             </div>
                         </div>
 
-                        <div class="fb-matchcard-leaders">
-                            <div class="fb-leaders-header mb-1">
-                                <span class="font-condensed x-small fw-bold text-uppercase text-fb-accent">Key Performers</span>
-                                <span class="fb-leader-hdr">GLS</span>
-                                <span class="fb-leader-hdr">AST</span>
-                                <span class="fb-leader-hdr">SH</span>
+                        <div class="at-matchcard-leaders">
+                            <div class="at-leaders-header mb-1">
+                                <span class="font-oswald x-small fw-bold text-uppercase text-at-accent">Key Performers</span>
+                                <span class="at-leader-hdr">GLS</span>
+                                <span class="at-leader-hdr">AST</span>
+                                <span class="at-leader-hdr">SH</span>
                             </div>
 
-                            <div class="fb-leader-row">
-                                <div class="fb-leader-player">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Player 1" class="fb-leader-avatar">
+                            <div class="at-leader-row">
+                                <div class="at-leader-player">
+                                    <img src="../static/img/IMG_0934.PNG" alt="M. Silva" class="at-leader-avatar">
                                     <div class="lh-sm text-truncate">
-                                        <div class="small fw-bold text-white text-truncate">S. Nwosu</div>
-                                        <div class="x-small text-white-50 font-mono">RIV | #9 | FW</div>
+                                        <div class="small fw-bold text-truncate">M. Silva</div>
+                                        <div class="x-small text-muted font-mono">AA | #9 | FW</div>
                                     </div>
                                 </div>
-                                <span class="fb-leader-val">1</span>
-                                <span class="fb-leader-val">1</span>
-                                <span class="fb-leader-val">5</span>
+                                <span class="at-leader-val">1</span>
+                                <span class="at-leader-val">1</span>
+                                <span class="at-leader-val">6</span>
                             </div>
 
-                            <div class="fb-leader-row">
-                                <div class="fb-leader-player">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Player 2" class="fb-leader-avatar">
+                            <div class="at-leader-row">
+                                <div class="at-leader-player">
+                                    <img src="../static/img/IMG_0934.PNG" alt="L. Torres" class="at-leader-avatar">
                                     <div class="lh-sm text-truncate">
-                                        <div class="small fw-bold text-white text-truncate">D. Eze</div>
-                                        <div class="x-small text-white-50 font-mono">ENY | #10 | MF</div>
+                                        <div class="small fw-bold text-truncate">L. Torres</div>
+                                        <div class="x-small text-muted font-mono">HR | #10 | MF</div>
                                     </div>
                                 </div>
-                                <span class="fb-leader-val">1</span>
-                                <span class="fb-leader-val">0</span>
-                                <span class="fb-leader-val">4</span>
+                                <span class="at-leader-val">1</span>
+                                <span class="at-leader-val">0</span>
+                                <span class="at-leader-val">4</span>
                             </div>
                         </div>
 
-                        <div class="fb-matchcard-report">
-                            <div class="x-small fw-bold text-uppercase text-white-50 mb-1">Match Report</div>
-                            <div class="fb-report-box">
+                        <div class="at-matchcard-report">
+                            <div class="x-small fw-bold text-uppercase text-muted mb-1">Match Report</div>
+                            <div class="at-report-box">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="badge x-small fw-bold text-dark" style="background: var(--fb-lime);">FULL TIME</span>
-                                    <span class="x-small font-mono text-white-50">90&apos;+4</span>
+                                    <span class="badge x-small fw-bold text-white" style="background: var(--at-accent);">FULL TIME</span>
+                                    <span class="x-small font-mono text-muted">90&apos;</span>
                                 </div>
-                                <div class="font-condensed fs-6 fw-bold mt-2">LATE WINNER IN PORT HARCOURT</div>
-                                <a href="match-details.html?tab=report" class="x-small text-fb-accent text-decoration-none fw-semibold mt-1">Full match summary &rarr;</a>
+                                <div class="font-oswald fs-6 fw-bold mt-2">APEX CLINCH DERBY WIN</div>
+                                <a href="match-details.html?tab=report" class="x-small text-at-accent text-decoration-none fw-semibold mt-1">Read full report &rarr;</a>
                             </div>
                         </div>
                     </div>
                 </article>
 
                 <!-- MATCH CARD 2 (UPCOMING) -->
-                <article class="fb-matchcard js-match-card"
-                         data-pk="premier_division"
+                <article class="at-matchcard js-match-card"
+                         data-pk="pro_football_league"
                          data-year="2026"
                          data-gender="Men's"
-                         data-division="Senior"
+                         data-division="Premier"
                          data-stage="LEAGUE"
                          data-month="2026-12"
                          data-date="2026-12-15"
                          data-status="upcoming"
-                         data-clubs="remo-stars rangers"
-                         data-search="remo stars enugu rangers kickoff preview">
-                    <div class="fb-matchcard-grid">
-                        <div class="fb-matchcard-matchup">
-                            <div class="fb-teams-row">
-                                <div class="fb-team-col" data-team-side="away">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Enugu Rangers" class="fb-crest">
-                                    <div class="fw-bold small text-white">Rangers</div>
-                                    <div class="x-small text-white-50 font-mono">6W-4D-4L</div>
-                                    <span class="fb-winner-tag">WIN</span>
+                         data-clubs="vanguard-city metro-united"
+                         data-search="vanguard city metro united kickoff preview">
+                    <div class="at-matchcard-grid">
+                        <div class="at-matchcard-matchup">
+                            <div class="at-teams-row">
+                                <div class="at-team-col" data-team-side="away">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Metro United" class="at-crest">
+                                    <div class="fw-bold small">Metro Utd</div>
+                                    <div class="x-small text-muted font-mono">8W-4D-4L</div>
+                                    <span class="at-winner-tag">WIN</span>
                                 </div>
 
-                                <div class="fb-score-center">
-                                    <span class="fb-status is-upcoming">TUE &bull; 16:00 WAT</span>
-                                    <span class="x-small text-white-50">Ikenne</span>
+                                <div class="at-score-center">
+                                    <span class="at-status is-upcoming">TUE &bull; 16:00 WAT</span>
+                                    <span class="x-small text-muted">League Fixture</span>
                                 </div>
 
-                                <div class="fb-team-col" data-team-side="home">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Remo Stars FC" class="fb-crest">
-                                    <div class="fw-bold small text-white">Remo Stars</div>
-                                    <div class="x-small text-white-50 font-mono">8W-3D-3L</div>
-                                    <span class="fb-winner-tag">WIN</span>
+                                <div class="at-team-col" data-team-side="home">
+                                    <img src="../static/img/IMG_0934.PNG" alt="Vanguard City" class="at-crest">
+                                    <div class="fw-bold small">Vanguard City</div>
+                                    <div class="x-small text-muted font-mono">9W-3D-4L</div>
+                                    <span class="at-winner-tag">WIN</span>
                                 </div>
                             </div>
 
-                            <div class="fb-actions">
-                                <a href="match-details.html?tab=preview" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">Preview</a>
-                                <a href="match-details.html?tab=lineups" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">Lineups</a>
-                                <a href="match-details.html?tab=tickets" class="btn btn-sm fb-pill-action py-1 px-2 x-small fw-semibold">Tickets</a>
-                            </div>
-                        </div>
-
-                        <div class="fb-matchcard-leaders">
-                            <div class="fb-leaders-header mb-1">
-                                <span class="font-condensed x-small fw-bold text-uppercase text-fb-accent">Season Form</span>
-                                <span class="fb-leader-hdr">GLS</span>
-                                <span class="fb-leader-hdr">AST</span>
-                                <span class="fb-leader-hdr">SH</span>
-                            </div>
-
-                            <div class="fb-leader-row">
-                                <div class="fb-leader-player">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Player 3" class="fb-leader-avatar">
-                                    <div class="lh-sm text-truncate">
-                                        <div class="small fw-bold text-white text-truncate">O. Akinyele</div>
-                                        <div class="x-small text-white-50 font-mono">REM | #7 | RW</div>
-                                    </div>
-                                </div>
-                                <span class="fb-leader-val">8</span>
-                                <span class="fb-leader-val">5</span>
-                                <span class="fb-leader-val">39</span>
-                            </div>
-
-                            <div class="fb-leader-row">
-                                <div class="fb-leader-player">
-                                    <img src="../static/img/IMG_0934.PNG" alt="Player 4" class="fb-leader-avatar">
-                                    <div class="lh-sm text-truncate">
-                                        <div class="small fw-bold text-white text-truncate">K. Madu</div>
-                                        <div class="x-small text-white-50 font-mono">RAN | #11 | ST</div>
-                                    </div>
-                                </div>
-                                <span class="fb-leader-val">7</span>
-                                <span class="fb-leader-val">2</span>
-                                <span class="fb-leader-val">33</span>
+                            <div class="at-actions">
+                                <a href="match-details.html?tab=preview" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">Preview</a>
+                                <a href="match-details.html?tab=lineups" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">Lineups</a>
+                                <a href="match-details.html?tab=tickets" class="btn btn-sm at-pill-action py-1 px-2 x-small fw-semibold">Tickets</a>
                             </div>
                         </div>
 
-                        <div class="fb-matchcard-report">
-                            <div class="x-small fw-bold text-uppercase text-white-50 mb-1">Match Preview</div>
-                            <div class="fb-report-box">
+                        <div class="at-matchcard-leaders">
+                            <div class="at-leaders-header mb-1">
+                                <span class="font-oswald x-small fw-bold text-uppercase text-at-accent">Season Leaders</span>
+                                <span class="at-leader-hdr">GLS</span>
+                                <span class="at-leader-hdr">AST</span>
+                                <span class="at-leader-hdr">SH</span>
+                            </div>
+
+                            <div class="at-leader-row">
+                                <div class="at-leader-player">
+                                    <img src="../static/img/IMG_0934.PNG" alt="L. Torres" class="at-leader-avatar">
+                                    <div class="lh-sm text-truncate">
+                                        <div class="small fw-bold text-truncate">L. Torres</div>
+                                        <div class="x-small text-muted font-mono">VC | #10 | FW</div>
+                                    </div>
+                                </div>
+                                <span class="at-leader-val">10</span>
+                                <span class="at-leader-val">4</span>
+                                <span class="at-leader-val">48</span>
+                            </div>
+
+                            <div class="at-leader-row">
+                                <div class="at-leader-player">
+                                    <img src="../static/img/IMG_0934.PNG" alt="J. Mensah" class="at-leader-avatar">
+                                    <div class="lh-sm text-truncate">
+                                        <div class="small fw-bold text-truncate">J. Mensah</div>
+                                        <div class="x-small text-muted font-mono">MU | #8 | MF</div>
+                                    </div>
+                                </div>
+                                <span class="at-leader-val">7</span>
+                                <span class="at-leader-val">6</span>
+                                <span class="at-leader-val">36</span>
+                            </div>
+                        </div>
+
+                        <div class="at-matchcard-report">
+                            <div class="x-small fw-bold text-uppercase text-muted mb-1">Match Preview</div>
+                            <div class="at-report-box">
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="badge x-small fw-bold text-dark" style="background: var(--fb-accent-bright);">KICKOFF</span>
-                                    <span class="x-small font-mono text-white-50">16:00 WAT</span>
+                                    <span class="badge x-small fw-bold text-white" style="background: var(--at-orange);">KICKOFF</span>
+                                    <span class="x-small font-mono text-muted">16:00 WAT</span>
                                 </div>
-                                <div class="font-condensed fs-6 fw-bold mt-2">TOP-FOUR CLASH AT IKENNE</div>
-                                <a href="match-details.html?tab=preview" class="x-small text-fb-accent text-decoration-none fw-semibold mt-1">View tactical preview &rarr;</a>
+                                <div class="font-oswald fs-6 fw-bold mt-2">CONFERENCE CLASH</div>
+                                <a href="match-details.html?tab=preview" class="x-small text-at-accent text-decoration-none fw-semibold mt-1">View match preview &rarr;</a>
                             </div>
                         </div>
                     </div>
@@ -1098,25 +1039,29 @@
 
             <!-- Right Sidebar: Controls + Basic Standings Table -->
             <div class="col-lg-3">
-                <div class="fb-side-panel mb-3">
-                    <div class="font-condensed fw-bold text-fb-accent fs-6 text-uppercase mb-1">Fixture Controls</div>
-                    <p class="small text-white-50 mb-2">Filter fixtures by stage, month calendar, club selection, or matchday strip.</p>
-                    <button type="button" class="btn btn-sm btn-outline-light w-100 fw-bold" id="fbResetFiltersBtn">Reset Fixture Filters</button>
+                <div class="at-box mb-3">
+                    <div class="at-box-header">
+                        <h2 class="at-box-title">FIXTURE CONTROLS</h2>
+                    </div>
+                    <div class="p-3">
+                        <p class="small text-muted mb-2">Combine stage, month calendar, club selection, and date strip to filter fixtures.</p>
+                        <button type="button" class="btn btn-sm btn-outline-dark w-100 fw-bold" id="fbResetFiltersBtn">Reset Fixture Filters</button>
+                    </div>
                 </div>
 
                 <!-- Basic Standings Card -->
-                <section class="fb-side-panel mb-3" id="fbStandingsCard" aria-label="Standings">
-                    <div class="d-flex align-items-center justify-content-between pb-2 mb-2 border-bottom border-secondary border-opacity-25">
-                        <h2 class="font-condensed fw-bold fs-5 text-uppercase text-white mb-0">Standings</h2>
-                        <a href="football-standings.html" class="x-small fw-bold text-fb-accent text-decoration-none">Full Standing &rarr;</a>
+                <section class="at-box mb-3" id="fbStandingsCard" aria-label="Standings">
+                    <div class="at-box-header" style="background-color: #177e46;">
+                        <h2 class="at-box-title">STANDINGS</h2>
+                        <a href="football.html#standings" class="x-small fw-bold text-white text-decoration-none">Full Standing &rarr;</a>
                     </div>
 
                     <div class="table-responsive">
-                        <table class="fb-mini-table">
+                        <table class="at-table">
                             <thead>
                                 <tr>
                                     <th class="text-start">Club</th>
-                                    <th class="text-center">MP</th>
+                                    <th class="text-center">GP</th>
                                     <th class="text-center">W</th>
                                     <th class="text-center">PTS</th>
                                     <th class="text-end">GD</th>
@@ -1126,54 +1071,54 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <span class="font-mono x-small text-white-50">1</span>
-                                            <img src="../static/img/IMG_0934.PNG" alt="Rivers Utd" class="fb-mini-crest">
-                                            <a href="club-page.html" class="fb-mini-club-link">Rivers Utd</a>
+                                            <span class="font-mono x-small text-muted">1</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="Apex Athletic FC" class="at-mini-crest">
+                                            <a href="club-page.html" class="at-club-link">Apex Athletic</a>
                                         </div>
                                     </td>
-                                    <td class="text-center font-mono">14</td>
+                                    <td class="text-center font-mono">16</td>
+                                    <td class="text-center font-mono">11</td>
+                                    <td class="text-center font-mono fw-bold text-at-accent">36</td>
+                                    <td class="text-end font-mono">+17</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="font-mono x-small text-muted">2</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="Harbor Rovers FC" class="at-mini-crest">
+                                            <a href="club-page.html" class="at-club-link">Harbor Rovers</a>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono">16</td>
+                                    <td class="text-center font-mono">10</td>
+                                    <td class="text-center font-mono fw-bold">34</td>
+                                    <td class="text-end font-mono">+14</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="font-mono x-small text-muted">3</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="Vanguard City" class="at-mini-crest">
+                                            <a href="club-page.html" class="at-club-link">Vanguard City</a>
+                                        </div>
+                                    </td>
+                                    <td class="text-center font-mono">16</td>
                                     <td class="text-center font-mono">9</td>
-                                    <td class="text-center font-mono fw-bold text-fb-accent">30</td>
-                                    <td class="text-end font-mono">+11</td>
+                                    <td class="text-center font-mono fw-bold">30</td>
+                                    <td class="text-end font-mono">+8</td>
                                 </tr>
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <span class="font-mono x-small text-white-50">2</span>
-                                            <img src="../static/img/IMG_0934.PNG" alt="Remo Stars" class="fb-mini-crest">
-                                            <a href="club-page.html" class="fb-mini-club-link">Remo Stars</a>
+                                            <span class="font-mono x-small text-muted">4</span>
+                                            <img src="../static/img/IMG_0934.PNG" alt="Metro United" class="at-mini-crest">
+                                            <a href="club-page.html" class="at-club-link">Metro United</a>
                                         </div>
                                     </td>
-                                    <td class="text-center font-mono">14</td>
+                                    <td class="text-center font-mono">16</td>
                                     <td class="text-center font-mono">8</td>
-                                    <td class="text-center font-mono fw-bold">27</td>
-                                    <td class="text-end font-mono">+9</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="font-mono x-small text-white-50">3</span>
-                                            <img src="../static/img/IMG_0934.PNG" alt="Enyimba FC" class="fb-mini-crest">
-                                            <a href="club-page.html" class="fb-mini-club-link">Enyimba FC</a>
-                                        </div>
-                                    </td>
-                                    <td class="text-center font-mono">14</td>
-                                    <td class="text-center font-mono">7</td>
-                                    <td class="text-center font-mono fw-bold">24</td>
-                                    <td class="text-end font-mono">+5</td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2">
-                                            <span class="font-mono x-small text-white-50">4</span>
-                                            <img src="../static/img/IMG_0934.PNG" alt="Rangers" class="fb-mini-crest">
-                                            <a href="club-page.html" class="fb-mini-club-link">Rangers</a>
-                                        </div>
-                                    </td>
-                                    <td class="text-center font-mono">14</td>
-                                    <td class="text-center font-mono">6</td>
-                                    <td class="text-center font-mono fw-bold">22</td>
-                                    <td class="text-end font-mono">+2</td>
+                                    <td class="text-center font-mono fw-bold">28</td>
+                                    <td class="text-end font-mono">+4</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1183,54 +1128,54 @@
         </div>
 
         <!-- 4. GRID CARD NEWS (PHOTO + NEWS) AT THE END -->
-        <section class="fb-news-section" id="fbNewsGrid" aria-label="Football News">
+        <section class="mt-4 pt-3 border-top" id="fbNewsGrid" aria-label="League News and Recaps">
             <div class="d-flex align-items-center justify-content-between mb-3">
-                <h2 class="font-condensed fw-bold fs-4 text-uppercase text-white mb-0">Matchday News</h2>
-                <a href="football-news.html" class="x-small fw-bold text-fb-accent text-decoration-none">All News &rarr;</a>
+                <h2 class="font-oswald fw-bold fs-5 text-uppercase mb-0" style="color: var(--at-navy);">League News &amp; Recaps</h2>
+                <a href="football.html#news" class="x-small fw-bold text-at-accent text-decoration-none">All News &rarr;</a>
             </div>
 
             <div class="row g-3">
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <article class="fb-news-card">
-                        <img src="../static/img/IMG_0934.PNG" alt="Rivers United late winner" class="fb-news-photo">
-                        <div class="fb-news-body">
+                    <article class="at-news-grid-card">
+                        <img src="../static/img/IMG_0934.PNG" alt="Apex Athletic FC win recap" class="at-news-photo">
+                        <div class="at-news-body">
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge x-small fw-bold text-dark" style="background: var(--fb-accent-bright);">REPORT</span>
-                                <span class="x-small text-white-50 font-mono">Dec 14, 2026</span>
+                                <span class="at-news-tag">Recap</span>
+                                <span class="x-small text-muted font-mono">Dec 14, 2026</span>
                             </div>
-                            <h3 class="fb-news-title">Rivers United Edge Enyimba 2-1 in High-Tempo Clash</h3>
-                            <p class="fb-news-excerpt">Second-half pressing and a decisive strike on the counter sealed all three points for the hosts.</p>
-                            <a href="match-details.html?tab=report" class="fb-news-link">Read report &rarr;</a>
+                            <h3 class="at-news-title">Apex Athletic Stay Top After 2-1 Win Over Harbor Rovers</h3>
+                            <p class="at-news-excerpt">M. Silva registered a goal and an assist as Apex Athletic held off a second-half push.</p>
+                            <a href="match-details.html?tab=report" class="x-small fw-bold text-at-accent text-decoration-none">Read recap &rarr;</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <article class="fb-news-card">
-                        <img src="../static/img/IMG_0934.PNG" alt="Remo Stars vs Rangers preview" class="fb-news-photo">
-                        <div class="fb-news-body">
+                    <article class="at-news-grid-card">
+                        <img src="../static/img/IMG_0934.PNG" alt="Vanguard City vs Metro United preview" class="at-news-photo">
+                        <div class="at-news-body">
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge x-small fw-bold text-dark" style="background: var(--fb-lime);">PREVIEW</span>
-                                <span class="x-small text-white-50 font-mono">Dec 14, 2026</span>
+                                <span class="at-news-tag">Preview</span>
+                                <span class="x-small text-muted font-mono">Dec 14, 2026</span>
                             </div>
-                            <h3 class="fb-news-title">Remo Stars Host Rangers With Top-Spot Implications</h3>
-                            <p class="fb-news-excerpt">Wide transition play and set-piece delivery headline Tuesday's fixture at Ikenne.</p>
-                            <a href="match-details.html?tab=preview" class="fb-news-link">Read preview &rarr;</a>
+                            <h3 class="at-news-title">Vanguard City and Metro United Meet in Key League Test</h3>
+                            <p class="at-news-excerpt">Attacking form from L. Torres and midfield control from J. Mensah headline Tuesday's fixture.</p>
+                            <a href="match-details.html?tab=preview" class="x-small fw-bold text-at-accent text-decoration-none">Read preview &rarr;</a>
                         </div>
                     </article>
                 </div>
 
                 <div class="col-12 col-sm-6 col-lg-4">
-                    <article class="fb-news-card">
-                        <img src="../static/img/IMG_0934.PNG" alt="League table race" class="fb-news-photo">
-                        <div class="fb-news-body">
+                    <article class="at-news-grid-card">
+                        <img src="../static/img/IMG_0934.PNG" alt="League standings update" class="at-news-photo">
+                        <div class="at-news-body">
                             <div class="d-flex justify-content-between align-items-center">
-                                <span class="badge bg-secondary text-white x-small fw-bold">STANDINGS</span>
-                                <span class="x-small text-white-50 font-mono">Dec 14, 2026</span>
+                                <span class="at-news-tag">Standings</span>
+                                <span class="x-small text-muted font-mono">Dec 14, 2026</span>
                             </div>
-                            <h3 class="fb-news-title">Tight Margins at the Summit Ahead of Winter Fixtures</h3>
-                            <p class="fb-news-excerpt">Three points separate the top two sides as December matchdays test squad depth.</p>
-                            <a href="football-standings.html" class="fb-news-link">View standings &rarr;</a>
+                            <h3 class="at-news-title">Top Four Tightens as December Matchdays Roll On</h3>
+                            <p class="at-news-excerpt">Two points separate the top two clubs with postseason positioning starting to take shape.</p>
+                            <a href="football.html#standings" class="x-small fw-bold text-at-accent text-decoration-none">View standings &rarr;</a>
                         </div>
                     </article>
                 </div>
@@ -1275,7 +1220,7 @@
                     ? document.getElementById("fbLeagueSelect")
                     : document.getElementById("fbCupSelect");
                 const year = document.getElementById("fbYearOpt")?.value || "2026";
-                const division = document.getElementById("fbDivisionOpt")?.value || "Senior";
+                const division = document.getElementById("fbDivisionOpt")?.value || "Premier";
                 const gender = document.querySelector("input[name='fbGenderOpt']:checked")?.value || "Men's";
                 const query = (document.getElementById("fbSearchInput")?.value || "").trim().toLowerCase();
                 const stage = document.getElementById("fbStageOpt")?.value || "ALL";
@@ -1322,10 +1267,10 @@
              */
             function syncFbDateUI(dateStr) {
                 activeDate = dateStr;
-                document.querySelectorAll("#fbWeekStrip .fb-day-btn").forEach((btn) => {
+                document.querySelectorAll("#fbWeekStrip .at-day-btn").forEach((btn) => {
                     btn.classList.toggle("active", btn.dataset.date === dateStr);
                 });
-                document.querySelectorAll("#fbCalGrid .fb-cal-cell").forEach((cell) => {
+                document.querySelectorAll("#fbCalGrid .at-cal-cell").forEach((cell) => {
                     cell.classList.toggle("is-selected", cell.dataset.calDate === dateStr);
                 });
                 applyFootballFilters();
@@ -1351,7 +1296,7 @@
 
                 popover.addEventListener("click", (e) => e.stopPropagation());
 
-                document.querySelectorAll("#fbCalGrid .fb-cal-cell").forEach((cell) => {
+                document.querySelectorAll("#fbCalGrid .at-cal-cell").forEach((cell) => {
                     cell.addEventListener("click", () => {
                         const chosen = cell.dataset.calDate;
                         if (monthSelect && chosen && chosen.length >= 7) {
@@ -1400,7 +1345,7 @@
                 });
             });
 
-            document.querySelectorAll("#fbWeekStrip .fb-day-btn").forEach((btn) => {
+            document.querySelectorAll("#fbWeekStrip .at-day-btn").forEach((btn) => {
                 btn.addEventListener("click", () => syncFbDateUI(btn.dataset.date));
             });
 
